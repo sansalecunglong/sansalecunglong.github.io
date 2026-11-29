@@ -2880,6 +2880,30 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
 #bottomNav #bnNini .bn-label{font-size:13.5px;font-weight:800;line-height:1.1;color:#fff}
 #bottomNav #bnNini.on{outline:3px solid #7a1503;outline-offset:1px}
 </style>
+<style id="nini3-css-v63">
+/* V63 NINI GD2 — hội thoại đóng vai + hỏi đáp + sửa câu + cầu nối Muse */
+.nini3-chat{background:var(--surface);border:2px solid var(--border);border-radius:18px;padding:16px;min-height:120px}
+.nini3-line{margin:0 0 12px;line-height:1.55;font-size:18px}
+.nini3-line .who{font-weight:800}
+.nini3-line.nini .who{color:#8f1d14}
+.nini3-line.me .who{color:#14532d}
+.nini3-line .vi{display:block;color:var(--muted);font-weight:600;font-size:16px;margin-top:2px}
+.nini3-choices{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.nini3-choices .btn{min-height:56px;font-size:18px;border-radius:14px;width:100%;text-align:left;justify-content:flex-start}
+.nini3-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.nini3-row .btn{min-height:54px;border-radius:14px}
+.nini3-input{flex:1;min-width:220px;padding:12px;font-size:18px;border-radius:10px;border:2px solid #ccc}
+.nini3-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.nini3-chips .q-opt{min-height:48px}
+.nini3-out{background:var(--surface);border:2px solid var(--border);border-radius:16px;padding:16px;margin-top:14px;line-height:1.6;font-size:18px;display:none}
+.nini3-out.show{display:block}
+.nini3-out .fix-en{font-weight:800;font-size:20px}
+.nini3-out .warn{color:#8f1d14;font-weight:700}
+.nini3-scen{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.nini3-scen .btn{min-height:56px;font-size:18px;border-radius:14px;width:100%;text-align:left;justify-content:flex-start}
+.nini3-scen .btn[disabled]{opacity:.55}
+#niniBridgeText{width:100%;min-height:130px;padding:12px;font-size:17px;border-radius:10px;border:2px solid #ccc;line-height:1.55}
+</style>
 </head>
 <body>
 <!-- V38 ICON PHOSPHOR: sprite Phosphor Duotone (32 symbol, fill=currentColor) -->
@@ -3082,6 +3106,8 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
         <div class="nini-btns">
           <button type="button" class="btn btn-primary" id="niniGoTest">Làm bài kiểm tra theo năng lực</button>
           <button type="button" class="btn btn-accent" id="niniGoReflex">Luyện phản xạ cùng Nini</button>
+          <button type="button" class="btn btn-soft" id="niniGoChat">Hội thoại đóng vai cùng Nini</button>
+          <button type="button" class="btn btn-soft" id="niniGoFix">Hỏi Nini &amp; sửa câu tiếng Anh</button>
         </div>
         <p class="nini-note" id="niniHomeNote"></p>
       </div>
@@ -3656,7 +3682,7 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
     <div class="lesson-head txt-card">
       <button type="button" class="btn btn-ghost btn-sm" data-backhome>Quay lại trang chính</button>
       <h2>Trợ lý giáo viên Nini</h2>
-      <div class="lesson-goal">Nini chào bác! Ở đây có hai việc Nini giúp bác: làm bài kiểm tra soạn riêng theo sức học của bác, và luyện phản xạ — Nini hỏi, bác đáp ngay. Cứ thong thả, sai thì Nini đưa vào mục ôn lại, không có gì phải ngại.</div>
+      <div class="lesson-goal">Nini chào bác! Ở đây có hai việc Nini giúp bác: làm bài kiểm tra soạn riêng theo sức học của bác, và luyện phản xạ — Nini hỏi, bác đáp ngay. Cứ thong thả, sai thì Nini đưa vào mục ôn lại, không có gì phải ngại. Giờ Nini còn giúp bác thêm ba việc nữa: <b>đóng vai hội thoại</b> theo đúng tình huống từng chương, <b>trả lời câu hỏi dễ</b> ngay trong trang, và <b>sửa câu tiếng Anh</b> bác tự viết — câu nào khó quá thì Nini soạn sẵn lệnh để bác hỏi Muse.</div>
     </div>
     <div class="panel" id="niniTestPanel" style="margin-top:16px">
       <h3>Bài kiểm tra theo năng lực</h3>
@@ -3700,6 +3726,63 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
       <h3>Các phiên đã học với Nini</h3>
       <p class="panel-sub">Mỗi lần làm bài kiểm tra hay luyện phản xạ xong, Nini lưu lại toàn văn phiên ở đây — trên chính máy của bác — để bác mở xem lại câu hỏi, câu trả lời, nhận xét và điểm từng câu bất cứ lúc nào.</p>
       <div id="niniHistoryList"></div>
+    </div>
+    <!-- ================= NINI GIAI ĐOẠN 2 (V63 KD-2811-002) ================= -->
+    <div class="panel" id="niniRpPanel" style="margin-top:16px">
+      <h3>Hội thoại đóng vai cùng Nini</h3>
+      <p class="panel-sub">Nini đóng một vai trong đúng tình huống của các chương bác đã học, bác đóng vai còn lại. Tới lượt bác: bấm chọn một câu đáp có sẵn, hoặc bấm mic nói câu đáp — Nini chấm bằng đúng bộ chấm nói của trang. Có chỗ bác đáp theo hai cách đều đúng, Nini sẽ trả lời khác nhau — cứ thử cả hai cách nhé.</p>
+      <div class="nini-rate-row">
+        <span style="font-weight:700">Tốc độ Nini nói:</span>
+        <button type="button" class="q-opt selected" data-nini3-rate="1">Thường</button>
+        <button type="button" class="q-opt" data-nini3-rate="0.5">Chậm</button>
+      </div>
+      <div class="nini3-scen" id="niniRpList"></div>
+      <div id="niniRpStage" style="display:none; margin-top:16px">
+        <p class="nini-prog" id="niniRpProg"></p>
+        <div class="nini3-chat" id="niniRpChat"></div>
+        <div class="nini3-choices" id="niniRpChoices"></div>
+        <div class="nini3-row">
+          <button type="button" class="btn btn-primary" id="niniRpMic">Nói câu trả lời</button>
+          <button type="button" class="btn btn-ghost" id="niniRpSkip">Bỏ qua lượt này</button>
+          <button type="button" class="btn btn-ghost" id="niniRpQuit">Dừng hội thoại</button>
+        </div>
+        <p id="niniRpHeard" style="font-weight:600"></p>
+        <div class="feedback" id="niniRpFeedback" role="status"></div>
+      </div>
+    </div>
+    <div class="panel" id="niniQaPanel" style="margin-top:16px">
+      <h3>Hỏi Nini — giải thích dễ hiểu</h3>
+      <p class="panel-sub">Bác gõ câu hỏi bằng tiếng Việt (ví dụ: “hello nghĩa là gì”, “hỏi giá nói sao”) rồi bấm “Hỏi Nini”. Nini trả lời ngay trong trang, chỉ dùng những gì ở trình độ của bác. Câu nào ngoài những gì Nini đã học, Nini sẽ nói rõ là chưa chắc và chỉ bác cách hỏi Muse.</p>
+      <div class="nini3-row">
+        <input type="text" id="niniQaText" class="nini3-input" placeholder="Bác muốn hỏi Nini điều gì…" autocomplete="off">
+        <button type="button" class="btn btn-primary" id="niniQaAsk">Hỏi Nini</button>
+      </div>
+      <div class="nini3-chips" id="niniQaChips"></div>
+      <div class="nini3-out" id="niniQaOut"></div>
+    </div>
+    <div class="panel" id="niniFixPanel" style="margin-top:16px">
+      <h3>Nini sửa câu tiếng Anh</h3>
+      <p class="panel-sub">Bác gõ một câu tiếng Anh bác vừa nghĩ ra, Nini kiểm tra những lỗi người Việt hay gặp nhất: thiếu “-s” số nhiều, sai thì, thiếu mạo từ a/an, thiếu động từ “be”, giới từ… Nini sửa được thì sửa và giải thích bằng tiếng Việt. Câu nào khó hơn những gì Nini biết, Nini nói rõ “phần này Nini chưa chắc” chứ không sửa bừa.</p>
+      <div class="nini3-row">
+        <input type="text" id="niniFixText" class="nini3-input" placeholder="Ví dụ: I have two book." autocomplete="off">
+        <button type="button" class="btn btn-primary" id="niniFixBtn">Nhờ Nini sửa</button>
+      </div>
+      <div class="nini3-out" id="niniFixOut"></div>
+    </div>
+    <div class="panel" id="niniBridgePanel" style="margin-top:16px">
+      <h3>Hỏi Muse những câu khó hơn</h3>
+      <p class="panel-sub">Việc cần suy nghĩ sâu hơn (trò chuyện tự do, sửa câu lạ) thì để Muse giúp. Nini soạn sẵn một “lệnh” có ghi rõ trình độ và bài bác đang học — bác chỉ cần bấm “Sao chép lệnh”, mở ứng dụng Muse và dán vào. Nini không tự gửi bất cứ thứ gì đi: bác không bấm sao chép và dán thì không có gì rời khỏi máy của bác cả.</p>
+      <div class="nini3-row">
+        <input type="text" id="niniBridgeQ" class="nini3-input" placeholder="Bác muốn hỏi Muse điều gì…" autocomplete="off">
+        <button type="button" class="btn btn-soft" id="niniBridgeMake">Soạn lệnh</button>
+      </div>
+      <div style="margin-top:12px">
+        <textarea id="niniBridgeText" readonly></textarea>
+      </div>
+      <div class="nini3-row">
+        <button type="button" class="btn btn-primary" id="niniBridgeCopy">Sao chép lệnh</button>
+      </div>
+      <p id="niniBridgeNote" style="font-weight:600"></p>
     </div>
   </div>
 </div>
@@ -14461,6 +14544,507 @@ else document.addEventListener("DOMContentLoaded", init);
   var g1 = $("niniGoTest"); if(g1) g1.addEventListener("click", function(){ openNini(false); });
   var g2 = $("niniGoReflex"); if(g2) g2.addEventListener("click", function(){ openNini(true); });
   niniLevelText();
+})();
+</script>
+<script>
+/* ============================================================
+   V63 NINI GD2 — KD-2811-002: TRỢ LÝ NINI, GIAI ĐOẠN 2
+   (a) Hội thoại đóng vai nhiều nhánh: kịch bản lấy từ chính
+       hội thoại thật của 6 chương (mỗi chương 1 tình huống);
+       Nini đóng 1 vai, người học chọn câu đáp hoặc nói bằng
+       mic, chấm bằng gradeV51 sẵn có. Mỗi chương có 1 lượt
+       NHÁNH: hai câu đáp đều đúng, Nini trả lời khác nhau.
+   (b) Hỏi đáp theo trình độ Pre-A1/A1 bằng bộ luật soạn sẵn,
+       giải thích tiếng Việt, không vượt trình độ người học.
+   (c) Sửa câu sai bằng bộ luật lỗi phổ biến của người Việt.
+       Luật không phủ được thì Nini nói rõ "chưa chắc" và gợi
+       ý cầu nối — TUYỆT ĐỐI không bịa bài sửa.
+   (d) Cầu nối "Lệnh gửi Muse": chỉ soạn văn bản + sao chép
+       khi người học bấm. Không tự gửi gì ra ngoài.
+   ============================================================ */
+(function(){
+  "use strict";
+  if(typeof LESSONS === "undefined" || typeof gradeV51 !== "function") return;
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+  function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j = Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+  function store3(){
+    if(!state.nini || typeof state.nini !== "object") state.nini = { lastTest:null, reflex:[] };
+    if(!Array.isArray(state.nini.rp)) state.nini.rp = [];
+    return state.nini;
+  }
+  function doneCount(){ var n=0; LESSONS.forEach(function(L){ if(state.completed && state.completed[L.id]) n++; }); return n; }
+  function levelLabel(){
+    var d = doneCount();
+    if(d <= 0) return "Pre-A1 (mới bắt đầu, chưa học xong bài nào)";
+    if(d < 20) return "Pre-A1 (đã học xong " + d + "/60 bài)";
+    if(d < 50) return "gần A1 (đã học xong " + d + "/60 bài)";
+    return "A1 (đã học xong " + d + "/60 bài)";
+  }
+  function curLessonLabel(){
+    if(typeof currentLesson !== "undefined" && currentLesson){
+      return "Chương " + currentLesson.ch + " · Bài " + currentLesson.n + " — " + currentLesson.title;
+    }
+    var next = null, last = null;
+    LESSONS.forEach(function(L){ if(state.completed && state.completed[L.id]) last = L; else if(!next) next = L; });
+    if(next) return "sắp học Chương " + next.ch + " · Bài " + next.n + " — " + next.title;
+    if(last) return "vừa học xong Chương " + last.ch + " · Bài " + last.n + " — " + last.title;
+    return "chưa bắt đầu bài nào";
+  }
+  function speak3(text){
+    try{
+      var synth = window.speechSynthesis; if(!synth) return;
+      synth.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = "en-US"; u.rate = RP.rate;
+      try{ var vs = synth.getVoices() || []; for(var i=0;i<vs.length;i++){ if(/^en[-_]/i.test(vs[i].lang)){ u.voice = vs[i]; break; } } }catch(e){}
+      synth.speak(u);
+    }catch(e){}
+  }
+
+  /* ================= (a) HỘI THOẠI ĐÓNG VAI =================
+     Bảng phủ: Ch1 Bài 1 · Ch2 Bài 19 · Ch3 Bài 29 · Ch4 Bài 33
+               Ch5 Bài 45 · Ch6 Bài 54 — đủ 6/6 chương.        */
+  var RP_SCEN = [
+    { ch:1, lessonId:1,  niniWho:"A", title:"Chào hỏi trong ngày", branchTurn:1,
+      altEn:"I am a little tired today.", altVi:"Hôm nay tôi hơi mệt.",
+      altNiniEn:"Oh, please sit down and rest.", altNiniVi:"Ồ, bạn ngồi xuống nghỉ một chút nhé." },
+    { ch:2, lessonId:19, niniWho:"A", title:"Nói về gia đình mình", branchTurn:1,
+      altEn:"I have three children. I live with my daughter.", altVi:"Tôi có ba người con. Tôi sống cùng con gái tôi.",
+      altNiniEn:"Three children — a big, happy family!", altNiniVi:"Ba người con — một gia đình đông vui!" },
+    { ch:3, lessonId:29, niniWho:"B", title:"Đi chợ mua đồ", branchTurn:1,
+      altEn:"One kilo of rice, please.", altVi:"Cho tôi một ký gạo.",
+      altNiniEn:"One kilo of rice. The fish is fresh today.", altNiniVi:"Một ký gạo ạ. Cá hôm nay tươi lắm ạ." },
+    { ch:4, lessonId:33, niniWho:"B", title:"Hỏi đường cơ bản", branchTurn:2,
+      altEn:"And the shop? Where is the shop?", altVi:"Còn cửa hàng? Cửa hàng ở đâu ạ?",
+      altNiniEn:"The shop is on the right too.", altNiniVi:"Cửa hàng cũng ở bên phải ạ." },
+    { ch:5, lessonId:45, niniWho:"A", title:"Đi khám bác sĩ", branchTurn:1,
+      altEn:"No. I have no appointment.", altVi:"Không. Tôi không có lịch hẹn.",
+      altNiniEn:"No problem. Please wait here. The doctor can see you at ten.", altNiniVi:"Không sao ạ. Bác chờ ở đây nhé. Bác sĩ có thể khám cho bác lúc mười giờ." },
+    { ch:6, lessonId:54, niniWho:"B", title:"Hỏi giá và mặc cả", branchTurn:2,
+      altEn:"Can I have a discount, please?", altVi:"Cho tôi giảm giá được không?",
+      altNiniEn:"Yes, a discount for you — eight dollars today.", altNiniVi:"Được ạ, giảm giá cho bác — hôm nay tám đô la ạ." }
+  ];
+  var RP = { scen:null, steps:[], idx:0, learnerTurn:0, attempts:0, score:0, maxScore:0, rate:1, recog:null, active:false, branchUsed:false };
+  window.__niniRp = RP;
+  window.__niniRpScen = RP_SCEN; window.__niniRpBuild = rpBuildSteps; window.__niniRpOpen = rpChapterOpen;
+
+  function rpLesson(id){ for(var i=0;i<LESSONS.length;i++) if(LESSONS[i].id === id) return LESSONS[i]; return null; }
+  function rpChapterOpen(ch){
+    if(ch === 1) return true;
+    return LESSONS.some(function(L){ return L.ch === ch && state.completed && state.completed[L.id]; });
+  }
+  function rpBuildSteps(scen){
+    var L = rpLesson(scen.lessonId); if(!L) return [];
+    var steps = [], lt = -1;
+    L.dialogue.forEach(function(d){
+      if(d.who === scen.niniWho){ steps.push({ type:"nini", en:d.en, vi:d.vi, name:d.name }); }
+      else {
+        lt++;
+        var choices = [d.en];
+        var others = L.dialogue.filter(function(x){ return x.who !== scen.niniWho && x.en !== d.en; }).map(function(x){ return x.en; });
+        shuffle(others);
+        for(var i=0;i<others.length && choices.length<3;i++) choices.push(others[i]);
+        if(lt === scen.branchTurn) choices.push(scen.altEn);
+        steps.push({ type:"learner", en:d.en, vi:d.vi, name:d.name, choices:shuffle(choices), turn:lt });
+      }
+    });
+    return steps;
+  }
+  function rpRenderList(){
+    var box = $("niniRpList"); if(!box) return;
+    box.innerHTML = "";
+    RP_SCEN.forEach(function(scen){
+      var L = rpLesson(scen.lessonId);
+      var open = rpChapterOpen(scen.ch);
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "btn btn-soft";
+      b.textContent = "Chương " + scen.ch + " · " + (L ? L.title : scen.title) + " — tình huống: " + scen.title + (open ? "" : " (học xong 1 bài của chương này để mở)");
+      if(!open) b.disabled = true;
+      b.addEventListener("click", function(){ rpStart(scen); });
+      box.appendChild(b);
+    });
+  }
+  function rpLine(whoClass, whoName, en, vi){
+    var chat = $("niniRpChat"); if(!chat) return;
+    var p = document.createElement("p");
+    p.className = "nini3-line " + whoClass;
+    p.innerHTML = "<span class=\"who\">" + esc(whoName) + ":</span> " + esc(en) + (vi ? "<span class=\"vi\">" + esc(vi) + "</span>" : "");
+    chat.appendChild(p);
+    chat.scrollTop = chat.scrollHeight;
+  }
+  function rpFeedback(t){ var fb = $("niniRpFeedback"); if(fb){ fb.classList.add("show"); fb.textContent = t; } }
+  function rpStart(scen){
+    RP.scen = scen; RP.steps = rpBuildSteps(scen); RP.idx = 0; RP.learnerTurn = 0;
+    RP.attempts = 0; RP.score = 0; RP.branchUsed = false;
+    RP.maxScore = RP.steps.filter(function(s){ return s.type === "learner"; }).length * 2;
+    $("niniRpStage").style.display = "";
+    $("niniRpChat").innerHTML = "";
+    $("niniRpHeard").textContent = "";
+    rpFeedback("Nini đóng vai trong tình huống “" + scen.title + "” (Chương " + scen.ch + "). Bác nghe Nini nói, tới lượt bác thì chọn câu đáp hoặc bấm mic nói nhé.");
+    rpNext();
+    $("niniRpStage").scrollIntoView({behavior:"smooth", block:"start"});
+  }
+  function rpNext(){
+    RP.attempts = 0;
+    var ch = $("niniRpChoices"); if(ch) ch.innerHTML = "";
+    if(RP.idx >= RP.steps.length){ rpFinish(); return; }
+    var st = RP.steps[RP.idx];
+    var totalLearner = RP.steps.filter(function(s){ return s.type === "learner"; }).length;
+    if(st.type === "nini"){
+      $("niniRpProg").textContent = "Tình huống Chương " + RP.scen.ch + " · " + RP.scen.title;
+      rpLine("nini", "Nini (" + st.name + ")", st.en, st.vi);
+      speak3(st.en);
+      RP.idx++;
+      setTimeout(rpNext, 900);
+    } else {
+      RP.learnerTurn = st.turn;
+      $("niniRpProg").textContent = "Lượt của bác: " + (st.turn + 1) + "/" + totalLearner + " · Chọn câu đáp hoặc bấm mic nói";
+      rpShowChoices(st);
+    }
+  }
+  function rpShowChoices(st){
+    var ch = $("niniRpChoices"); if(!ch) return;
+    ch.innerHTML = "";
+    st.choices.forEach(function(c){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "btn btn-soft";
+      b.textContent = c;
+      b.addEventListener("click", function(){ rpAnswerChoice(c); });
+      ch.appendChild(b);
+    });
+  }
+  function rpAdvance(branch){
+    var scen = RP.scen;
+    RP.idx++;
+    if(branch){
+      /* lượt ngay sau là câu Nini theo bài — thay bằng câu trả lời nhánh */
+      if(RP.idx < RP.steps.length && RP.steps[RP.idx].type === "nini"){
+        RP.steps[RP.idx] = { type:"nini", en:scen.altNiniEn, vi:scen.altNiniVi, name:RP.steps[RP.idx].name };
+      }
+      RP.branchUsed = true;
+    }
+    setTimeout(rpNext, 1100);
+  }
+  function rpAnswerChoice(c){
+    var st = RP.steps[RP.idx]; if(!st || st.type !== "learner") return;
+    var scen = RP.scen;
+    rpLine("me", "Bác (" + st.name + ")", c, "");
+    if(c === st.en){ rpCorrect(false); return; }
+    if(c === scen.altEn && st.turn === scen.branchTurn){ rpCorrect(true); return; }
+    RP.attempts++;
+    if(RP.attempts >= 2){
+      rpFeedback("Chưa đúng lắm. Câu đúng ở lượt này là: “" + st.en + "” (" + st.vi + "). Mình đi tiếp nhé.");
+      rpAdvance(false);
+    } else {
+      rpFeedback("Câu đó chưa hợp lượt này — bác thử lại nhé. Gợi ý: nghe nghĩa câu Nini vừa nói rồi chọn câu đáp hợp nghĩa nhất.");
+      rpShowChoices(st);
+    }
+  }
+  function rpCorrect(branch){
+    var st = RP.steps[RP.idx];
+    var pts = RP.attempts === 0 ? 2 : 1;
+    RP.score += pts;
+    rpFeedback(branch ? "Đúng rồi — và bác vừa rẽ sang một nhánh khác của cuộc trò chuyện! Nini trả lời theo cách bác chọn. Điểm lượt này: " + pts + " điểm."
+                       : "Đúng rồi! Điểm lượt này: " + pts + " điểm.");
+    rpAdvance(branch);
+  }
+  function rpMic(){
+    var st = RP.steps[RP.idx]; if(!st || st.type !== "learner") return;
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if(!SR){ rpFeedback("Máy này không có nhận giọng nói — bác chọn câu đáp có sẵn ở trên nhé."); return; }
+    try{
+      var r = new SR(); RP.recog = r;
+      r.lang = "en-US"; r.interimResults = false; r.maxAlternatives = 1;
+      r.onresult = function(ev){
+        var said = ev.results[0][0].transcript || "";
+        $("niniRpHeard").textContent = "Trang web nghe được: “" + said + "”";
+        var g = gradeV51(st.en, said, false);
+        if(g.pass){ rpLine("me", "Bác (" + st.name + ")", said, ""); rpCorrect(false); return; }
+        var scen = RP.scen;
+        if(st.turn === scen.branchTurn){
+          var ga = gradeV51(scen.altEn, said, false);
+          if(ga.pass){ rpLine("me", "Bác (" + st.name + ")", said, ""); rpCorrect(true); return; }
+        }
+        RP.attempts++;
+        if(RP.attempts >= 2){
+          rpFeedback("Nini nghe chưa đúng câu mẫu. Câu đúng là: “" + st.en + "” (" + st.vi + "). Mình đi tiếp nhé.");
+          rpAdvance(false);
+        } else {
+          rpFeedback("Gần được rồi." + (g.wrong && g.wrong.length ? " Từ cần chú ý: " + g.wrong.join(", ") + "." : "") + " Bác nói lại một lần nữa, hoặc chọn câu đáp ở trên.");
+        }
+      };
+      r.onerror = function(){ rpFeedback("Nini chưa nghe rõ qua mic — bác chọn câu đáp có sẵn ở trên nhé."); };
+      r.start();
+      rpFeedback("Nini đang nghe — bác nói câu trả lời nhé.");
+    }catch(e){ rpFeedback("Chưa mở được mic — bác chọn câu đáp có sẵn ở trên nhé."); }
+  }
+  function rpFinish(){
+    $("niniRpProg").textContent = "Đã trò chuyện xong tình huống Chương " + RP.scen.ch + ".";
+    rpFeedback("Xong rồi! Bác được " + RP.score + "/" + RP.maxScore + " điểm ở tình huống này" + (RP.branchUsed ? ", và đã thử rẽ nhánh hội thoại." : ".") + " Bác chọn tình huống khác ở trên để luyện tiếp nhé.");
+    var st3 = store3();
+    st3.rp.push({ date:new Date().toISOString(), ch:RP.scen.ch, score:RP.score, total:RP.maxScore, branch:RP.branchUsed });
+    if(st3.rp.length > 10) st3.rp = st3.rp.slice(-10);
+    saveState();
+    var ch = $("niniRpChoices"); if(ch) ch.innerHTML = "";
+  }
+  var rpMicBtn = $("niniRpMic"); if(rpMicBtn) rpMicBtn.addEventListener("click", rpMic);
+  var rpSkipBtn = $("niniRpSkip"); if(rpSkipBtn) rpSkipBtn.addEventListener("click", function(){
+    var st = RP.steps[RP.idx]; if(!st || st.type !== "learner") return;
+    rpFeedback("Bỏ qua lượt này. Câu mẫu là: “" + st.en + "” (" + st.vi + ").");
+    rpAdvance(false);
+  });
+  var rpQuitBtn = $("niniRpQuit"); if(rpQuitBtn) rpQuitBtn.addEventListener("click", function(){
+    try{ if(RP.recog) RP.recog.stop(); }catch(e){}
+    try{ if(window.speechSynthesis) window.speechSynthesis.cancel(); }catch(e){}
+    $("niniRpStage").style.display = "none";
+  });
+  document.querySelectorAll("[data-nini3-rate]").forEach(function(b){
+    b.addEventListener("click", function(){
+      RP.rate = parseFloat(b.getAttribute("data-nini3-rate"));
+      document.querySelectorAll("[data-nini3-rate]").forEach(function(x){ x.classList.toggle("selected", x === b); });
+    });
+  });
+  rpRenderList();
+  var gcBtn = $("niniGoChat"); if(gcBtn) gcBtn.addEventListener("click", function(){ showView("viewNini"); var p = $("niniRpPanel"); if(p) setTimeout(function(){ p.scrollIntoView({behavior:"smooth", block:"start"}); }, 60); });
+  var gfBtn = $("niniGoFix"); if(gfBtn) gfBtn.addEventListener("click", function(){ showView("viewNini"); var p = $("niniFixPanel"); if(p) setTimeout(function(){ p.scrollIntoView({behavior:"smooth", block:"start"}); }, 60); });
+
+  /* ================= (b) HỎI ĐÁP THEO TRÌNH ĐỘ ================= */
+  function vnNorm(s){
+    return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/\s+/g, " ").trim();
+  }
+  var NINI_QA = [
+    { keys:["good morning", "chao buoi sang", "buoi sang chao"], q:"Chào buổi sáng nói thế nào?", a:"Buổi sáng bác nói: “Good morning.” Buổi chiều: “Good afternoon.” Buổi tối: “Good evening.” Đây là những câu ở Bài 1, Chương 1 đấy ạ." },
+    { keys:["hello", "xin chao", "chao hoi"], q:"“Hello” nghĩa là gì?", a:"“Hello” nghĩa là “xin chào” — chào lúc nào trong ngày cũng được. Thân mật hơn với bạn bè thì nói “Hi.”" },
+    { keys:["tam biet", "goodbye", "bye"], q:"Tạm biệt nói thế nào?", a:"Tạm biệt bác nói: “Goodbye.” Hẹn gặp lại ngày mai: “See you tomorrow.” Chúc ngủ ngon: “Good night.”" },
+    { keys:["cam on", "thank"], q:"Cảm ơn nói thế nào?", a:"Cảm ơn: “Thank you.” hoặc ngắn gọn “Thanks.” Người ta cảm ơn mình thì đáp: “You're welcome.” (Không có chi ạ.)" },
+    { keys:["xin loi", "sorry", "excuse"], q:"Xin lỗi nói thế nào?", a:"Xin lỗi vì làm sai: “I'm sorry.” Còn “Excuse me” là “xin lỗi” để gọi hỏi nhẹ trước khi hỏi ai điều gì, ví dụ hỏi đường." },
+    { keys:["ten", "your name", "gioi thieu ten"], q:"Hỏi tên và giới thiệu tên thế nào?", a:"Hỏi tên: “What's your name?” Trả lời: “My name is …” hoặc “I am …” Ví dụ: “My name is Lan.”" },
+    { keys:["how are you", "khoe khong", "suc khoe"], q:"“How are you?” trả lời thế nào?", a:"“How are you?” là “Bạn có khỏe không?” Trả lời: “I am fine, thank you. And you?” (Tôi khỏe, cảm ơn bạn. Còn bạn thì sao?)" },
+    { keys:["bao nhieu tuoi", "tuoi", "how old"], q:"Hỏi tuổi nói thế nào?", a:"Hỏi tuổi: “How old are you?” Trả lời: “I am sixty years old.” — nhớ có “years old” ở cuối nhé." },
+    { keys:["hoi gia", "bao nhieu tien", "how much"], q:"Hỏi giá nói thế nào?", a:"Hỏi giá một món: “How much is this?” Người bán trả lời: “It is ten dollars.” (Mười đô la ạ.)" },
+    { keys:["mac ca", "giam gia", "dat qua", "discount"], q:"Mặc cả, xin giảm giá nói thế nào?", a:"Xin giảm giá bác nói nhẹ nhàng: “Can I have a discount, please?” Chê đắt: “It is too expensive.” Rẻ là “cheap”." },
+    { keys:["hoi duong", "o dau", "where is"], q:"Hỏi đường nói thế nào?", a:"Mở đầu lịch sự: “Excuse me, where is the market?” Đi thẳng: “Go straight.” Rẽ trái: “Turn left.” Rẽ phải: “Turn right.”" },
+    { keys:["so dem", "dem so", "one two"], q:"Đếm 1 đến 10 thế nào?", a:"Một đến mười: one, two, three, four, five, six, seven, eight, nine, ten. Bác đếm chậm từng số là nhớ ngay." },
+    { keys:["mau sac", "mau do", "mau xanh", "color"], q:"Các màu cơ bản nói thế nào?", a:"Đỏ: red. Xanh dương: blue. Xanh lá: green. Vàng: yellow. Đen: black. Trắng: white. Ví dụ: “a red shirt” (một cái áo đỏ)." },
+    { keys:["dau dau", "dau bung", "bi om", "dau"], q:"Nói mình bị đau thế nào?", a:"Đau đầu: “I have a headache.” Đau bụng: “I have a stomachache.” Bị sốt: “I have a fever.” Đi khám thì nói với bác sĩ như vậy là bác sĩ hiểu ngay." },
+    { keys:["goi mon", "goi do an", "an gi"], q:"Gọi món, gọi đồ nói thế nào?", a:"Gọi đồ bác nói món + “please”: “Two kilos of rice, please.” (Cho tôi hai ký gạo ạ.) Muốn uống nước: “Water, please.”" },
+    { keys:["a va an", "a an", "mao tu", "a/an", "khac nhau giua a va an"], q:"“a” và “an” khác nhau thế nào?", a:"“a” đứng trước từ bắt đầu bằng phụ âm: a book, a car. “an” đứng trước từ bắt đầu bằng nguyên âm a, e, i, o, u: an apple, an egg. Chỉ khác ở âm đầu thôi ạ." },
+    { keys:["so nhieu", "them s", "plural"], q:"Khi nào thêm “-s” vào cuối từ?", a:"Khi nói từ hai cái trở lên: one book → two books. Từ tận cùng bằng s, x, ch, sh thì thêm “-es”: one bus → two buses. Còn lại đa số thêm “-s” thôi ạ." },
+    { keys:["qua khu", "yesterday", "hom qua"], q:"Nói việc hôm qua thì dùng từ thế nào?", a:"Việc đã qua (có “yesterday” — hôm qua) thì động từ đổi sang dạng quá khứ: go → went, eat → ate, buy → bought. Ví dụ: “Yesterday I went to the market.”" },
+    { keys:["gia dinh", "bo me", "gioi thieu gia dinh"], q:"Giới thiệu gia đình thế nào?", a:"Đây là mẹ tôi: “This is my mother.” Đây là bố tôi: “This is my father.” Gia đình tôi có năm người: “There are five people in my family.”" },
+    { keys:["nghe nghiep", "lam nghe gi", "teacher", "bac si"], q:"Nói nghề nghiệp thế nào?", a:"Tôi là giáo viên: “I am a teacher.” Tôi là bác sĩ: “I am a doctor.” Nhớ có “a” trước tên nghề nhé — thiếu “a” là lỗi người Việt hay gặp nhất đấy ạ." },
+    { keys:["thoi tiet", "troi", "sunny", "mua"], q:"Nói thời tiết hôm nay thế nào?", a:"Trời nắng: “Today is sunny.” Trời mưa: “Today is rainy.” Trời nóng: “It is hot today.” Trời lạnh: “It is cold today.”" }
+  ];
+  function niniAnswer(qRaw){
+    var q = vnNorm(qRaw);
+    if(!q) return null;
+    for(var i=0;i<NINI_QA.length;i++){
+      for(var j=0;j<NINI_QA[i].keys.length;j++){
+        if(q.indexOf(vnNorm(NINI_QA[i].keys[j])) >= 0) return NINI_QA[i];
+      }
+    }
+    return null;
+  }
+  window.__niniAnswer = niniAnswer;
+  function qaShow(html){ var o = $("niniQaOut"); if(o){ o.innerHTML = html; o.classList.add("show"); } }
+  function qaAsk(){
+    var v = ($("niniQaText").value || "").trim();
+    if(!v){ qaShow("Bác gõ câu hỏi vào ô trên rồi bấm “Hỏi Nini” nhé."); return; }
+    var hit = niniAnswer(v);
+    if(hit){ qaShow("<b>Nini trả lời:</b> " + esc(hit.a)); }
+    else {
+      qaShow("<span class=\"warn\">Câu này ngoài những gì Nini đã học để trả lời ngay.</span> Phần này Nini chưa chắc nên không trả lời bừa. Bác bấm nút dưới đây, Nini soạn sẵn lệnh hỏi Muse cho bác — Muse là trợ lý mạnh hơn, bác dán lệnh vào ứng dụng Muse là hỏi được. <div class=\"nini3-row\"><button type=\"button\" class=\"btn btn-primary\" id=\"niniQaBridge\">Hỏi Muse câu này</button></div>");
+      var bb = $("niniQaBridge");
+      if(bb) bb.addEventListener("click", function(){ bridgeFill(v); });
+    }
+  }
+  var qaBtn = $("niniQaAsk"); if(qaBtn) qaBtn.addEventListener("click", qaAsk);
+  var qaInp = $("niniQaText"); if(qaInp) qaInp.addEventListener("keydown", function(e){ if(e.key === "Enter") qaAsk(); });
+  var chipsBox = $("niniQaChips");
+  if(chipsBox){
+    NINI_QA.slice(0, 8).forEach(function(item){
+      var c = document.createElement("button");
+      c.type = "button"; c.className = "q-opt"; c.textContent = item.q;
+      c.addEventListener("click", function(){ $("niniQaText").value = item.q; qaAsk(); });
+      chipsBox.appendChild(c);
+    });
+  }
+
+  /* ================= (c) SỬA CÂU SAI ================= */
+  var PLURAL_IRREG = { child:"children", man:"men", woman:"women", person:"people", foot:"feet", tooth:"teeth" };
+  var NOUNS = ["book","apple","banana","egg","friend","shirt","shoe","hat","bag","car","dog","cat","house","tree","flower","chair","table","cup","bottle","kilo","dollar","child","man","woman","person","student","teacher","orange","tomato","potato","photo","box","bus","watch","class","glass","dress","page","pen","key","day","toy","boy","girl","brother","sister","son","daughter"];
+  var VERB3 = { go:"goes", do:"does", have:"has", watch:"watches", wash:"washes", teach:"teaches", like:"likes", want:"wants", need:"needs", work:"works", live:"lives", speak:"speaks", eat:"eats", drink:"drinks", read:"reads", write:"writes", walk:"walks", sit:"sits", stand:"stands", come:"comes", take:"takes", make:"makes", buy:"buys", sell:"sells", open:"opens", close:"closes", help:"helps", call:"calls", play:"plays", cook:"cooks", listen:"listens", look:"looks", wait:"waits", love:"loves", know:"knows", see:"sees", get:"gets", give:"gives", sleep:"sleeps", run:"runs", swim:"swims", sing:"sings", drive:"drives" };
+  var PAST = { go:"went", eat:"ate", drink:"drank", see:"saw", buy:"bought", have:"had", do:"did", say:"said", come:"came", take:"took", make:"made", get:"got", speak:"spoke", read:"read", write:"wrote", give:"gave", sleep:"slept", run:"ran", swim:"swam", sing:"sang", drive:"drove", sell:"sold", sit:"sat", stand:"stood", is:"was", are:"were" };
+  var PROF = ["teacher","doctor","nurse","farmer","driver","cook","worker","student","singer","seller","policeman"];
+  var ADJS = ["happy","hungry","thirsty","tired","fine","ok","okay","good","busy","ready","sick","hot","cold","sad","angry","beautiful","careful","late","early","free","glad","sorry","afraid","sure","big","small","old","young","new","nice","kind","quiet","noisy","easy","hard","clean","dirty","safe"];
+  var COLORS = ["red","blue","green","yellow","black","white","brown","pink","orange","purple","gray","grey"];
+  function pluralOf(n){
+    if(PLURAL_IRREG[n]) return PLURAL_IRREG[n];
+    if(/(s|x|ch|sh)$/.test(n)) return n + "es";
+    if(/[^aeiou]y$/.test(n)) return n.slice(0, -1) + "ies";
+    return n + "s";
+  }
+  function singularOf(n){
+    for(var k in PLURAL_IRREG){ if(PLURAL_IRREG[k] === n) return k; }
+    if(/ies$/.test(n)) return n.slice(0, -3) + "y";
+    if(/(ses|xes|ches|shes)$/.test(n)) return n.slice(0, -2);
+    if(/s$/.test(n) && !/ss$/.test(n)) return n.slice(0, -1);
+    return n;
+  }
+  function capFirst(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
+  function niniFixSentence(raw){
+    var original = String(raw || "").trim().replace(/\s+/g, " ");
+    if(!original) return { status:"unsure", fixed:null, explains:["Bác chưa gõ câu nào."] };
+    var s = original, explains = [];
+    function rep(re, fn, why){
+      var before = s;
+      s = s.replace(re, fn);
+      if(s !== before && why) explains.push(why);
+    }
+    /* R8: don't/doesn't + has */
+    rep(/\b(He|She|It)\s+don't\b/g, function(m, p){ return p + " doesn't"; }, "Với “he/she/it” phải dùng “doesn't”, không dùng “don't”.");
+    rep(/\b(I|You|We|They)\s+doesn't\b/g, function(m, p){ return p + " don't"; }, "Với “I/you/we/they” phải dùng “don't”, không dùng “doesn't”.");
+    rep(/\b(don't|doesn't)\s+has\b/g, function(m, p){ return p + " have"; }, "Sau “don't/doesn't” động từ trở về dạng gốc: “has” thành “have”.");
+    /* R4: quá khứ với yesterday/last ... */
+    if(/\b(yesterday|last night|last week|last month|last year)\b/i.test(s)){
+      for(var pv in PAST){
+        if(pv === "is" || pv === "are") continue;
+        var re4 = new RegExp("\\b" + pv + "\\b", "i");
+        if(re4.test(s) && !new RegExp("\\b" + PAST[pv] + "\\b", "i").test(s)){
+          s = s.replace(re4, function(m){ return (m.charAt(0) === m.charAt(0).toUpperCase()) ? capFirst(PAST[pv]) : PAST[pv]; });
+          explains.push("Câu có “yesterday/last…” (đã qua) nên động từ đổi sang quá khứ: “" + pv + "” thành “" + PAST[pv] + "”.");
+          break;
+        }
+      }
+    }
+    /* R3: ngôi thứ ba số ít thêm -s */
+    rep(/\b(He|She|It)\s+([a-z]+)\b/g, function(m, sub, v){
+      if(VERB3[v] && VERB3[v] !== v) { explains.push("Chủ ngữ “" + sub.toLowerCase() + "” (ngôi thứ ba số ít) thì động từ thêm “-s”: “" + v + "” thành “" + VERB3[v] + "”."); return sub + " " + VERB3[v]; }
+      return m;
+    }, "");
+    /* R1: số nhiều sau số lượng */
+    rep(/\b(two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|many|some|\d+)\s+([a-z]+)\b/gi, function(m, q, n){
+      var low = n.toLowerCase();
+      if(NOUNS.indexOf(low) >= 0){ explains.push("Từ hai cái trở lên phải có “-s” số nhiều: “" + low + "” thành “" + pluralOf(low) + "”."); return q + " " + pluralOf(low); }
+      return m;
+    }, "");
+    /* R2: one + số nhiều */
+    rep(/\bone\s+([a-z]+)\b/gi, function(m, n){
+      var low = n.toLowerCase(), sg = singularOf(low);
+      if(sg !== low && NOUNS.indexOf(sg) >= 0){ explains.push("“One” là một cái nên dùng dạng số ít: “" + low + "” thành “" + sg + "”."); return "one " + sg; }
+      return m;
+    }, "");
+    /* R5: a/an */
+    rep(/\ba\s+([aeiou][a-z]*)\b/gi, function(m, w){ if(w.toLowerCase() === "one" || w.toLowerCase() === "once" || /^eu/i.test(w)) return m; explains.push("Trước từ bắt đầu bằng nguyên âm (a, e, i, o, u) dùng “an”: “a " + w.toLowerCase() + "” thành “an " + w.toLowerCase() + "”."); return "an " + w; }, "");
+    rep(/\ban\s+([^aeiou\s][a-z]*)\b/gi, function(m, w){ if(["hour","honest","heir"].indexOf(w.toLowerCase()) >= 0) return m; explains.push("Trước từ bắt đầu bằng phụ âm dùng “a”: “an " + w.toLowerCase() + "” thành “a " + w.toLowerCase() + "”."); return "a " + w; }, "");
+    /* R6: thiếu mạo từ trước nghề nghiệp */
+    rep(/\b(am|is|are)\s+([a-z]+)\b/gi, function(m, be, w){
+      if(PROF.indexOf(w.toLowerCase()) >= 0){ var art = /^[aeiou]/i.test(w) ? "an" : "a"; explains.push("Trước tên nghề phải có “" + art + "”: “" + be + " " + w.toLowerCase() + "” thành “" + be + " " + art + " " + w.toLowerCase() + "”."); return be + " " + art + " " + w; }
+      return m;
+    }, "");
+    /* R7: thiếu động từ be trước tính từ */
+    rep(/^(I|He|She|It|We|They|You)\s+(very\s+)?([a-z]+)\b/i, function(m, sub, very, adj){
+      if(ADJS.indexOf(adj.toLowerCase()) >= 0){
+        var be = (sub.toLowerCase() === "i") ? "am" : ((sub.toLowerCase() === "he" || sub.toLowerCase() === "she" || sub.toLowerCase() === "it") ? "is" : "are");
+        explains.push("Trước tính từ phải có động từ “be”: “" + sub + "” đi với “" + be + "”.");
+        return sub + " " + be + " " + (very || "") + adj;
+      }
+      return m;
+    }, "");
+    /* R9: modal + to */
+    rep(/\b(can|could|will|would|must|should|may)\s+to\s+([a-z]+)\b/gi, function(m, md, v){ explains.push("Sau “" + md.toLowerCase() + "” dùng động từ gốc, không có “to”: bỏ “to” trước “" + v.toLowerCase() + "”."); return md + " " + v; }, "");
+    /* R10: more + so sánh hơn */
+    rep(/\bmore\s+(better|bigger|smaller|cheaper|faster|slower|older|younger|taller|shorter|longer|easier|harder)\b/gi, function(m, c){ explains.push("“" + c.toLowerCase() + "” đã là dạng so sánh hơn rồi, không cần “more” nữa."); return c; }, "");
+    /* R11: giới từ */
+    rep(/\bin\s+(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b/g, function(m, d){ explains.push("Trước thứ trong tuần dùng “on”, không dùng “in”: “on " + d + "”."); return "on " + d; }, "");
+    rep(/\bat\s+(morning|afternoon|evening)\b/gi, function(m, t){ explains.push("Buổi trong ngày đi với “in the”: “in the " + t.toLowerCase() + "”."); return "in the " + t; }, "");
+    rep(/\blisten\s+(music|the radio|radio)\b/gi, function(m, w){ explains.push("“Listen” nghe ai/cái gì phải có “to”: “listen to " + w.toLowerCase() + "”."); return "listen to " + w; }, "");
+    rep(/\bgo\s+to\s+home\b/gi, function(){ explains.push("“Home” trong “go home” không có “to”: nói “go home”."); return "go home"; }, "");
+    /* R12: trật tự câu hỏi */
+    rep(/^(Where|When|What|Why|How)\s+you\s+([a-z]+)\b/i, function(m, wh, v){
+      if(VERB3[v.toLowerCase()] || PAST[v.toLowerCase()] || ["live","work","go","come","like","want","need","speak","eat","drink","buy","have"].indexOf(v.toLowerCase()) >= 0){
+        explains.push("Câu hỏi với “you” phải có “do”: “" + wh + " do you " + v.toLowerCase() + "…?”");
+        return wh + " do you " + v;
+      }
+      return m;
+    }, "");
+    rep(/^What\s+your\s+name\b/i, function(){ explains.push("Hỏi tên phải có “is”: “What is your name?”"); return "What is your name"; }, "");
+    /* R13: tính từ đứng sau danh từ */
+    rep(/\b(a|an|the)\s+([a-z]+)\s+([a-z]+)\b/gi, function(m, art, n, adj){
+      var nl = n.toLowerCase(), al = adj.toLowerCase();
+      if(NOUNS.indexOf(nl) >= 0 && (COLORS.indexOf(al) >= 0 || ["big","small","new","old","good","beautiful"].indexOf(al) >= 0)){
+        explains.push("Tiếng Anh để tính từ TRƯỚC danh từ: “" + al + " " + nl + "”, không phải “" + nl + " " + al + "”.");
+        var a2 = (art.toLowerCase() === "an" || /^[aeiou]/i.test(al)) ? art : art;
+        return a2 + " " + adj + " " + n;
+      }
+      return m;
+    }, "");
+
+    explains = explains.filter(function(e, i){ return e && explains.indexOf(e) === i; });
+    if(explains.length){
+      return { status:"fixed", fixed:s, explains:explains };
+    }
+    /* Không luật nào khớp: chỉ dám nói "không thấy lỗi" khi câu ngắn và toàn từ đã học */
+    var words = s.toLowerCase().replace(/[^a-z0-9' ]/g, " ").split(/\s+/).filter(Boolean);
+    var known = null;
+    try{
+      known = {};
+      allVocab().forEach(function(v){ String(v.en || "").toLowerCase().split(/\s+/).forEach(function(w){ known[w] = 1; known[singularOf(w)] = 1; }); });
+      NOUNS.forEach(function(w){ known[w] = 1; known[pluralOf(w)] = 1; });
+      for(var k3 in VERB3){ known[k3] = 1; known[VERB3[k3]] = 1; }
+      for(var k4 in PAST){ known[k4] = 1; known[PAST[k4]] = 1; }
+      PROF.forEach(function(w){ known[w] = 1; });
+      ADJS.forEach(function(w){ known[w] = 1; });
+      COLORS.forEach(function(w){ known[w] = 1; });
+      ["i","you","he","she","it","we","they","am","is","are","was","were","the","a","an","my","your","his","her","our","their","this","that","to","in","on","at","of","for","with","and","or","but","not","no","yes","do","does","did","have","has","had","can","could","will","would","must","should","very","too","now","today","yesterday","tomorrow","here","there","what","where","when","why","how","many","much","one","two","three","four","five","six","seven","eight","nine","ten","please","thank","thanks","hello","hi","good","morning","afternoon","evening","night"].forEach(function(w){ known[w] = 1; });
+    }catch(e){ known = null; }
+    var allKnown = known && words.length > 0 && words.length <= 9 && words.every(function(w){ return known[w] || known[singularOf(w)]; });
+    if(allKnown){
+      return { status:"ok", fixed:s, explains:["Nini đọc kỹ rồi — trong những lỗi Nini biết kiểm tra (số nhiều, mạo từ, thì, thiếu “be”, giới từ, trật tự từ), Nini không thấy lỗi nào. Bác viết tốt lắm!"] };
+    }
+    return { status:"unsure", fixed:null, explains:["Câu này dài hoặc có từ ngoài những bài Nini đã học, nên phần này Nini chưa chắc. Nini không sửa bừa — bác bấm nút “Hỏi Muse câu này” ở dưới, Nini soạn sẵn lệnh cho bác."] };
+  }
+  window.__niniFix = niniFixSentence;
+  function fixRun(){
+    var v = ($("niniFixText").value || "").trim();
+    var o = $("niniFixOut"); if(!o) return;
+    var r = niniFixSentence(v);
+    if(r.status === "fixed"){
+      o.innerHTML = "<div>Câu của bác: “" + esc(v) + "”</div><div class=\"fix-en\">Câu đúng: “" + esc(r.fixed) + "”</div>" + r.explains.map(function(e){ return "<div>• " + esc(e) + "</div>"; }).join("");
+    } else if(r.status === "ok"){
+      o.innerHTML = "<div class=\"fix-en\">“" + esc(r.fixed) + "”</div>" + r.explains.map(function(e){ return "<div>• " + esc(e) + "</div>"; }).join("");
+    } else {
+      o.innerHTML = "<span class=\"warn\">" + esc(r.explains[0]) + "</span>" + (v ? " <div class=\"nini3-row\"><button type=\"button\" class=\"btn btn-primary\" id=\"niniFixBridge\">Hỏi Muse câu này</button></div>" : "");
+      var bb = $("niniFixBridge");
+      if(bb) bb.addEventListener("click", function(){ bridgeFill("Hãy sửa câu tiếng Anh này và giải thích bằng tiếng Việt thật dễ hiểu: “" + v + "”"); });
+    }
+    o.classList.add("show");
+  }
+  var fixBtn = $("niniFixBtn"); if(fixBtn) fixBtn.addEventListener("click", fixRun);
+  var fixInp = $("niniFixText"); if(fixInp) fixInp.addEventListener("keydown", function(e){ if(e.key === "Enter") fixRun(); });
+
+  /* ================= (d) CẦU NỐI "LỆNH GỬI CLAUDE" ================= */
+  function bridgeCompose(q){
+    var qq = (q || "").trim() || "(bác gõ câu muốn hỏi vào ô phía trên rồi bấm Soạn lệnh)";
+    return "Tôi đang học tiếng Anh trên trang “Học Tiếng Anh Cho Người Mới Bắt Đầu”. Trình độ của tôi: " + levelLabel() + ". Bài tôi đang học: " + curLessonLabel() + ". Tôi là người lớn tuổi mới học lại tiếng Anh, hãy trả lời bằng tiếng Việt thật dễ hiểu, chậm rãi, chỉ dùng tiếng Anh ở trình độ Pre-A1/A1 và cho ví dụ ngắn. Câu tôi muốn hỏi: " + qq;
+  }
+  function bridgeFill(q){
+    var inp = $("niniBridgeQ"); if(inp) inp.value = q || "";
+    var t = $("niniBridgeText"); if(t) t.value = bridgeCompose(q);
+    var p = $("niniBridgePanel"); if(p) p.scrollIntoView({behavior:"smooth", block:"start"});
+    var n = $("niniBridgeNote"); if(n) n.textContent = "Nini đã soạn sẵn lệnh ở ô trên. Bác bấm “Sao chép lệnh” rồi dán vào ứng dụng Muse để hỏi.";
+  }
+  window.__niniBridgeCompose = bridgeCompose;
+  var mkBtn = $("niniBridgeMake"); if(mkBtn) mkBtn.addEventListener("click", function(){ bridgeFill(($("niniBridgeQ").value || "").trim()); });
+  var cpBtn = $("niniBridgeCopy"); if(cpBtn) cpBtn.addEventListener("click", function(){
+    var t = $("niniBridgeText"); if(!t) return;
+    if(!t.value) bridgeFill(($("niniBridgeQ").value || "").trim());
+    function done(){ var n = $("niniBridgeNote"); if(n) n.textContent = "Đã sao chép lệnh. Bác mở ứng dụng Muse, dán vào khung trò chuyện và gửi là hỏi được. Nini không tự gửi gì đi đâu ạ."; }
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t.value).then(done, function(){ t.select(); try{ document.execCommand("copy"); }catch(e){} done(); }); }
+    else { t.select(); try{ document.execCommand("copy"); }catch(e){} done(); }
+  });
+  var bt = $("niniBridgeText"); if(bt) bt.value = bridgeCompose("");
 })();
 </script>
 <script>
