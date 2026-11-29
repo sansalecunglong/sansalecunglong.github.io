@@ -102,7 +102,7 @@ window.addEventListener('error', e => { state.errors.push(String(e.message || e.
 
 env.allowLocalModels = false;
 env.allowRemoteModels = true;
-env.backends.onnx.wasm.wasmPaths = './vendor/';
+env.backends.onnx.wasm.wasmPaths = new URL('./vendor/', document.baseURI).href;
 const THREADS = (typeof crossOriginIsolated !== 'undefined' && crossOriginIsolated) ? Math.min(4, navigator.hardwareConcurrency || 1) : 1;
 env.backends.onnx.wasm.numThreads = THREADS;
 $('mThreads').textContent = THREADS + (crossOriginIsolated ? '' : ' (trang chưa bật cách ly đa luồng)');
