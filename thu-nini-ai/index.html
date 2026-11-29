@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Thử Nini AI — model chạy ngay trên máy</title>
+<title>Thử Nini AI — engine Rust (Candle) chạy ngay trên máy</title>
 <style>
   * { box-sizing: border-box; }
   body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; margin: 0; background: #F0F6FF; color: #14213d; }
@@ -37,25 +37,26 @@
 </head>
 <body>
 <div class="wrap">
-  <h1>🧪 Thử Nini AI trên máy</h1>
-  <div class="sub">Trang ĐO THỬ: một model AI nhỏ chạy <b>ngay trong trình duyệt</b>, không gửi dữ liệu đi đâu. Mục đích: xem Nini có trò chuyện tự nhiên ở mức A1 được không, và máy phải tải/chạy nặng tới đâu.</div>
+  <h1>🧪 Thử Nini AI trên máy — bản Rust</h1>
+  <div class="sub">Trang ĐO THỬ: một model AI nhỏ chạy <b>ngay trong trình duyệt</b> bằng engine <b>Rust (Candle)</b>, không gửi dữ liệu đi đâu. Mục đích: xem Nini có trò chuyện tự nhiên ở mức A1 được không, và máy phải tải/chạy nặng tới đâu.</div>
 
   <div class="card">
     <h2>📊 Số đo thật</h2>
-    <div class="kv"><span>Engine</span><b id="mEngine">Transformers.js 3.8.1 + ONNX Runtime Web (WebAssembly, CPU)</b></div>
-    <div class="kv"><span>Model</span><b>Qwen2.5-0.5B-Instruct (q4f16)</b></div>
-    <div class="kv"><span>Dung lượng phải tải</span><b>494,5 MB (tải 1 lần, máy tự lưu)</b></div>
+    <div class="kv"><span>Engine</span><b>Candle (Rust → WebAssembly) — engine Rust thật</b></div>
+    <div class="kv"><span>Dung lượng engine WASM</span><b id="mWasm">—</b></div>
+    <div class="kv"><span>Model</span><b>Qwen2.5-0.5B-Instruct (GGUF Q4_K_M)</b></div>
+    <div class="kv"><span>Dung lượng model</span><b>491,4 MB — tải stream từ Hugging Face khi mở trang (không host trên GitHub)</b></div>
     <div class="kv"><span>Trạng thái</span><b id="mStatus">Chưa nạp</b></div>
     <div class="kv"><span>Đã tải về</span><b id="mDown">0 MB</b></div>
     <div class="kv"><span>Thời gian nạp model</span><b id="mLoad">—</b></div>
     <div class="kv"><span>Tốc độ sinh chữ (lượt gần nhất)</span><b id="mTps">—</b></div>
     <div class="kv"><span>Tốc độ sinh chữ (trung bình)</span><b id="mTpsAvg">—</b></div>
-    <div class="kv"><span>Luồng xử lý WASM</span><b id="mThreads">—</b></div>
+    <div class="kv"><span>Luồng giao diện</span><b>Sinh chữ chạy trong Web Worker — trang không bị đơ</b></div>
     <progress id="prog" value="0" max="100" style="display:none"></progress>
     <div style="height:10px"></div>
-    <button class="primary" id="loadBtn">⬇️ Nạp model (tải 494,5 MB — chỉ lần đầu)</button>
+    <button class="primary" id="loadBtn">⬇️ Nạp model (tải ~491 MB — chỉ lần đầu)</button>
     <button class="secondary" id="runCasesBtn" disabled>▶️ Chạy 5 ca đo mẫu</button>
-    <p class="note">Lưu ý: trang này dùng engine dự phòng Transformers.js để đo thử phần <i>model + cách trò chuyện</i>. Engine Rust (Candle) đang được thử dựng riêng — kết quả nằm trong báo cáo của Muse, trang này không phải bản Rust.</p>
+    <p class="note">Bản này dùng đúng engine <b>Candle viết bằng Rust</b> biên dịch sang WebAssembly (khác bản đo trước dùng Transformers.js). Model là Qwen2.5-0.5B-Instruct — model <i>không</i> có phần suy luận ẩn (không reasoning) nên không bị kẹt như Qwen3 ở lượt trước. Mỗi câu trả lời giới hạn tối đa 120 token.</p>
   </div>
 
   <div class="card">
@@ -74,10 +75,10 @@
 </div>
 
 <script type="module">
-import { pipeline, env, TextStreamer } from './vendor/transformers.min.js';
-
-const MODEL_ID = 'onnx-community/Qwen2.5-0.5B-Instruct';
-const MODEL_BYTES = 494493928; // đo từ Hugging Face API: model_q4f16.onnx + tokenizer
+const MODEL_URL = 'https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/qwen2.5-0.5b-instruct-q4_k_m.gguf';
+const MODEL_BYTES = 491400032; // đo từ Hugging Face API
+const TOKENIZER_URL = './tokenizer.json';
+const MAX_TOKENS = 120;
 const SYSTEM = `You are Nini, a kind friend and English tutor for a Vietnamese beginner. The learner's English is level A1.
 Rules:
 - Speak English in VERY simple, short sentences. Only easy A1 words.
@@ -96,106 +97,102 @@ const CASES = [
 ];
 
 const $ = id => document.getElementById(id);
-const state = { gen: null, loadMs: null, downloaded: {}, results: [], tpsList: [], errors: [], busy: false, history: [] };
+const state = { ready: false, loadMs: null, results: [], tpsList: [], errors: [], busy: false };
 window.NINI = state;
 window.addEventListener('error', e => { state.errors.push(String(e.message || e.error)); });
 
-env.allowLocalModels = false;
-env.allowRemoteModels = true;
-env.backends.onnx.wasm.wasmPaths = new URL('./vendor/', document.baseURI).href;
-const THREADS = (typeof crossOriginIsolated !== 'undefined' && crossOriginIsolated) ? Math.min(4, navigator.hardwareConcurrency || 1) : 1;
-env.backends.onnx.wasm.numThreads = THREADS;
-$('mThreads').textContent = THREADS + (crossOriginIsolated ? '' : ' (trang chưa bật cách ly đa luồng)');
+const worker = new Worker('./worker.js', { type: 'module' });
+let pending = null; // {kind:'chat'|'case', resolve, bubble?/box?, idx?}
+worker.addEventListener('error', e => {
+  state.errors.push('WORKER: ' + (e.message || 'worker error'));
+  if (pending) { pending.reject(new Error(e.message || 'worker error')); pending = null; }
+});
 
 function fmtMB(b) { return (b / 1e6).toFixed(1).replace('.', ',') + ' MB'; }
+function fmtSec(s) { return s.toFixed(1).replace('.', ',') + ' giây'; }
+function fmtTps(t) { return t.toFixed(2).replace('.', ',') + ' token/giây'; }
 function addMsg(text, who) {
   const d = document.createElement('div');
   d.className = 'msg ' + who; d.textContent = text;
   $('chat').appendChild(d); d.scrollIntoView({ block: 'end' });
   return d;
 }
+function noteTps(tps) {
+  if (!(tps > 0)) return;
+  state.tpsList.push(tps);
+  $('mTps').textContent = fmtTps(tps);
+  const avg = state.tpsList.reduce((a, b) => a + b, 0) / state.tpsList.length;
+  $('mTpsAvg').textContent = fmtTps(avg);
+}
 
-async function loadModel() {
-  if (state.gen || state.busy) return;
-  state.busy = true;
-  $('loadBtn').disabled = true;
-  $('prog').style.display = 'block';
-  $('mStatus').textContent = 'Đang tải model…';
-  const t0 = performance.now();
-  try {
-    state.gen = await pipeline('text-generation', MODEL_ID, {
-      dtype: 'q4f16',
-      device: 'wasm',
-      progress_callback: (p) => {
-        if (p && p.file && typeof p.loaded === 'number') {
-          state.downloaded[p.file] = Math.max(state.downloaded[p.file] || 0, p.loaded);
-          const sum = Object.values(state.downloaded).reduce((a, b) => a + b, 0);
-          $('mDown').textContent = fmtMB(sum);
-          $('prog').value = Math.min(100, sum / MODEL_BYTES * 100);
-        }
-        if (p && p.status) $('mStatus').textContent = 'Đang tải: ' + (p.file || p.status);
-      },
-    });
-    state.loadMs = performance.now() - t0;
-    $('mLoad').textContent = (state.loadMs / 1000).toFixed(1).replace('.', ',') + ' giây';
+worker.onmessage = (e) => {
+  const d = e.data;
+  if (d.type === 'progress') {
+    $('mDown').textContent = fmtMB(d.received) + (d.total ? ' / ' + fmtMB(d.total) : '');
+    if (d.total) $('prog').value = Math.min(100, d.received / d.total * 100);
+    $('mStatus').textContent = 'Đang tải model từ Hugging Face…';
+  } else if (d.type === 'status') {
+    $('mStatus').textContent = d.text;
+  } else if (d.type === 'ready') {
+    state.ready = true;
+    state.loadMs = d.loadMs;
+    $('mLoad').textContent = fmtSec(d.loadMs / 1000) + ' (gồm tải ' + fmtMB(d.modelBytes) + ' + dựng model ' + fmtSec(d.parseMs / 1000) + ')';
     $('mStatus').textContent = 'Đã sẵn sàng ✓';
     $('prog').style.display = 'none';
     $('runCasesBtn').disabled = false;
     $('sendBtn').disabled = false;
+    $('loadBtn').disabled = true;
+    state.busy = false;
     addMsg('Nini đã sẵn sàng. Bác cứ viết tiếng Anh đơn giản, Nini trả lời ngay tại đây.', 'sys');
-  } catch (err) {
-    state.errors.push('LOAD: ' + (err && err.message || err));
-    $('mStatus').textContent = 'Nạp model LỖI: ' + (err && err.message || err);
-    $('loadBtn').disabled = false;
+  } else if (d.type === 'partial') {
+    if (pending && pending.bubble) pending.bubble.textContent = d.text;
+    if (pending && pending.box) pending.box.querySelector('.a').textContent = 'Nini: ' + d.text;
+  } else if (d.type === 'done') {
+    if (pending) { pending.resolve(d); pending = null; }
+  } else if (d.type === 'case-done') {
+    if (pending) { pending.resolve(d); pending = null; }
+  } else if (d.type === 'error') {
+    state.errors.push('WORKER: ' + d.message);
+    if (pending) { pending.reject(new Error(d.message)); pending = null; }
+    else { $('mStatus').textContent = 'LỖI: ' + d.message; state.busy = false; $('loadBtn').disabled = false; }
   }
-  state.busy = false;
+};
+
+function askWorker(msg) {
+  return new Promise((resolve, reject) => {
+    pending = { resolve, reject };
+    worker.postMessage(msg);
+  });
 }
 
-async function generate(messages, bubble) {
-  let tokens = 0, firstTokAt = null, partial = '';
-  const t0 = performance.now();
-  const streamer = new TextStreamer(state.gen.tokenizer, {
-    skip_prompt: true, skip_special_tokens: true,
-    callback_function: (text) => {
-      if (firstTokAt === null) firstTokAt = performance.now();
-      tokens++; partial += text;
-      if (bubble) bubble.textContent = partial;
-    },
-  });
-  const out = await state.gen(messages, {
-    max_new_tokens: 80, do_sample: true, temperature: 0.7, top_p: 0.9, streamer,
-  });
-  const tEnd = performance.now();
-  let text = '';
-  try {
-    const gt = out[0].generated_text;
-    text = Array.isArray(gt) ? gt[gt.length - 1].content : String(gt);
-  } catch (e) { text = partial; }
-  text = (text || partial || '').trim();
-  const decodeSec = firstTokAt !== null ? (tEnd - firstTokAt) / 1000 : (tEnd - t0) / 1000;
-  const tps = tokens > 0 && decodeSec > 0 ? tokens / decodeSec : 0;
-  if (tps > 0) {
-    state.tpsList.push(tps);
-    $('mTps').textContent = tps.toFixed(1).replace('.', ',') + ' token/giây';
-    const avg = state.tpsList.reduce((a, b) => a + b, 0) / state.tpsList.length;
-    $('mTpsAvg').textContent = avg.toFixed(1).replace('.', ',') + ' token/giây';
-  }
-  return { text, tokens, seconds: (tEnd - t0) / 1000, tokPerSec: tps };
+async function loadModel() {
+  if (state.ready || state.busy) return;
+  state.busy = true;
+  $('loadBtn').disabled = true;
+  $('prog').style.display = 'block';
+  $('mStatus').textContent = 'Đang khởi tạo engine Rust (WASM)…';
+  worker.postMessage({ type: 'load', modelUrl: MODEL_URL, modelBytes: MODEL_BYTES, tokenizerUrl: TOKENIZER_URL, system: SYSTEM });
 }
+
+// Show the real WASM engine size.
+fetch('./pkg/candle_wasm_example_nini_qwen2_bg.wasm', { method: 'HEAD' })
+  .then(r => { const n = Number(r.headers.get('Content-Length')); if (n > 0) $('mWasm').textContent = fmtMB(n); })
+  .catch(() => {});
 
 async function sendChat() {
   const v = $('inp').value.trim();
-  if (!v || !state.gen || state.busy) return;
+  if (!v || !state.ready || state.busy) return;
   $('inp').value = '';
   state.busy = true; $('sendBtn').disabled = true;
   addMsg(v, 'user');
   const bubble = addMsg('…', 'nini');
-  state.history.push({ role: 'user', content: v });
-  const msgs = [{ role: 'system', content: SYSTEM }, ...state.history.slice(-8)];
   try {
-    const r = await generate(msgs, bubble);
+    pending = null;
+    const p = askWorker({ type: 'chat', text: v, maxTokens: MAX_TOKENS });
+    pending.bubble = bubble;
+    const r = await p;
     bubble.textContent = r.text;
-    state.history.push({ role: 'assistant', content: r.text });
+    noteTps(r.tps);
   } catch (err) {
     state.errors.push('GEN: ' + (err && err.message || err));
     bubble.textContent = '(Nini gặp lỗi: ' + (err && err.message || err) + ')';
@@ -204,7 +201,7 @@ async function sendChat() {
 }
 
 async function runCases() {
-  if (!state.gen || state.busy) return;
+  if (!state.ready || state.busy) return;
   state.busy = true; $('runCasesBtn').disabled = true; $('sendBtn').disabled = true;
   $('casesCard').style.display = 'block';
   $('cases').innerHTML = '';
@@ -217,10 +214,13 @@ async function runCases() {
     box.children[1].textContent = q;
     $('cases').appendChild(box);
     try {
-      const r = await generate([{ role: 'system', content: SYSTEM }, { role: 'user', content: q }], null);
+      const p = askWorker({ type: 'case', idx: i, text: q, system: SYSTEM, maxTokens: MAX_TOKENS });
+      pending.box = box;
+      const r = await p;
       box.querySelector('.a').textContent = 'Nini: ' + r.text;
-      box.querySelector('.meta').textContent = r.tokens + ' token · ' + r.seconds.toFixed(1).replace('.', ',') + ' giây · ' + r.tokPerSec.toFixed(1).replace('.', ',') + ' token/giây';
-      state.results.push({ q, a: r.text, tokens: r.tokens, seconds: r.seconds, tokPerSec: r.tokPerSec });
+      box.querySelector('.meta').textContent = r.tokens + ' token · ' + fmtSec(r.seconds) + ' · ' + fmtTps(r.tps);
+      state.results.push({ q, a: r.text, tokens: r.tokens, seconds: r.seconds, tokPerSec: r.tps });
+      noteTps(r.tps);
     } catch (err) {
       state.errors.push('CASE' + (i + 1) + ': ' + (err && err.message || err));
       box.querySelector('.a').textContent = 'Nini: (LỖI: ' + (err && err.message || err) + ')';
@@ -228,6 +228,8 @@ async function runCases() {
       state.results.push({ q, a: null, error: String(err && err.message || err) });
     }
   }
+  // Restore a clean conversation for manual chat.
+  worker.postMessage({ type: 'reset', system: SYSTEM });
   window.__niniDone = true;
   state.busy = false; $('runCasesBtn').disabled = false; $('sendBtn').disabled = false;
 }
