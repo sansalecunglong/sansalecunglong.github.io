@@ -2903,6 +2903,37 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
 .nini3-scen .btn{min-height:56px;font-size:18px;border-radius:14px;width:100%;text-align:left;justify-content:flex-start}
 .nini3-scen .btn[disabled]{opacity:.55}
 </style>
+<style id="nini-call-css-v65">
+/* V65 GOI NINI — panel "Gọi Nini — nói chuyện trực tiếp" trong viewNini.
+   Chép nguyên diện mạo bản thử đã kiểm chứng đạt (goi-nini/index.html):
+   avatar cam, bong bóng hội thoại, nút gọi xanh lá / cúp máy đỏ, chữ to. */
+.nc-head{display:flex;gap:16px;align-items:center}
+.nc-avatar{flex:0 0 auto;width:84px;height:84px;border-radius:50%;background:linear-gradient(145deg,#ffb03a,#ff6a2b);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;color:#fff;border:4px solid #ffe3c2}
+.nc-avatar.dang-noi{animation:ncNhip 1s infinite alternate}
+@keyframes ncNhip{from{transform:scale(1)}to{transform:scale(1.06)}}
+.nc-status{font-size:18px;color:var(--muted);font-weight:600;min-height:26px;margin:10px 0 12px}
+.nc-call-btn,.nc-hang-btn{border:none;cursor:pointer;width:100%;min-height:64px;border-radius:999px;font-size:22px;font-weight:700;color:#fff}
+.nc-call-btn{background:#22a06b}
+.nc-hang-btn{background:#d64541}
+.nc-call-btn:active,.nc-hang-btn:active{transform:scale(.98)}
+.nc-chat{margin-top:16px;display:none}
+.nc-bong{background:#fff;color:#16110d;border-radius:18px;padding:14px 16px;margin-bottom:10px;font-size:19px;line-height:1.5;text-align:left;box-shadow:0 3px 10px rgba(0,0,0,.12);white-space:pre-wrap;word-break:break-word}
+.nc-bong.nini{border-left:6px solid #ff6a2b}
+.nc-bong.bac{border-left:6px solid #2563EB;background:#eef4ff}
+.nc-bong .nhan{display:block;font-size:14px;font-weight:700;color:#888;margin-bottom:4px}
+.nc-input{display:none;margin-top:6px}
+.nc-mic-btn{border:none;cursor:pointer;width:100%;min-height:64px;border-radius:999px;background:#2563EB;color:#fff;font-size:22px;font-weight:700;margin-bottom:10px}
+.nc-mic-btn.dang-nghe{background:#d64541}
+.nc-mic-btn[disabled]{opacity:.55;cursor:default}
+.nc-type-row{display:flex;gap:8px}
+.nc-type-row input{flex:1;min-height:56px;border-radius:14px;border:2px solid #c9d6f2;padding:0 14px;font-size:19px;min-width:0}
+.nc-type-row button{border:none;cursor:pointer;min-height:56px;padding:0 22px;border-radius:14px;background:#ffb03a;font-size:19px;font-weight:700;color:#4a2c00}
+.nc-summary{display:none;background:#fff8ec;color:#16110d;border:2px solid #ffb03a;border-radius:20px;padding:20px;margin-top:16px;text-align:left;font-size:19px;line-height:1.55}
+.nc-summary h4{font-size:23px;margin:0 0 8px}
+.nc-summary .diem{font-size:30px;font-weight:800;color:#ff6a2b}
+.nc-summary ul{margin:6px 0 6px 22px}
+.nc-note{display:none;background:#fff3f3;border:2px solid #d64541;color:#8c1f1a;border-radius:16px;padding:14px 16px;margin-top:14px;font-size:18px;text-align:center}
+</style>
 </head>
 <body>
 <!-- V38 ICON PHOSPHOR: sprite Phosphor Duotone (32 symbol, fill=currentColor) -->
@@ -3682,6 +3713,37 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
       <button type="button" class="btn btn-ghost btn-sm" data-backhome>Quay lại trang chính</button>
       <h2>Trợ lý giáo viên Nini</h2>
       <div class="lesson-goal">Nini chào bác! Ở đây có hai việc Nini giúp bác: làm bài kiểm tra soạn riêng theo sức học của bác, và luyện phản xạ — Nini hỏi, bác đáp ngay. Cứ thong thả, sai thì Nini đưa vào mục ôn lại, không có gì phải ngại. Giờ Nini còn giúp bác thêm ba việc nữa: <b>đóng vai hội thoại</b> theo đúng tình huống từng chương, <b>trả lời câu hỏi dễ</b> ngay trong trang, và <b>sửa câu tiếng Anh</b> bác tự viết.</div>
+    </div>
+    <!-- V65 GOI NINI: panel goi thoai truc tiep (proxy Apps Script + Groq) -->
+    <div class="panel" id="ncPanel" style="margin-top:16px">
+      <h3>📞 Gọi Nini — nói chuyện trực tiếp</h3>
+      <p class="panel-sub">Bác bấm nút Gọi, Nini chào trước rồi hai cô cháu nói chuyện tiếng Anh thoải mái — nói bằng mic hoặc gõ chữ đều được. Nini nghe, sửa nhẹ và trò chuyện cùng bác. Nói xong bác bấm Cúp máy để xem tổng kết buổi nói chuyện.</p>
+      <div class="nc-head">
+        <div class="nc-avatar" id="ncAvatar">Nini</div>
+        <div>
+          <div style="font-size:22px;font-weight:700">Cô Nini</div>
+          <div class="nc-status" id="ncStatus">Bấm nút Gọi để bắt đầu nhé.</div>
+        </div>
+      </div>
+      <button type="button" class="nc-call-btn" id="ncCallBtn">📞 Gọi Nini</button>
+      <button type="button" class="nc-hang-btn" id="ncHangBtn" style="display:none">📴 Cúp máy — Xem tổng kết</button>
+      <div class="nc-chat" id="ncChat"></div>
+      <div class="nc-input" id="ncInput">
+        <button type="button" class="nc-mic-btn" id="ncMicBtn">🎤 Bấm để nói</button>
+        <div class="nc-type-row">
+          <input id="ncText" type="text" placeholder="Hoặc gõ câu tiếng Anh vào đây…" autocomplete="off">
+          <button type="button" id="ncSendBtn">Gửi</button>
+        </div>
+      </div>
+      <div class="nc-note" id="ncNote"></div>
+      <div class="nc-summary" id="ncSummary">
+        <h4>🌟 Tổng kết buổi nói chuyện</h4>
+        <div>Điểm hôm nay: <span class="diem" id="ncScore">–</span>/10</div>
+        <p id="ncComment" style="margin-top:8px"></p>
+        <p style="margin-top:10px"><strong>Lỗi hay gặp:</strong></p>
+        <ul id="ncErrors"></ul>
+        <p style="margin-top:8px"><strong>Bài tập đề xuất:</strong> <span id="ncExercise"></span></p>
+      </div>
     </div>
     <div class="panel" id="niniTestPanel" style="margin-top:16px">
       <h3>Bài kiểm tra theo năng lực</h3>
@@ -15167,6 +15229,232 @@ else document.addEventListener("DOMContentLoaded", init);
     setTimeout(function(){ if(!(prof().name && prof().unit)) lbShowDialog(); }, 1200);
   }
   window.__lbReload = lbLoad;
+})();
+</script>
+<script>
+/* ============================================================
+   V65 GOI NINI — "Gọi Nini — nói chuyện trực tiếp" (KD: ban thu
+   goi-nini da kiem chung dau-cuoi DAT 30/11). Chep nguyen hanh vi
+   ban thu: trang goi proxy Apps Script (khoa Groq nam trong
+   Script Properties cua proxy, trang KHONG chua khoa API),
+   Nini chao truoc bang TTS, noi bang mic (SpeechRecognition
+   instance RIENG cho cuoc goi — khong dung pipeline cham bai hoc
+   / MicStreamKeeper cua trang) hoac go chu, cup may xem tong ket.
+   Domain ngoai duy nhat: script.google.com (proxy cua chu trang).
+   ============================================================ */
+(function(){
+  "use strict";
+  var PROXY_URL = 'https://script.google.com/macros/s/AKfycbxfBx1QuNoE3ru-Ry6MTBZc1vEOG0YxQQIDsQMwgYb3gaSPbq_Lb4oln_so72RyAAq2/exec';
+
+  function el(id){ return document.getElementById(id); }
+  var callBtn = el('ncCallBtn'), hangBtn = el('ncHangBtn'), micBtn = el('ncMicBtn'),
+      sendBtn = el('ncSendBtn'), textInp = el('ncText');
+  if(!callBtn || !hangBtn || !micBtn || !sendBtn || !textInp) return;
+
+  var loi = [];            // lịch sử hội thoại: {role:'user'|'assistant', content}
+  var dangGoi = false;
+  var dangCho = false;
+  var deviceId = layDeviceId();
+
+  function layDeviceId() {
+    var id = null;
+    try { id = localStorage.getItem('nini-call-device'); } catch (e) {}
+    if (!id) {
+      id = 'dt-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
+      try { localStorage.setItem('nini-call-device', id); } catch (e) {}
+    }
+    return id;
+  }
+
+  function datTrangThai(text) { el('ncStatus').textContent = text; }
+
+  function themBong(nguoi, text) {
+    var hop = el('ncChat');
+    hop.style.display = 'block';
+    var d = document.createElement('div');
+    d.className = 'nc-bong ' + (nguoi === 'nini' ? 'nini' : 'bac');
+    var nhan = document.createElement('span');
+    nhan.className = 'nhan';
+    nhan.textContent = (nguoi === 'nini') ? 'CÔ NINI' : 'BÁC';
+    d.appendChild(nhan);
+    d.appendChild(document.createTextNode(text));
+    hop.appendChild(d);
+    d.scrollIntoView({ behavior: 'smooth', block: 'end' });
+  }
+
+  function docTo(text) {
+    try {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      // Chỉ đọc phần tiếng Anh (bỏ dòng 🇻🇳)
+      var phanAnh = text.split('\n').filter(function (dong) {
+        return dong.indexOf('🇻🇳') !== 0;
+      }).join(' ');
+      var u = new SpeechSynthesisUtterance(phanAnh);
+      u.lang = 'en-US';
+      u.rate = 0.95;
+      var av = el('ncAvatar');
+      u.onstart = function () { av.classList.add('dang-noi'); };
+      u.onend = function () { av.classList.remove('dang-noi'); };
+      window.speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+
+  function baoLoiMem(text) {
+    var tb = el('ncNote');
+    tb.textContent = text;
+    tb.style.display = 'block';
+    setTimeout(function () { tb.style.display = 'none'; }, 6000);
+  }
+
+  function goiProxy(mode, callback) {
+    if (PROXY_URL.indexOf('http') !== 0) {
+      baoLoiMem('Trang chưa nối với cô Nini. Bác báo lại cho người quản trang nhé.');
+      callback(null);
+      return;
+    }
+    fetch(PROXY_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ deviceId: deviceId, mode: mode, messages: loi })
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        if (data && data.error === 'daily_limit') {
+          baoLoiMem('Hôm nay bác đã nói chuyện với cô Nini nhiều rồi. Mai bác quay lại nhé!');
+          callback(null);
+          return;
+        }
+        if (data && data.error) {
+          baoLoiMem('Cô Nini đang bận, bác thử lại sau ít phút nhé.');
+          callback(null);
+          return;
+        }
+        callback(data);
+      })
+      .catch(function () {
+        baoLoiMem('Cô Nini đang bận, bác thử lại sau ít phút nhé.');
+        callback(null);
+      });
+  }
+
+  function guiCau(text) {
+    text = (text || '').trim();
+    if (!text || !dangGoi || dangCho) return;
+    themBong('bac', text);
+    loi.push({ role: 'user', content: text });
+    dangCho = true;
+    datTrangThai('Cô Nini đang nghe…');
+    goiProxy('chat', function (data) {
+      dangCho = false;
+      if (data && data.reply) {
+        loi.push({ role: 'assistant', content: data.reply });
+        themBong('nini', data.reply);
+        docTo(data.reply);
+        datTrangThai('Tới lượt bác nói nhé.');
+      } else {
+        datTrangThai('Bác bấm mic nói lại nhé.');
+      }
+    });
+  }
+
+  /* ---------- Bắt đầu / kết thúc cuộc gọi ---------- */
+
+  callBtn.addEventListener('click', function () {
+    dangGoi = true;
+    loi = [];
+    el('ncChat').innerHTML = '';
+    el('ncSummary').style.display = 'none';
+    callBtn.style.display = 'none';
+    hangBtn.style.display = 'block';
+    el('ncInput').style.display = 'block';
+    var chao = 'Hello! I am Nini. Nice to talk with you. What is your name?';
+    loi.push({ role: 'assistant', content: chao });
+    themBong('nini', chao);
+    docTo(chao);
+    datTrangThai('Tới lượt bác nói nhé.');
+  });
+
+  hangBtn.addEventListener('click', function () {
+    dangGoi = false;
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+    hangBtn.style.display = 'none';
+    el('ncInput').style.display = 'none';
+    callBtn.style.display = 'block';
+    datTrangThai('Cô Nini đang xem lại buổi nói chuyện…');
+    if (loi.length < 3) {
+      datTrangThai('Buổi nói chuyện hơi ngắn. Lần sau bác nói thêm vài câu nhé!');
+      return;
+    }
+    goiProxy('assess', function (data) {
+      if (data && data.assess) {
+        var a = data.assess;
+        el('ncScore').textContent = a.diem;
+        el('ncComment').textContent = a.nhanXet || '';
+        var ul = el('ncErrors');
+        ul.innerHTML = '';
+        (a.loiHayGap || []).forEach(function (muc) {
+          var li = document.createElement('li');
+          li.textContent = muc;
+          ul.appendChild(li);
+        });
+        el('ncExercise').textContent = a.baiTapDeXuat || '';
+        el('ncSummary').style.display = 'block';
+        el('ncSummary').scrollIntoView({ behavior: 'smooth' });
+        datTrangThai('Đây là tổng kết của bác hôm nay.');
+      } else {
+        datTrangThai('Chưa xem được tổng kết. Bác thử gọi lại lần sau nhé.');
+      }
+    });
+  });
+
+  /* ---------- Nhập bằng chữ ---------- */
+
+  sendBtn.addEventListener('click', function () {
+    var v = textInp.value;
+    textInp.value = '';
+    guiCau(v);
+  });
+  textInp.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') sendBtn.click();
+  });
+
+  /* ---------- Nói bằng mic (instance riêng cho cuộc gọi) ---------- */
+
+  var nhanGiong = null;
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (SR) {
+    nhanGiong = new SR();
+    nhanGiong.lang = 'en-US';
+    nhanGiong.interimResults = false;
+    nhanGiong.maxAlternatives = 1;
+    nhanGiong.onresult = function (ev) {
+      var text = ev.results[0][0].transcript || '';
+      micBtn.classList.remove('dang-nghe');
+      micBtn.textContent = '🎤 Bấm để nói';
+      guiCau(text);
+    };
+    nhanGiong.onerror = function () {
+      micBtn.classList.remove('dang-nghe');
+      micBtn.textContent = '🎤 Bấm để nói';
+      baoLoiMem('Chưa nghe rõ. Bác nói lại gần mic hơn, hoặc gõ chữ vào ô bên dưới nhé.');
+    };
+    nhanGiong.onend = function () {
+      micBtn.classList.remove('dang-nghe');
+      micBtn.textContent = '🎤 Bấm để nói';
+    };
+  } else {
+    micBtn.textContent = '🎤 Máy này không có nhận giọng — bác gõ chữ nhé';
+    micBtn.disabled = true;
+  }
+  micBtn.addEventListener('click', function () {
+    if (!nhanGiong || !dangGoi || dangCho) return;
+    try {
+      micBtn.classList.add('dang-nghe');
+      micBtn.textContent = '🔴 Đang nghe… bác nói đi';
+      nhanGiong.start();
+    } catch (e) {}
+  });
 })();
 </script>
 </body>
