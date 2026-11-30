@@ -948,9 +948,6 @@ button{font-size:inherit}
 .phon-verdict.na{color:var(--muted); font-size:max(16px,.9em)}
 .phon-hint{margin-top:8px; background:var(--accent-soft); border:1.5px solid var(--accent); color:var(--ink); border-radius:var(--r-sm); padding:10px 12px; font-weight:600; font-size:max(16px,1em); line-height:1.6}
 .phon-status{font-weight:700; font-size:max(16px,1em); line-height:1.6}
-#speakPhonSlot{margin-top:12px; text-align:center}
-#speakPhonSlot .phon-detail{text-align:left}
-#speakPhonBtn.listening{background:var(--danger); border-color:var(--danger); color:#fff; animation:pulse 1.2s ease infinite}
 .rec-time{font-variant-numeric:tabular-nums}
 
 /* ============================================================
@@ -2910,6 +2907,8 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
 .nc-call-btn,.nc-hang-btn{border:none;cursor:pointer;width:100%;min-height:64px;border-radius:999px;font-size:22px;font-weight:700;color:#fff}
 .nc-call-btn{background:#22a06b}
 .nc-hang-btn{background:#d64541}
+.nc-retry-btn{border:none;cursor:pointer;width:100%;min-height:64px;border-radius:999px;font-size:22px;font-weight:700;color:#fff;background:#2563EB;margin-top:12px}
+.nc-retry-btn:active{transform:scale(.98)}
 .nc-call-btn:active,.nc-hang-btn:active{transform:scale(.98)}
 .nc-chat{margin-top:16px;display:none}
 .nc-bong{background:#fff;color:#16110d;border-radius:18px;padding:14px 16px;margin-bottom:10px;font-size:19px;line-height:1.5;text-align:left;box-shadow:0 3px 10px rgba(0,0,0,.12);white-space:pre-wrap;word-break:break-word}
@@ -3430,7 +3429,7 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
         <button type="button" class="an-toggle" id="autoNextToggle" aria-pressed="false" aria-labelledby="autoNextLabel autoNextState"><span id="autoNextState">Đang tắt</span></button>
       </div>
       <div id="rbNoSupport" class="no-support" style="display:none; margin-bottom:20px">
-        <p><b>Lưu ý:</b> trình duyệt này không có bộ nghe có sẵn. Nút <b>Đọc lại</b> ở đây sẽ dùng <b>bộ nghe chấm điểm ngay trên máy</b> của trang: trang tự tải bộ nghe về máy ở lần mở đầu (khoảng 54MB), từ đó bác đọc xong là máy chấm từng từ ngay tại chỗ, không gửi bản ghi đi đâu. Nếu máy không chạy được bộ nghe đó, trang mới chuyển sang <b>chế độ ghi âm tự kiểm tra</b>: bác ghi âm, nghe lại giọng mình (đã lọc bớt tạp âm) cạnh giọng mẫu, rồi tự bấm <b>“Tôi đọc đúng rồi”</b> hoặc <b>“Chưa đúng, đọc lại”</b>.</p>
+        <p><b>Lưu ý:</b> trình duyệt này không có bộ nghe có sẵn. Nút <b>Đọc lại</b> ở đây sẽ ghi âm rồi gửi bản ghi qua mạng để <b>bộ nghe Groq</b> chép lời và chấm từng từ cho bác — không phải tải gì về máy, chỉ cần có mạng lúc chấm. Nếu lúc đó mạng hoặc bộ nghe Groq bận, trang chuyển sang <b>chế độ ghi âm tự kiểm tra</b>: bác ghi âm, nghe lại giọng mình (đã lọc bớt tạp âm) cạnh giọng mẫu, rồi tự bấm <b>“Tôi đọc đúng rồi”</b> hoặc <b>“Chưa đúng, đọc lại”</b>.</p>
       </div>
       <div class="vocab-list" id="vocabList"></div>
       <div id="numbersWrap"></div>
@@ -3507,7 +3506,7 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
     <section class="tab-panel" id="panel-speak" role="tabpanel" aria-labelledby="tab-speak" aria-label="Luyện nói">
       <button type="button" class="part-prev" data-prevtab="listen"><svg class="ic" aria-hidden="true"><use href="#ic-arrow-left"></use></svg> Phần trước: Luyện nghe</button>
       <h2 class="sub-h">Luyện nói theo câu mẫu</h2>
-      <p class="sub-p guide-once">Chọn một câu, bấm nút loa để nghe trước, rồi bấm nút mic tròn và đọc to câu đó. Trang web sẽ nghe và cho bác biết đã đúng chưa. <b>Nói đúng một câu, trang sẽ tự chuyển sang câu tiếp theo</b> cho bác luyện tiếp. Tính năng này dùng bộ nghe có sẵn trong <b>Google Chrome</b> (cần có mạng) — mở trang bằng Chrome là dùng được ngay.</p>
+      <p class="sub-p guide-once">Chọn một câu, bấm nút loa để nghe trước, rồi bấm nút mic tròn và đọc to câu đó. Trang web sẽ nghe và cho bác biết đã đúng chưa. <b>Nói đúng một câu, trang sẽ tự chuyển sang câu tiếp theo</b> cho bác luyện tiếp. Tính năng này cần có mạng: bác đọc xong, trang gửi bản ghi đi chấm bằng bộ nghe Groq ngay, không phải tải gì về máy.</p>
       <div id="speakSupported">
         <div class="speak-box">
           <div class="sentence-pick" id="speakPick"></div>
@@ -3525,19 +3524,17 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
           <p class="speak-status" id="speakStatus">Bấm nút mic rồi đọc to câu ở trên nhé</p>
           <p class="speak-heard" id="speakHeard" aria-live="polite"></p>
           <div style="text-align:center"><button type="button" class="icon-btn slow" id="speakPlayBtn" style="display:none">Nghe lại giọng của bác</button></div>
-          <div style="text-align:center; margin-top:10px"><button type="button" class="icon-btn" id="speakPhonBtn">🎙 Chấm từng âm</button></div>
           <div class="rb-actions" id="speakSelfCheck" style="display:none; justify-content:center">
             <button type="button" class="btn btn-primary" id="speakSelfOk">Tôi đọc đúng rồi <svg class="ic" aria-hidden="true"><use href="#ic-check"></use></svg></button>
             <button type="button" class="btn btn-accent" id="speakSelfRetry">Chưa đúng, đọc lại</button>
           </div>
           <p class="speak-heard" id="speakSelfNote" style="display:none">Đây là chế độ tự kiểm tra: bác tự nghe lại và tự đánh giá, trang không tự chấm.</p>
           <div class="feedback" id="speakFeedback" role="status"></div>
-          <div id="speakPhonSlot"></div>
         </div>
       </div>
       <div id="speakUnsupported" class="no-support" style="display:none">
         <p><b>Trình duyệt này không có bộ nghe có sẵn.</b></p>
-        <p style="margin-top:8px">Phần luyện nói sẽ dùng <b>bộ nghe chấm điểm ngay trên máy</b> của trang (tự tải về máy ở lần mở trang đầu, khoảng 54MB) — bác đọc xong là máy chấm ngay tại chỗ, không gửi bản ghi đi đâu. Nếu máy không chạy được bộ nghe đó, phần này vẫn dùng được ở <b>chế độ tự kiểm tra</b>: bấm nút mic để ghi âm, nghe lại giọng của mình rồi tự đánh giá bằng 2 nút lớn hiện ra dưới nút mic.</p>
+        <p style="margin-top:8px">Phần luyện nói sẽ ghi âm rồi gửi bản ghi qua mạng để <b>bộ nghe Groq</b> chép lời và chấm cho bác — không phải tải gì về máy, chỉ cần có mạng lúc chấm. Nếu lúc đó mạng hoặc bộ nghe Groq bận, phần này vẫn dùng được ở <b>chế độ tự kiểm tra</b>: bấm nút mic để ghi âm, nghe lại giọng của mình rồi tự đánh giá bằng 2 nút lớn hiện ra dưới nút mic.</p>
       </div>
       <div class="part-nav"><button type="button" class="btn btn-accent part-next" data-nexttab="quiz">Tiếp theo: Trò chơi cuối bài →</button></div>
     </section>
@@ -3730,6 +3727,7 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
         </div>
       </div>
       <div class="nc-note" id="ncNote"></div>
+      <button type="button" class="nc-retry-btn" id="ncRetryBtn" style="display:none">🔁 Xem lại tổng kết</button>
       <div class="nc-summary" id="ncSummary">
         <h4>🌟 Tổng kết buổi nói chuyện</h4>
         <div>Điểm hôm nay: <span class="diem" id="ncScore">–</span>/10</div>
@@ -3973,14 +3971,8 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
       <button type="button" class="btn btn-primary" id="voiceDiagCopy">Sao chép nhật ký</button>
     </div>
     <div class="voice-diag-local">
-      <p class="voice-diag-local-title">Bộ nghe chấm điểm trên máy</p>
-      <p class="voice-diag-local-status" id="localWhisperStatus" role="status" aria-live="polite">Bộ nghe chấm điểm chạy ngay trên máy này — trang tự tải về khi mở trang, bác không cần làm gì thêm.</p>
-      <button type="button" class="btn btn-ghost" id="localWhisperBtn" hidden>Tải lại bộ nghe</button>
-    </div>
-    <div class="voice-diag-local">
-      <p class="voice-diag-local-title">Bộ chấm từng âm</p>
-      <p class="voice-diag-local-status" id="phonModelStatus" role="status" aria-live="polite">Bộ chấm từng âm (khoảng 355MB) chưa tải — trang tự tải ở lần đầu bác bấm “Xem âm nào sai” sau một lần đọc chưa đạt.</p>
-      <button type="button" class="btn btn-ghost" id="phonModelBtn" hidden>Tải bộ chấm từng âm (khoảng 355MB)</button>
+      <p class="voice-diag-local-title">Bộ nghe chấm điểm</p>
+      <p class="voice-diag-local-status" role="status" aria-live="polite">Trang gửi bản ghi qua mạng để bộ nghe Groq chép lời và chấm — không còn tải bộ nghe hay bộ chấm từng âm về máy nữa, máy nào chấm cũng như nhau. Chấm cần có mạng; nếu mạng hoặc bộ nghe Groq bận, trang thử bộ nghe có sẵn của trình duyệt.</p>
     </div>
   </div>
 </div>
@@ -4071,499 +4063,6 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <noscript><div style="padding:20px; text-align:center; font-weight:700">Trang học cần bật JavaScript để nghe phát âm và làm bài tập. Bác hãy mở trang bằng trình duyệt Chrome hoặc Safari nhé.</div></noscript>
-<script>
-/* V54 CHAM TUNG AM — BẢNG ÂM VỊ ĐÍCH: nhúng nguyên văn phoneme-table.js (PHONEME_TABLE, 482 từ) */
-/* Bang am vi dich cho bo cham tung am (wav2vec2-xlsr-53-espeak-cv-ft).
-   Sinh tu dong: espeak-ng en-US -> chuan hoa he espeak cua model -> can chinh
-   nhom chu bang DP doi chieu CMUdict. Khoa: tu da chuan hoa nhu trang cham
-   (chu thuong, bo dau cau, mo rong viet tat). p: am vi dich; g: nhom chu
-   song song 1-1 voi p ("" = khong co doi tac). */
-var PHONEME_TABLE = {
-  "10": {"p": ["t", "e", "n"], "g": ["1", "0", ""]},
-  "a": {"p": ["ə"], "g": ["a"]},
-  "about": {"p": ["ə", "b", "aʊ", "t"], "g": ["a", "b", "ou", "t"]},
-  "address": {"p": ["ə", "d", "r", "e", "s"], "g": ["a", "dd", "r", "e", "ss"]},
-  "after": {"p": ["æ", "f", "t", "ə", "r"], "g": ["a", "f", "t", "er", ""]},
-  "afternoon": {"p": ["æ", "f", "t", "ə", "r", "n", "uː", "n"], "g": ["a", "f", "t", "er", "", "n", "oo", "n"]},
-  "again": {"p": ["ə", "ɡ", "e", "n"], "g": ["a", "g", "ai", "n"]},
-  "age": {"p": ["eɪ", "dʒ"], "g": ["a", "ge"]},
-  "ahead": {"p": ["ə", "h", "e", "d"], "g": ["a", "h", "ea", "d"]},
-  "airport": {"p": ["e", "r", "p", "ɔː", "r", "t"], "g": ["ai", "r", "p", "or", "", "t"]},
-  "all": {"p": ["ɔː", "l"], "g": ["a", "ll"]},
-  "am": {"p": ["æ", "m"], "g": ["a", "m"]},
-  "ambulance": {"p": ["æ", "m", "b", "j", "ʊ", "l", "ə", "n", "s"], "g": ["a", "m", "b", "u", "", "l", "a", "n", "ce"]},
-  "america": {"p": ["ə", "m", "e", "r", "ɪ", "k", "ə"], "g": ["a", "m", "e", "r", "i", "c", "a"]},
-  "an": {"p": ["æ", "n"], "g": ["a", "n"]},
-  "and": {"p": ["æ", "n", "d"], "g": ["a", "n", "d"]},
-  "another": {"p": ["ə", "n", "ʌ", "ð", "ə", "r"], "g": ["a", "n", "o", "th", "er", ""]},
-  "apple": {"p": ["æ", "p", "ə", "l"], "g": ["a", "pp", "le", ""]},
-  "appointment": {"p": ["ə", "p", "ɔɪ", "n", "t", "m", "ə", "n", "t"], "g": ["a", "pp", "oi", "n", "t", "m", "e", "n", "t"]},
-  "are": {"p": ["ɑː", "r"], "g": ["a", "re"]},
-  "at": {"p": ["æ", "t"], "g": ["a", "t"]},
-  "aunt": {"p": ["æ", "n", "t"], "g": ["au", "n", "t"]},
-  "baby": {"p": ["b", "eɪ", "b", "i"], "g": ["b", "a", "b", "y"]},
-  "back": {"p": ["b", "æ", "k"], "g": ["b", "a", "ck"]},
-  "bad": {"p": ["b", "æ", "d"], "g": ["b", "a", "d"]},
-  "bag": {"p": ["b", "æ", "ɡ"], "g": ["b", "a", "g"]},
-  "banana": {"p": ["b", "ə", "n", "æ", "n", "ə"], "g": ["b", "a", "n", "a", "n", "a"]},
-  "bananas": {"p": ["b", "ə", "n", "æ", "n", "ə", "z"], "g": ["b", "a", "n", "a", "n", "a", "s"]},
-  "bank": {"p": ["b", "æ", "ŋ", "k"], "g": ["b", "a", "nk", ""]},
-  "basket": {"p": ["b", "æ", "s", "k", "ɪ", "t"], "g": ["b", "a", "s", "k", "e", "t"]},
-  "be": {"p": ["b", "iː"], "g": ["b", "e"]},
-  "beautiful": {"p": ["b", "j", "uː", "t", "i", "f", "ə", "l"], "g": ["b", "eau", "", "t", "i", "f", "u", "l"]},
-  "bed": {"p": ["b", "e", "d"], "g": ["b", "e", "d"]},
-  "before": {"p": ["b", "ɪ", "f", "ɔː", "r"], "g": ["b", "e", "f", "o", "re"]},
-  "bicycle": {"p": ["b", "aɪ", "s", "ɪ", "k", "ə", "l"], "g": ["b", "i", "c", "y", "c", "le", ""]},
-  "big": {"p": ["b", "ɪ", "ɡ"], "g": ["b", "i", "g"]},
-  "bill": {"p": ["b", "ɪ", "l"], "g": ["b", "i", "ll"]},
-  "bird": {"p": ["b", "ɜː", "d"], "g": ["b", "ir", "d"]},
-  "bit": {"p": ["b", "ɪ", "t"], "g": ["b", "i", "t"]},
-  "black": {"p": ["b", "l", "æ", "k"], "g": ["b", "l", "a", "ck"]},
-  "blue": {"p": ["b", "l", "uː"], "g": ["b", "l", "ue"]},
-  "bo": {"p": ["b", "oʊ"], "g": ["b", "o"]},
-  "body": {"p": ["b", "ɑː", "d", "i"], "g": ["b", "o", "d", "y"]},
-  "boil": {"p": ["b", "ɔɪ", "l"], "g": ["b", "oi", "l"]},
-  "book": {"p": ["b", "ʊ", "k"], "g": ["b", "oo", "k"]},
-  "both": {"p": ["b", "oʊ", "θ"], "g": ["b", "o", "th"]},
-  "boy": {"p": ["b", "ɔɪ"], "g": ["b", "oy"]},
-  "bread": {"p": ["b", "r", "e", "d"], "g": ["b", "r", "ea", "d"]},
-  "breakfast": {"p": ["b", "r", "e", "k", "f", "ə", "s", "t"], "g": ["b", "r", "ea", "k", "f", "a", "s", "t"]},
-  "bring": {"p": ["b", "r", "ɪ", "ŋ"], "g": ["b", "r", "i", "ng"]},
-  "broken": {"p": ["b", "r", "oʊ", "k", "ə", "n"], "g": ["b", "r", "o", "k", "e", "n"]},
-  "brother": {"p": ["b", "r", "ʌ", "ð", "ə", "r"], "g": ["b", "r", "o", "th", "er", ""]},
-  "brush": {"p": ["b", "r", "ʌ", "ʃ"], "g": ["b", "r", "u", "sh"]},
-  "bus": {"p": ["b", "ʌ", "s"], "g": ["b", "u", "s"]},
-  "busy": {"p": ["b", "ɪ", "z", "i"], "g": ["b", "u", "s", "y"]},
-  "but": {"p": ["b", "ʌ", "t"], "g": ["b", "u", "t"]},
-  "buy": {"p": ["b", "aɪ"], "g": ["b", "uy"]},
-  "by": {"p": ["b", "aɪ"], "g": ["b", "y"]},
-  "call": {"p": ["k", "ɔː", "l"], "g": ["c", "a", "ll"]},
-  "calm": {"p": ["k", "ɑː", "m"], "g": ["c", "a", "lm"]},
-  "can": {"p": ["k", "æ", "n"], "g": ["c", "a", "n"]},
-  "car": {"p": ["k", "ɑː", "r"], "g": ["c", "ar", ""]},
-  "card": {"p": ["k", "ɑː", "r", "d"], "g": ["c", "ar", "", "d"]},
-  "careful": {"p": ["k", "e", "r", "f", "ə", "l"], "g": ["c", "a", "re", "f", "u", "l"]},
-  "carrot": {"p": ["k", "æ", "r", "ə", "t"], "g": ["c", "a", "rr", "o", "t"]},
-  "carrots": {"p": ["k", "æ", "r", "ə", "t", "s"], "g": ["c", "a", "rr", "o", "t", "s"]},
-  "cars": {"p": ["k", "ɑː", "r", "z"], "g": ["c", "ar", "", "s"]},
-  "cash": {"p": ["k", "æ", "ʃ"], "g": ["c", "a", "sh"]},
-  "cat": {"p": ["k", "æ", "t"], "g": ["c", "a", "t"]},
-  "chair": {"p": ["tʃ", "e", "r"], "g": ["ch", "ai", "r"]},
-  "change": {"p": ["tʃ", "eɪ", "n", "dʒ"], "g": ["ch", "a", "n", "ge"]},
-  "cheap": {"p": ["tʃ", "iː", "p"], "g": ["ch", "ea", "p"]},
-  "check": {"p": ["tʃ", "e", "k"], "g": ["ch", "e", "ck"]},
-  "checks": {"p": ["tʃ", "e", "k", "s"], "g": ["ch", "e", "ck", "s"]},
-  "child": {"p": ["tʃ", "aɪ", "l", "d"], "g": ["ch", "i", "l", "d"]},
-  "children": {"p": ["tʃ", "ɪ", "l", "d", "r", "ə", "n"], "g": ["ch", "i", "l", "d", "r", "e", "n"]},
-  "choices": {"p": ["tʃ", "ɔɪ", "s", "ɪ", "z"], "g": ["ch", "oi", "c", "e", "s"]},
-  "choose": {"p": ["tʃ", "uː", "z"], "g": ["ch", "oo", "se"]},
-  "city": {"p": ["s", "ɪ", "t", "i"], "g": ["c", "i", "t", "y"]},
-  "class": {"p": ["k", "l", "æ", "s"], "g": ["c", "l", "a", "ss"]},
-  "clean": {"p": ["k", "l", "iː", "n"], "g": ["c", "l", "ea", "n"]},
-  "coffee": {"p": ["k", "ɔ", "f", "i"], "g": ["c", "o", "ff", "ee"]},
-  "coin": {"p": ["k", "ɔɪ", "n"], "g": ["c", "oi", "n"]},
-  "colors": {"p": ["k", "ʌ", "l", "ə", "r", "z"], "g": ["c", "o", "l", "or", "", "s"]},
-  "come": {"p": ["k", "ʌ", "m"], "g": ["c", "o", "me"]},
-  "coming": {"p": ["k", "ʌ", "m", "ɪ", "ŋ"], "g": ["c", "o", "m", "i", "ng"]},
-  "cook": {"p": ["k", "ʊ", "k"], "g": ["c", "oo", "k"]},
-  "cooks": {"p": ["k", "ʊ", "k", "s"], "g": ["c", "oo", "k", "s"]},
-  "corner": {"p": ["k", "ɔː", "r", "n", "ə", "r"], "g": ["c", "or", "", "n", "er", ""]},
-  "cough": {"p": ["k", "ɔ", "f"], "g": ["c", "ou", "gh"]},
-  "count": {"p": ["k", "aʊ", "n", "t"], "g": ["c", "ou", "n", "t"]},
-  "cross": {"p": ["k", "r", "ɔ", "s"], "g": ["c", "r", "o", "ss"]},
-  "cup": {"p": ["k", "ʌ", "p"], "g": ["c", "u", "p"]},
-  "cut": {"p": ["k", "ʌ", "t"], "g": ["c", "u", "t"]},
-  "dad": {"p": ["d", "æ", "d"], "g": ["d", "a", "d"]},
-  "daughter": {"p": ["d", "ɔː", "t", "ə", "r"], "g": ["d", "augh", "t", "er", ""]},
-  "daughters": {"p": ["d", "ɔː", "t", "ə", "r", "z"], "g": ["d", "augh", "t", "er", "", "s"]},
-  "david": {"p": ["d", "eɪ", "v", "ɪ", "d"], "g": ["d", "a", "v", "i", "d"]},
-  "day": {"p": ["d", "eɪ"], "g": ["d", "ay"]},
-  "delicious": {"p": ["d", "ɪ", "l", "ɪ", "ʃ", "ə", "s"], "g": ["d", "e", "l", "i", "ci", "ou", "s"]},
-  "dinner": {"p": ["d", "ɪ", "n", "ə", "r"], "g": ["d", "i", "nn", "er", ""]},
-  "discount": {"p": ["d", "ɪ", "s", "k", "aʊ", "n", "t"], "g": ["d", "i", "s", "c", "ou", "n", "t"]},
-  "dizzy": {"p": ["d", "ɪ", "z", "i"], "g": ["d", "i", "zz", "y"]},
-  "do": {"p": ["d", "uː"], "g": ["d", "o"]},
-  "doctor": {"p": ["d", "ɑː", "k", "t", "ə", "r"], "g": ["d", "o", "c", "t", "or", ""]},
-  "dog": {"p": ["d", "ɑː", "ɡ"], "g": ["d", "o", "g"]},
-  "dollars": {"p": ["d", "ɑː", "l", "ə", "r", "z"], "g": ["d", "o", "ll", "ar", "", "s"]},
-  "door": {"p": ["d", "ɔː", "r"], "g": ["d", "oo", "r"]},
-  "down": {"p": ["d", "aʊ", "n"], "g": ["d", "ow", "n"]},
-  "dress": {"p": ["d", "r", "e", "s"], "g": ["d", "r", "e", "ss"]},
-  "drink": {"p": ["d", "r", "ɪ", "ŋ", "k"], "g": ["d", "r", "i", "nk", ""]},
-  "driver": {"p": ["d", "r", "aɪ", "v", "ə", "r"], "g": ["d", "r", "i", "v", "er", ""]},
-  "each": {"p": ["iː", "tʃ"], "g": ["ea", "ch"]},
-  "ear": {"p": ["ɪ", "r"], "g": ["ea", "r"]},
-  "early": {"p": ["ɜː", "l", "i"], "g": ["ear", "l", "y"]},
-  "ears": {"p": ["ɪ", "r", "z"], "g": ["ea", "r", "s"]},
-  "easy": {"p": ["iː", "z", "i"], "g": ["ea", "s", "y"]},
-  "eat": {"p": ["iː", "t"], "g": ["ea", "t"]},
-  "eight": {"p": ["eɪ", "t"], "g": ["eigh", "t"]},
-  "eighty": {"p": ["eɪ", "t", "i"], "g": ["eigh", "t", "y"]},
-  "eleven": {"p": ["ɪ", "l", "e", "v", "ə", "n"], "g": ["e", "l", "e", "v", "e", "n"]},
-  "emergency": {"p": ["ɪ", "m", "ɜː", "dʒ", "ə", "n", "s", "i"], "g": ["e", "m", "er", "g", "e", "n", "c", "y"]},
-  "english": {"p": ["ɪ", "ŋ", "ɡ", "l", "ɪ", "ʃ"], "g": ["e", "ng", "", "l", "i", "sh"]},
-  "evening": {"p": ["iː", "v", "n", "ɪ", "ŋ"], "g": ["e", "v", "en", "i", "ng"]},
-  "every": {"p": ["e", "v", "r", "i"], "g": ["e", "v", "er", "y"]},
-  "everyone": {"p": ["e", "v", "r", "ɪ", "w", "ʌ", "n"], "g": ["e", "v", "er", "y", "o", "", "ne"]},
-  "everything": {"p": ["e", "v", "r", "ɪ", "θ", "ɪ", "ŋ"], "g": ["e", "v", "er", "y", "th", "i", "ng"]},
-  "exchange": {"p": ["e", "k", "s", "tʃ", "eɪ", "n", "dʒ"], "g": ["e", "x", "", "ch", "a", "n", "ge"]},
-  "excuse": {"p": ["e", "k", "s", "k", "j", "uː", "s"], "g": ["e", "x", "", "c", "u", "", "se"]},
-  "exercise": {"p": ["e", "k", "s", "ə", "r", "s", "aɪ", "z"], "g": ["e", "x", "", "er", "", "c", "i", "se"]},
-  "expensive": {"p": ["e", "k", "s", "p", "e", "n", "s", "ɪ", "v"], "g": ["e", "x", "", "p", "e", "n", "s", "i", "ve"]},
-  "eye": {"p": ["aɪ"], "g": ["eye"]},
-  "eyes": {"p": ["aɪ", "z"], "g": ["eye", "s"]},
-  "face": {"p": ["f", "eɪ", "s"], "g": ["f", "a", "ce"]},
-  "factory": {"p": ["f", "æ", "k", "t", "ə", "r", "i"], "g": ["f", "a", "c", "t", "or", "", "y"]},
-  "family": {"p": ["f", "æ", "m", "ɪ", "l", "i"], "g": ["f", "a", "m", "i", "l", "y"]},
-  "far": {"p": ["f", "ɑː", "r"], "g": ["f", "ar", ""]},
-  "farmer": {"p": ["f", "ɑː", "r", "m", "ə", "r"], "g": ["f", "ar", "", "m", "er", ""]},
-  "fast": {"p": ["f", "æ", "s", "t"], "g": ["f", "a", "s", "t"]},
-  "father": {"p": ["f", "ɑː", "ð", "ə", "r"], "g": ["f", "a", "th", "e", "r"]},
-  "feel": {"p": ["f", "iː", "l"], "g": ["f", "ee", "l"]},
-  "feels": {"p": ["f", "iː", "l", "z"], "g": ["f", "ee", "l", "s"]},
-  "fever": {"p": ["f", "iː", "v", "ə", "r"], "g": ["f", "e", "v", "er", ""]},
-  "fifteen": {"p": ["f", "ɪ", "f", "t", "iː", "n"], "g": ["f", "i", "f", "t", "ee", "n"]},
-  "fifty": {"p": ["f", "ɪ", "f", "t", "i"], "g": ["f", "i", "f", "t", "y"]},
-  "fine": {"p": ["f", "aɪ", "n"], "g": ["f", "i", "ne"]},
-  "first": {"p": ["f", "ɜː", "s", "t"], "g": ["f", "ir", "s", "t"]},
-  "fish": {"p": ["f", "ɪ", "ʃ"], "g": ["f", "i", "sh"]},
-  "fit": {"p": ["f", "ɪ", "t"], "g": ["f", "i", "t"]},
-  "fits": {"p": ["f", "ɪ", "t", "s"], "g": ["f", "i", "t", "s"]},
-  "five": {"p": ["f", "aɪ", "v"], "g": ["f", "i", "ve"]},
-  "food": {"p": ["f", "uː", "d"], "g": ["f", "oo", "d"]},
-  "fool": {"p": ["f", "uː", "l"], "g": ["f", "oo", "l"]},
-  "foot": {"p": ["f", "ʊ", "t"], "g": ["f", "oo", "t"]},
-  "for": {"p": ["f", "ɔː", "r"], "g": ["f", "or", ""]},
-  "forty": {"p": ["f", "ɔː", "r", "t", "i"], "g": ["f", "or", "", "t", "y"]},
-  "four": {"p": ["f", "ɔː", "r"], "g": ["f", "our", ""]},
-  "fourteen": {"p": ["f", "ɔː", "r", "t", "iː", "n"], "g": ["f", "our", "", "t", "ee", "n"]},
-  "fresh": {"p": ["f", "r", "e", "ʃ"], "g": ["f", "r", "e", "sh"]},
-  "friend": {"p": ["f", "r", "e", "n", "d"], "g": ["f", "r", "ie", "n", "d"]},
-  "friends": {"p": ["f", "r", "e", "n", "d", "z"], "g": ["f", "r", "ie", "n", "d", "s"]},
-  "from": {"p": ["f", "r", "ʌ", "m"], "g": ["f", "r", "o", "m"]},
-  "fruit": {"p": ["f", "r", "uː", "t"], "g": ["f", "r", "ui", "t"]},
-  "fry": {"p": ["f", "r", "aɪ"], "g": ["f", "r", "y"]},
-  "full": {"p": ["f", "ʊ", "l"], "g": ["f", "u", "ll"]},
-  "fun": {"p": ["f", "ʌ", "n"], "g": ["f", "u", "n"]},
-  "get": {"p": ["ɡ", "e", "t"], "g": ["g", "e", "t"]},
-  "gift": {"p": ["ɡ", "ɪ", "f", "t"], "g": ["g", "i", "f", "t"]},
-  "gifts": {"p": ["ɡ", "ɪ", "f", "t", "s"], "g": ["g", "i", "f", "t", "s"]},
-  "give": {"p": ["ɡ", "ɪ", "v"], "g": ["g", "i", "ve"]},
-  "glass": {"p": ["ɡ", "l", "æ", "s"], "g": ["g", "l", "a", "ss"]},
-  "go": {"p": ["ɡ", "oʊ"], "g": ["g", "o"]},
-  "goes": {"p": ["ɡ", "oʊ", "z"], "g": ["g", "oe", "s"]},
-  "good": {"p": ["ɡ", "ʊ", "d"], "g": ["g", "oo", "d"]},
-  "goodbye": {"p": ["ɡ", "ʊ", "d", "b", "aɪ"], "g": ["g", "oo", "d", "b", "ye"]},
-  "grandchild": {"p": ["ɡ", "r", "æ", "n", "d", "tʃ", "aɪ", "l", "d"], "g": ["g", "r", "a", "n", "d", "ch", "i", "l", "d"]},
-  "grandchildren": {"p": ["ɡ", "r", "æ", "n", "d", "tʃ", "ɪ", "l", "d", "r", "ə", "n"], "g": ["g", "r", "a", "n", "d", "ch", "i", "l", "d", "r", "e", "n"]},
-  "grandfather": {"p": ["ɡ", "r", "æ", "n", "d", "f", "ɑː", "ð", "ə", "r"], "g": ["g", "r", "a", "n", "d", "f", "a", "th", "er", ""]},
-  "grandmother": {"p": ["ɡ", "r", "æ", "n", "d", "m", "ʌ", "ð", "ə", "r"], "g": ["g", "r", "a", "n", "d", "m", "o", "th", "er", ""]},
-  "green": {"p": ["ɡ", "r", "iː", "n"], "g": ["g", "r", "ee", "n"]},
-  "ha": {"p": ["h", "ɑː"], "g": ["h", "a"]},
-  "haiphong": {"p": ["h", "eɪ", "f", "ɑː", "ŋ"], "g": ["h", "ai", "ph", "o", "ng"]},
-  "hair": {"p": ["h", "e", "r"], "g": ["h", "ai", "r"]},
-  "hand": {"p": ["h", "æ", "n", "d"], "g": ["h", "a", "n", "d"]},
-  "hands": {"p": ["h", "æ", "n", "d", "z"], "g": ["h", "a", "n", "d", "s"]},
-  "hanoi": {"p": ["h", "æ", "n", "ɔɪ"], "g": ["h", "a", "n", "oi"]},
-  "happy": {"p": ["h", "æ", "p", "i"], "g": ["h", "a", "pp", "y"]},
-  "has": {"p": ["h", "æ", "z"], "g": ["h", "a", "s"]},
-  "hat": {"p": ["h", "æ", "t"], "g": ["h", "a", "t"]},
-  "have": {"p": ["h", "æ", "v"], "g": ["h", "a", "ve"]},
-  "he": {"p": ["h", "iː"], "g": ["h", "e"]},
-  "head": {"p": ["h", "e", "d"], "g": ["h", "ea", "d"]},
-  "headache": {"p": ["h", "e", "d", "eɪ", "k"], "g": ["h", "ea", "d", "a", "che"]},
-  "healthy": {"p": ["h", "e", "l", "θ", "i"], "g": ["h", "ea", "l", "th", "y"]},
-  "hear": {"p": ["h", "ɪ", "r"], "g": ["h", "ea", "r"]},
-  "hearts": {"p": ["h", "ɑː", "r", "t", "s"], "g": ["h", "ear", "", "t", "s"]},
-  "hello": {"p": ["h", "ə", "l", "oʊ"], "g": ["h", "e", "ll", "o"]},
-  "help": {"p": ["h", "e", "l", "p"], "g": ["h", "e", "l", "p"]},
-  "her": {"p": ["h", "ɜː"], "g": ["h", "er"]},
-  "here": {"p": ["h", "ɪ", "r"], "g": ["h", "e", "re"]},
-  "hi": {"p": ["h", "aɪ"], "g": ["h", "i"]},
-  "him": {"p": ["h", "ɪ", "m"], "g": ["h", "i", "m"]},
-  "his": {"p": ["h", "ɪ", "z"], "g": ["h", "i", "s"]},
-  "hoa": {"p": ["h", "oʊ", "ə"], "g": ["h", "o", "a"]},
-  "home": {"p": ["h", "oʊ", "m"], "g": ["h", "o", "me"]},
-  "hometown": {"p": ["h", "oʊ", "m", "t", "aʊ", "n"], "g": ["h", "o", "m", "et", "ow", "n"]},
-  "hometowns": {"p": ["h", "oʊ", "m", "t", "aʊ", "n", "z"], "g": ["h", "o", "m", "et", "ow", "n", "s"]},
-  "hospital": {"p": ["h", "ɑː", "s", "p", "ɪ", "t", "ə", "l"], "g": ["h", "o", "s", "p", "i", "t", "a", "l"]},
-  "hot": {"p": ["h", "ɑː", "t"], "g": ["h", "o", "t"]},
-  "hour": {"p": ["aʊ", "ə", "r"], "g": ["hou", "r", ""]},
-  "hours": {"p": ["aʊ", "ə", "r", "z"], "g": ["hou", "r", "", "s"]},
-  "house": {"p": ["h", "aʊ", "s"], "g": ["h", "ou", "se"]},
-  "how": {"p": ["h", "aʊ"], "g": ["h", "ow"]},
-  "hundred": {"p": ["h", "ʌ", "n", "d", "r", "ɪ", "d"], "g": ["h", "u", "n", "d", "r", "e", "d"]},
-  "hung": {"p": ["h", "ʌ", "ŋ"], "g": ["h", "u", "ng"]},
-  "hungry": {"p": ["h", "ʌ", "ŋ", "ɡ", "r", "i"], "g": ["h", "u", "ng", "", "r", "y"]},
-  "hurry": {"p": ["h", "ɜː", "r", "i"], "g": ["h", "ur", "r", "y"]},
-  "hurts": {"p": ["h", "ɜː", "t", "s"], "g": ["h", "ur", "t", "s"]},
-  "husband": {"p": ["h", "ʌ", "s", "b", "ə", "n", "d"], "g": ["h", "u", "s", "b", "a", "n", "d"]},
-  "i": {"p": ["aɪ"], "g": ["I"]},
-  "idea": {"p": ["aɪ", "d", "iə"], "g": ["i", "d", "ea"]},
-  "if": {"p": ["ɪ", "f"], "g": ["i", "f"]},
-  "in": {"p": ["ɪ", "n"], "g": ["i", "n"]},
-  "is": {"p": ["ɪ", "z"], "g": ["i", "s"]},
-  "it": {"p": ["ɪ", "t"], "g": ["i", "t"]},
-  "job": {"p": ["dʒ", "ɑː", "b"], "g": ["j", "o", "b"]},
-  "john": {"p": ["dʒ", "ɑː", "n"], "g": ["j", "o", "hn"]},
-  "juice": {"p": ["dʒ", "uː", "s"], "g": ["j", "ui", "ce"]},
-  "kid": {"p": ["k", "ɪ", "d"], "g": ["k", "i", "d"]},
-  "kilo": {"p": ["k", "iː", "l", "oʊ"], "g": ["k", "i", "l", "o"]},
-  "kilos": {"p": ["k", "iː", "l", "oʊ", "z"], "g": ["k", "i", "l", "o", "s"]},
-  "kind": {"p": ["k", "aɪ", "n", "d"], "g": ["k", "i", "n", "d"]},
-  "know": {"p": ["n", "oʊ"], "g": ["kn", "ow"]},
-  "lan": {"p": ["l", "æ", "n"], "g": ["l", "a", "n"]},
-  "late": {"p": ["l", "eɪ", "t"], "g": ["l", "a", "te"]},
-  "later": {"p": ["l", "eɪ", "t", "ə", "r"], "g": ["l", "a", "t", "er", ""]},
-  "le": {"p": ["l", "ə"], "g": ["l", "e"]},
-  "learn": {"p": ["l", "ɜː", "n"], "g": ["l", "ear", "n"]},
-  "left": {"p": ["l", "e", "f", "t"], "g": ["l", "e", "f", "t"]},
-  "leg": {"p": ["l", "e", "ɡ"], "g": ["l", "e", "g"]},
-  "let": {"p": ["l", "e", "t"], "g": ["l", "e", "t"]},
-  "light": {"p": ["l", "aɪ", "t"], "g": ["l", "igh", "t"]},
-  "like": {"p": ["l", "aɪ", "k"], "g": ["l", "i", "ke"]},
-  "linh": {"p": ["l", "ɪ", "n"], "g": ["l", "i", "nh"]},
-  "little": {"p": ["l", "ɪ", "t", "ə", "l"], "g": ["l", "i", "tt", "le", ""]},
-  "live": {"p": ["l", "ɪ", "v", ""], "g": ["l", "i", "v", "e"]},
-  "lives": {"p": ["l", "ɪ", "v", "z"], "g": ["l", "i", "v", "es"]},
-  "loi": {"p": ["l", "ɔɪ"], "g": ["l", "oi"]},
-  "long": {"p": ["l", "ɔ", "ŋ"], "g": ["l", "o", "ng"]},
-  "look": {"p": ["l", "ʊ", "k"], "g": ["l", "oo", "k"]},
-  "looks": {"p": ["l", "ʊ", "k", "s"], "g": ["l", "oo", "k", "s"]},
-  "love": {"p": ["l", "ʌ", "v", ""], "g": ["l", "o", "v", "e"]},
-  "lovely": {"p": ["l", "ʌ", "v", "l", "i"], "g": ["l", "o", "v", "el", "y"]},
-  "loves": {"p": ["l", "ʌ", "v", "z"], "g": ["l", "o", "v", "es"]},
-  "lunch": {"p": ["l", "ʌ", "n", "tʃ"], "g": ["l", "u", "n", "ch"]},
-  "mai": {"p": ["m", "aɪ"], "g": ["m", "ai"]},
-  "make": {"p": ["m", "eɪ", "k"], "g": ["m", "a", "ke"]},
-  "man": {"p": ["m", "æ", "n"], "g": ["m", "a", "n"]},
-  "mango": {"p": ["m", "æ", "ŋ", "ɡ", "oʊ"], "g": ["m", "a", "ng", "", "o"]},
-  "mangoes": {"p": ["m", "æ", "ŋ", "ɡ", "oʊ", "z"], "g": ["m", "a", "ng", "", "oe", "s"]},
-  "many": {"p": ["m", "e", "n", "i"], "g": ["m", "a", "n", "y"]},
-  "market": {"p": ["m", "ɑː", "r", "k", "ɪ", "t"], "g": ["m", "ar", "", "k", "e", "t"]},
-  "me": {"p": ["m", "iː"], "g": ["m", "e"]},
-  "meals": {"p": ["m", "iː", "l", "z"], "g": ["m", "ea", "l", "s"]},
-  "medicine": {"p": ["m", "e", "d", "ə", "s", "ə", "n"], "g": ["m", "e", "d", "i", "c", "i", "ne"]},
-  "meet": {"p": ["m", "iː", "t"], "g": ["m", "ee", "t"]},
-  "menu": {"p": ["m", "e", "n", "j", "uː"], "g": ["m", "e", "n", "u", ""]},
-  "milk": {"p": ["m", "ɪ", "l", "k"], "g": ["m", "i", "l", "k"]},
-  "minute": {"p": ["m", "ɪ", "n", "ɪ", "t"], "g": ["m", "i", "n", "u", "te"]},
-  "minutes": {"p": ["m", "ɪ", "n", "ɪ", "t", "s"], "g": ["m", "i", "n", "u", "t", "es"]},
-  "mom": {"p": ["m", "ɑː", "m"], "g": ["m", "o", "m"]},
-  "money": {"p": ["m", "ʌ", "n", "i"], "g": ["m", "o", "n", "ey"]},
-  "months": {"p": ["m", "ʌ", "n", "θ", "s"], "g": ["m", "o", "n", "th", "s"]},
-  "morning": {"p": ["m", "ɔː", "r", "n", "ɪ", "ŋ"], "g": ["m", "or", "", "n", "i", "ng"]},
-  "mother": {"p": ["m", "ʌ", "ð", "ə", "r"], "g": ["m", "o", "th", "e", "r"]},
-  "motorbike": {"p": ["m", "oʊ", "t", "ə", "r", "b", "aɪ", "k"], "g": ["m", "o", "t", "or", "", "b", "i", "ke"]},
-  "mouth": {"p": ["m", "aʊ", "θ"], "g": ["m", "ou", "th"]},
-  "mr": {"p": ["m", "ɪ", "s", "t", "ə", "r"], "g": ["m", "", "", "", "", "r"]},
-  "mrs": {"p": ["m", "ɪ", "s", "ɪ", "z"], "g": ["m", "r", "", "", "s"]},
-  "much": {"p": ["m", "ʌ", "tʃ"], "g": ["m", "u", "ch"]},
-  "my": {"p": ["m", "aɪ"], "g": ["m", "y"]},
-  "nam": {"p": ["n", "æ", "m"], "g": ["n", "a", "m"]},
-  "name": {"p": ["n", "eɪ", "m"], "g": ["n", "a", "me"]},
-  "near": {"p": ["n", "ɪ", "r"], "g": ["n", "ea", "r"]},
-  "need": {"p": ["n", "iː", "d"], "g": ["n", "ee", "d"]},
-  "needs": {"p": ["n", "iː", "d", "z"], "g": ["n", "ee", "d", "s"]},
-  "new": {"p": ["n", "uː"], "g": ["n", "ew"]},
-  "nguyen": {"p": ["n", "uː", "j", "e", "n"], "g": ["ng", "u", "y", "e", "n"]},
-  "nice": {"p": ["n", "aɪ", "s"], "g": ["n", "i", "ce"]},
-  "night": {"p": ["n", "aɪ", "t"], "g": ["n", "igh", "t"]},
-  "nine": {"p": ["n", "aɪ", "n"], "g": ["n", "i", "ne"]},
-  "ninety": {"p": ["n", "aɪ", "n", "t", "i"], "g": ["n", "i", "n", "et", "y"]},
-  "no": {"p": ["n", "oʊ"], "g": ["n", "o"]},
-  "noodles": {"p": ["n", "uː", "d", "ə", "l", "z"], "g": ["n", "oo", "d", "le", "", "s"]},
-  "nose": {"p": ["n", "oʊ", "z"], "g": ["n", "o", "se"]},
-  "not": {"p": ["n", "ɑː", "t"], "g": ["n", "o", "t"]},
-  "nothing": {"p": ["n", "ʌ", "θ", "ɪ", "ŋ"], "g": ["n", "o", "th", "i", "ng"]},
-  "now": {"p": ["n", "aʊ"], "g": ["n", "ow"]},
-  "number": {"p": ["n", "ʌ", "m", "b", "ə", "r"], "g": ["n", "u", "m", "b", "er", ""]},
-  "nurse": {"p": ["n", "ɜː", "s"], "g": ["n", "ur", "se"]},
-  "of": {"p": ["ʌ", "v"], "g": ["o", "f"]},
-  "office": {"p": ["ɑː", "f", "ɪ", "s"], "g": ["o", "ff", "i", "ce"]},
-  "ok": {"p": ["oʊ", "k", "eɪ"], "g": ["o", "k", ""]},
-  "old": {"p": ["oʊ", "l", "d"], "g": ["o", "l", "d"]},
-  "older": {"p": ["oʊ", "l", "d", "ə", "r"], "g": ["o", "l", "d", "er", ""]},
-  "on": {"p": ["ɔ", "n"], "g": ["o", "n"]},
-  "one": {"p": ["w", "ʌ", "n"], "g": ["o", "", "ne"]},
-  "onion": {"p": ["ʌ", "n", "iə", "n"], "g": ["o", "n", "io", "n"]},
-  "onions": {"p": ["ʌ", "n", "iə", "n", "z"], "g": ["o", "n", "io", "n", "s"]},
-  "only": {"p": ["oʊ", "n", "l", "i"], "g": ["o", "n", "l", "y"]},
-  "open": {"p": ["oʊ", "p", "ə", "n"], "g": ["o", "p", "e", "n"]},
-  "or": {"p": ["ɔː", "r"], "g": ["or", ""]},
-  "orange": {"p": ["ɔ", "r", "ɪ", "n", "dʒ"], "g": ["o", "r", "a", "n", "ge"]},
-  "order": {"p": ["ɔː", "r", "d", "ə", "r"], "g": ["or", "", "d", "er", ""]},
-  "our": {"p": ["aʊ", "ə", "r"], "g": ["ou", "r", ""]},
-  "over": {"p": ["oʊ", "v", "ə", "r"], "g": ["o", "v", "er", ""]},
-  "pain": {"p": ["p", "eɪ", "n"], "g": ["p", "ai", "n"]},
-  "pants": {"p": ["p", "æ", "n", "t", "s"], "g": ["p", "a", "n", "t", "s"]},
-  "parents": {"p": ["p", "eə", "r", "ə", "n", "t", "s"], "g": ["p", "a", "r", "e", "n", "t", "s"]},
-  "park": {"p": ["p", "ɑː", "r", "k"], "g": ["p", "ar", "", "k"]},
-  "pay": {"p": ["p", "eɪ"], "g": ["p", "ay"]},
-  "pays": {"p": ["p", "eɪ", "z"], "g": ["p", "ay", "s"]},
-  "pen": {"p": ["p", "e", "n"], "g": ["p", "e", "n"]},
-  "people": {"p": ["p", "iː", "p", "ə", "l"], "g": ["p", "eo", "p", "le", ""]},
-  "phone": {"p": ["f", "oʊ", "n"], "g": ["ph", "o", "ne"]},
-  "photo": {"p": ["f", "oʊ", "t", "oʊ"], "g": ["ph", "o", "t", "o"]},
-  "pill": {"p": ["p", "ɪ", "l"], "g": ["p", "i", "ll"]},
-  "please": {"p": ["p", "l", "iː", "z"], "g": ["p", "l", "ea", "se"]},
-  "post": {"p": ["p", "oʊ", "s", "t"], "g": ["p", "o", "s", "t"]},
-  "potato": {"p": ["p", "ə", "t", "eɪ", "t", "oʊ"], "g": ["p", "o", "t", "a", "t", "o"]},
-  "potatoes": {"p": ["p", "ə", "t", "eɪ", "t", "oʊ", "z"], "g": ["p", "o", "t", "a", "t", "oe", "s"]},
-  "price": {"p": ["p", "r", "aɪ", "s"], "g": ["p", "r", "i", "ce"]},
-  "put": {"p": ["p", "ʊ", "t"], "g": ["p", "u", "t"]},
-  "quiet": {"p": ["k", "w", "aɪ", "ə", "t"], "g": ["qu", "", "i", "e", "t"]},
-  "rain": {"p": ["r", "eɪ", "n"], "g": ["r", "ai", "n"]},
-  "ready": {"p": ["r", "e", "d", "i"], "g": ["r", "ea", "d", "y"]},
-  "receipt": {"p": ["r", "ɪ", "s", "iː", "t"], "g": ["r", "e", "c", "ei", "pt"]},
-  "red": {"p": ["r", "e", "d"], "g": ["r", "e", "d"]},
-  "remember": {"p": ["r", "ɪ", "m", "e", "m", "b", "ə", "r"], "g": ["r", "e", "m", "e", "m", "b", "er", ""]},
-  "rest": {"p": ["r", "e", "s", "t"], "g": ["r", "e", "s", "t"]},
-  "retired": {"p": ["r", "ɪ", "t", "aɪ", "ə", "r", "d"], "g": ["r", "e", "t", "i", "re", "", "d"]},
-  "return": {"p": ["r", "ɪ", "t", "ɜː", "n"], "g": ["r", "e", "t", "ur", "n"]},
-  "rice": {"p": ["r", "aɪ", "s"], "g": ["r", "i", "ce"]},
-  "ride": {"p": ["r", "aɪ", "d"], "g": ["r", "i", "de"]},
-  "right": {"p": ["r", "aɪ", "t"], "g": ["r", "igh", "t"]},
-  "salt": {"p": ["s", "ɔ", "l", "t"], "g": ["s", "a", "l", "t"]},
-  "saturday": {"p": ["s", "æ", "t", "ə", "r", "d", "eɪ"], "g": ["s", "a", "t", "u", "r", "d", "ay"]},
-  "say": {"p": ["s", "eɪ"], "g": ["s", "ay"]},
-  "school": {"p": ["s", "k", "uː", "l"], "g": ["s", "ch", "oo", "l"]},
-  "see": {"p": ["s", "iː"], "g": ["s", "ee"]},
-  "seller": {"p": ["s", "e", "l", "ə", "r"], "g": ["s", "e", "ll", "er", ""]},
-  "seven": {"p": ["s", "e", "v", "ə", "n"], "g": ["s", "e", "v", "e", "n"]},
-  "she": {"p": ["ʃ", "iː"], "g": ["sh", "e"]},
-  "sheep": {"p": ["ʃ", "iː", "p"], "g": ["sh", "ee", "p"]},
-  "ship": {"p": ["ʃ", "ɪ", "p"], "g": ["sh", "i", "p"]},
-  "shirt": {"p": ["ʃ", "ɜː", "t"], "g": ["sh", "ir", "t"]},
-  "shoes": {"p": ["ʃ", "uː", "z"], "g": ["sh", "o", "es"]},
-  "shop": {"p": ["ʃ", "ɑː", "p"], "g": ["sh", "o", "p"]},
-  "shopping": {"p": ["ʃ", "ɑː", "p", "ɪ", "ŋ"], "g": ["sh", "o", "pp", "i", "ng"]},
-  "show": {"p": ["ʃ", "oʊ"], "g": ["sh", "ow"]},
-  "sick": {"p": ["s", "ɪ", "k"], "g": ["s", "i", "ck"]},
-  "sidewalk": {"p": ["s", "aɪ", "d", "w", "ɔː", "k"], "g": ["s", "i", "d", "ew", "a", "lk"]},
-  "sing": {"p": ["s", "ɪ", "ŋ"], "g": ["s", "i", "ng"]},
-  "sink": {"p": ["s", "ɪ", "ŋ", "k"], "g": ["s", "i", "nk", ""]},
-  "sister": {"p": ["s", "ɪ", "s", "t", "ə", "r"], "g": ["s", "i", "s", "t", "er", ""]},
-  "sisters": {"p": ["s", "ɪ", "s", "t", "ə", "r", "z"], "g": ["s", "i", "s", "t", "er", "", "s"]},
-  "sit": {"p": ["s", "ɪ", "t"], "g": ["s", "i", "t"]},
-  "sixty": {"p": ["s", "ɪ", "k", "s", "t", "i"], "g": ["s", "i", "x", "", "t", "y"]},
-  "size": {"p": ["s", "aɪ", "z"], "g": ["s", "i", "ze"]},
-  "sleep": {"p": ["s", "l", "iː", "p"], "g": ["s", "l", "ee", "p"]},
-  "slow": {"p": ["s", "l", "oʊ"], "g": ["s", "l", "ow"]},
-  "slowly": {"p": ["s", "l", "oʊ", "l", "i"], "g": ["s", "l", "ow", "l", "y"]},
-  "small": {"p": ["s", "m", "ɔː", "l"], "g": ["s", "m", "a", "ll"]},
-  "soap": {"p": ["s", "oʊ", "p"], "g": ["s", "oa", "p"]},
-  "some": {"p": ["s", "ʌ", "m"], "g": ["s", "o", "me"]},
-  "son": {"p": ["s", "ʌ", "n"], "g": ["s", "o", "n"]},
-  "sorry": {"p": ["s", "ɑː", "r", "i"], "g": ["s", "o", "rr", "y"]},
-  "soup": {"p": ["s", "uː", "p"], "g": ["s", "ou", "p"]},
-  "stomach": {"p": ["s", "t", "ʌ", "m", "ə", "k"], "g": ["s", "t", "o", "m", "a", "ch"]},
-  "stop": {"p": ["s", "t", "ɑː", "p"], "g": ["s", "t", "o", "p"]},
-  "straight": {"p": ["s", "t", "r", "eɪ", "t"], "g": ["s", "t", "r", "ai", "ght"]},
-  "street": {"p": ["s", "t", "r", "iː", "t"], "g": ["s", "t", "r", "ee", "t"]},
-  "strong": {"p": ["s", "t", "r", "ɔ", "ŋ"], "g": ["s", "t", "r", "o", "ng"]},
-  "student": {"p": ["s", "t", "uː", "d", "ə", "n", "t"], "g": ["s", "t", "u", "d", "e", "n", "t"]},
-  "students": {"p": ["s", "t", "uː", "d", "ə", "n", "t", "s"], "g": ["s", "t", "u", "d", "e", "n", "t", "s"]},
-  "sugar": {"p": ["ʃ", "ʊ", "ɡ", "ə", "r"], "g": ["s", "u", "g", "ar", ""]},
-  "summer": {"p": ["s", "ʌ", "m", "ə", "r"], "g": ["s", "u", "mm", "er", ""]},
-  "sun": {"p": ["s", "ʌ", "n"], "g": ["s", "u", "n"]},
-  "sunny": {"p": ["s", "ʌ", "n", "i"], "g": ["s", "u", "nn", "y"]},
-  "sure": {"p": ["ʃ", "ʊ", "r"], "g": ["s", "u", "re"]},
-  "sweet": {"p": ["s", "w", "iː", "t"], "g": ["s", "w", "ee", "t"]},
-  "table": {"p": ["t", "eɪ", "b", "ə", "l"], "g": ["t", "a", "b", "le", ""]},
-  "take": {"p": ["t", "eɪ", "k"], "g": ["t", "a", "ke"]},
-  "tall": {"p": ["t", "ɔː", "l"], "g": ["t", "a", "ll"]},
-  "taxi": {"p": ["t", "æ", "k", "s", "i"], "g": ["t", "a", "x", "", "i"]},
-  "tea": {"p": ["t", "iː"], "g": ["t", "ea"]},
-  "teacher": {"p": ["t", "iː", "tʃ", "ə", "r"], "g": ["t", "ea", "ch", "er", ""]},
-  "teeth": {"p": ["t", "iː", "θ"], "g": ["t", "ee", "th"]},
-  "television": {"p": ["t", "e", "l", "ɪ", "v", "ɪ", "ʒ", "ə", "n"], "g": ["t", "e", "l", "e", "v", "i", "s", "io", "n"]},
-  "ten": {"p": ["t", "e", "n"], "g": ["t", "e", "n"]},
-  "thai": {"p": ["t", "aɪ"], "g": ["t", "hai"]},
-  "thank": {"p": ["θ", "æ", "ŋ", "k"], "g": ["th", "a", "nk", ""]},
-  "thanks": {"p": ["θ", "æ", "ŋ", "k", "s"], "g": ["th", "a", "nk", "", "s"]},
-  "that": {"p": ["ð", "æ", "t"], "g": ["th", "a", "t"]},
-  "the": {"p": ["ð", "ə"], "g": ["th", "e"]},
-  "them": {"p": ["ð", "e", "m"], "g": ["th", "e", "m"]},
-  "then": {"p": ["ð", "e", "n"], "g": ["th", "e", "n"]},
-  "there": {"p": ["ð", "e", "r"], "g": ["th", "e", "re"]},
-  "these": {"p": ["ð", "iː", "z"], "g": ["th", "e", "se"]},
-  "they": {"p": ["ð", "eɪ"], "g": ["th", "ey"]},
-  "think": {"p": ["θ", "ɪ", "ŋ", "k"], "g": ["th", "i", "nk", ""]},
-  "thirsty": {"p": ["θ", "ɜː", "s", "t", "i"], "g": ["th", "ir", "s", "t", "y"]},
-  "thirteen": {"p": ["θ", "ɜː", "t", "iː", "n"], "g": ["th", "ir", "t", "ee", "n"]},
-  "thirty": {"p": ["θ", "ɜː", "t", "i"], "g": ["th", "ir", "t", "y"]},
-  "this": {"p": ["ð", "ɪ", "s"], "g": ["th", "i", "s"]},
-  "three": {"p": ["θ", "r", "iː"], "g": ["th", "r", "ee"]},
-  "time": {"p": ["t", "aɪ", "m"], "g": ["t", "i", "me"]},
-  "times": {"p": ["t", "aɪ", "m", "z"], "g": ["t", "i", "m", "es"]},
-  "tired": {"p": ["t", "aɪ", "ə", "r", "d"], "g": ["t", "i", "re", "", "d"]},
-  "to": {"p": ["t", "uː"], "g": ["t", "o"]},
-  "today": {"p": ["t", "ə", "d", "eɪ"], "g": ["t", "o", "d", "ay"]},
-  "together": {"p": ["t", "ə", "ɡ", "e", "ð", "ə", "r"], "g": ["t", "o", "g", "e", "th", "er", ""]},
-  "tom": {"p": ["t", "ɑː", "m"], "g": ["t", "o", "m"]},
-  "tomato": {"p": ["t", "ə", "m", "eɪ", "t", "oʊ"], "g": ["t", "o", "m", "a", "t", "o"]},
-  "tomatoes": {"p": ["t", "ə", "m", "eɪ", "t", "oʊ", "z"], "g": ["t", "o", "m", "a", "t", "oe", "s"]},
-  "tomorrow": {"p": ["t", "ə", "m", "ɑː", "r", "oʊ"], "g": ["t", "o", "m", "o", "rr", "ow"]},
-  "tonight": {"p": ["t", "ə", "n", "aɪ", "t"], "g": ["t", "o", "n", "igh", "t"]},
-  "too": {"p": ["t", "uː"], "g": ["t", "oo"]},
-  "tour": {"p": ["t", "ʊ", "r"], "g": ["t", "our", ""]},
-  "toy": {"p": ["t", "ɔɪ"], "g": ["t", "oy"]},
-  "traffic": {"p": ["t", "r", "æ", "f", "ɪ", "k"], "g": ["t", "r", "a", "ff", "i", "c"]},
-  "train": {"p": ["t", "r", "eɪ", "n"], "g": ["t", "r", "ai", "n"]},
-  "try": {"p": ["t", "r", "aɪ"], "g": ["t", "r", "y"]},
-  "turn": {"p": ["t", "ɜː", "n"], "g": ["t", "ur", "n"]},
-  "twelve": {"p": ["t", "w", "e", "l", "v"], "g": ["t", "w", "e", "l", "ve"]},
-  "twenty": {"p": ["t", "w", "e", "n", "t", "i"], "g": ["t", "w", "e", "n", "t", "y"]},
-  "twice": {"p": ["t", "w", "aɪ", "s"], "g": ["t", "w", "i", "ce"]},
-  "two": {"p": ["t", "uː"], "g": ["t", "wo"]},
-  "uncle": {"p": ["ʌ", "ŋ", "k", "ə", "l"], "g": ["u", "n", "c", "le", ""]},
-  "up": {"p": ["ʌ", "p"], "g": ["u", "p"]},
-  "us": {"p": ["ʌ", "s"], "g": ["u", "s"]},
-  "usual": {"p": ["j", "uː", "ʒ", "uː", "ə", "l"], "g": ["u", "", "s", "u", "a", "l"]},
-  "vegetables": {"p": ["v", "e", "dʒ", "ɪ", "t", "ə", "b", "ə", "l", "z"], "g": ["v", "e", "g", "e", "t", "a", "b", "le", "", "s"]},
-  "very": {"p": ["v", "e", "r", "i"], "g": ["v", "e", "r", "y"]},
-  "vietnam": {"p": ["v", "iː", "ə", "t", "n", "ɑː", "m"], "g": ["v", "i", "e", "t", "n", "a", "m"]},
-  "village": {"p": ["v", "ɪ", "l", "ɪ", "dʒ"], "g": ["v", "i", "ll", "a", "ge"]},
-  "wait": {"p": ["w", "eɪ", "t"], "g": ["w", "ai", "t"]},
-  "waiter": {"p": ["w", "eɪ", "t", "ə", "r"], "g": ["w", "ai", "t", "er", ""]},
-  "walk": {"p": ["w", "ɔː", "k"], "g": ["w", "a", "lk"]},
-  "walks": {"p": ["w", "ɔː", "k", "s"], "g": ["w", "a", "lk", "s"]},
-  "want": {"p": ["w", "ɔ", "n", "t"], "g": ["w", "a", "n", "t"]},
-  "wants": {"p": ["w", "ɔ", "n", "t", "s"], "g": ["w", "a", "n", "t", "s"]},
-  "warm": {"p": ["w", "ɔː", "r", "m"], "g": ["w", "a", "r", "m"]},
-  "wash": {"p": ["w", "ɑː", "ʃ"], "g": ["w", "a", "sh"]},
-  "watch": {"p": ["w", "ɑː", "tʃ"], "g": ["w", "a", "tch"]},
-  "water": {"p": ["w", "ɔː", "t", "ə", "r"], "g": ["w", "a", "t", "er", ""]},
-  "we": {"p": ["w", "iː"], "g": ["w", "e"]},
-  "weak": {"p": ["w", "iː", "k"], "g": ["w", "ea", "k"]},
-  "weather": {"p": ["w", "e", "ð", "ə", "r"], "g": ["w", "ea", "th", "er", ""]},
-  "welcome": {"p": ["w", "e", "l", "k", "ʌ", "m"], "g": ["w", "e", "l", "c", "o", "me"]},
-  "well": {"p": ["w", "e", "l"], "g": ["w", "e", "ll"]},
-  "what": {"p": ["w", "ʌ", "t"], "g": ["wh", "a", "t"]},
-  "when": {"p": ["w", "e", "n"], "g": ["wh", "e", "n"]},
-  "where": {"p": ["w", "e", "r"], "g": ["wh", "e", "re"]},
-  "white": {"p": ["w", "aɪ", "t"], "g": ["wh", "i", "te"]},
-  "who": {"p": ["h", "uː"], "g": ["wh", "o"]},
-  "wife": {"p": ["w", "aɪ", "f"], "g": ["w", "i", "fe"]},
-  "will": {"p": ["w", "ɪ", "l"], "g": ["w", "i", "ll"]},
-  "window": {"p": ["w", "ɪ", "n", "d", "oʊ"], "g": ["w", "i", "n", "d", "ow"]},
-  "with": {"p": ["w", "ɪ", "ð"], "g": ["w", "i", "th"]},
-  "work": {"p": ["w", "ɜː", "k"], "g": ["w", "or", "k"]},
-  "worker": {"p": ["w", "ɜː", "k", "ə", "r"], "g": ["w", "or", "k", "er", ""]},
-  "would": {"p": ["w", "ʊ", "d"], "g": ["w", "ou", "ld"]},
-  "year": {"p": ["j", "ɪ", "r"], "g": ["y", "ea", "r"]},
-  "years": {"p": ["j", "ɪ", "r", "z"], "g": ["y", "ea", "r", "s"]},
-  "yellow": {"p": ["j", "e", "l", "oʊ"], "g": ["y", "e", "ll", "ow"]},
-  "yes": {"p": ["j", "e", "s"], "g": ["y", "e", "s"]},
-  "you": {"p": ["j", "uː"], "g": ["y", "ou"]},
-  "young": {"p": ["j", "ʌ", "ŋ"], "g": ["y", "ou", "ng"]},
-  "your": {"p": ["j", "ɔː", "r"], "g": ["y", "ou", "r"]},
-  "yours": {"p": ["j", "ɔː", "r", "z"], "g": ["y", "our", "", "s"]},
-  "zoo": {"p": ["z", "uː"], "g": ["z", "oo"]},
-};
-
-</script>
 <script>
 /* ================= DATA ================= */
 var SPEAKER_SVG = '<svg class="ic" aria-hidden="true"><use href="#ic-speaker-high"></use></svg>'; /* V38 ICON PHOSPHOR */
@@ -6324,8 +5823,6 @@ function renderDialogue(){
       dlgRbPanel = document.createElement("div"); dlgRbPanel.className = "rb-panel"; dlgRbPanel.setAttribute("aria-live", "polite");
       dlgRbBtn = readbackBtn(line.en, "", line.vi, false, dlgRbPanel, { kind: "dlg", index: dlgIdx, lessonId: currentLesson.id });
       btns.appendChild(dlgRbBtn);
-      /* V54 CHAM TUNG AM: nút phụ ghi một lần đọc mới chỉ để chấm từng âm của câu này */
-      btns.appendChild(phonReadbackBtn(line.en, line.vi, dlgRbPanel));
     }
     bub.appendChild(who); bub.appendChild(en); bub.appendChild(vi); bub.appendChild(btns);
     if(dlgRbPanel) bub.appendChild(dlgRbPanel);
@@ -6434,8 +5931,6 @@ function syncSpeakTarget(){
   document.getElementById("speakHeard").textContent = "";
   var f = document.getElementById("speakFeedback"); f.className = "feedback"; f.textContent = "";
   var pb = document.getElementById("speakPlayBtn"); if(pb) pb.style.display = "none";
-  var pslot54 = document.getElementById("speakPhonSlot"); if(pslot54) pslot54.innerHTML = "";
-  if(typeof speakLastBlob !== "undefined") speakLastBlob = null;
   hideSpeakSelfCheck();
 }
 /* ================= LUYỆN NÓI: ĐÚNG CÂU NÀO TỰ SANG CÂU KẾ =================
@@ -6845,10 +6340,10 @@ function similarity(a, b){
   if(!wb.length) return 0;
   return alignWords(wb, normalize(a).split(" ").filter(Boolean)).passRatio;
 }
-/* V50 MOT BO NGHE TREN MAY: cờ bật trong lúc gradeSpeak chấm một
-   bản chép lời đến từ bộ nghe trên máy — khi đó cả phía đích lẫn
-   phía nghe được đều qua localNormalize (mở rộng viết tắt) trước khi
-   so khớp, thay cho normalize thường. Ngoài đường đó cờ luôn tắt. */
+/* V67 GROQ CHAM NOI: cờ bật trong lúc gradeSpeak chấm một bản
+   chép lời đến từ đường ghi âm + Groq — khi đó cả phía đích lẫn
+   phía nghe được đều qua localNormalize (mở rộng viết tắt) trước
+   khi so khớp, thay cho normalize thường. Ngoài đường đó cờ luôn tắt. */
 var speakFromLocal = false;
 function gradeSpeak(said){
   var heard = document.getElementById("speakHeard"), fb = document.getElementById("speakFeedback"), status = document.getElementById("speakStatus");
@@ -6872,10 +6367,6 @@ function gradeSpeak(said){
     fb.textContent = pickEnc("wrong") + " Hãy bấm “Nghe chậm”, nghe kỹ từng từ, rồi đọc theo từng cụm nhỏ. Câu mẫu: “" + target + "” (" + speakItems[speakIndex].vi + ")";
     status.textContent = "Mình thử lại chậm rãi nhé!";
   }
-  /* V54 CHAM TUNG AM: chấm bằng đường ghi âm mà chưa đạt (score < 0,8)
-     và blob còn giữ → hiện nút phụ “🔍 Xem âm nào sai” dưới kết quả.
-     Đường recognition không có blob thì speakLastBlob rỗng — không hiện. */
-  if(typeof phonOfferSpeakDetail === "function") phonOfferSpeakDetail(score);
 }
 var spAudioUrl = null;
 function setSpAudio(blob){
@@ -6981,11 +6472,10 @@ document.getElementById("micBtn").addEventListener("click", function(){
   hideSpeakSelfCheck();
   hideSpeakVoiceRetry();
   speakLocalTried = false;
-  speakLastBlob = null; /* V54: blob chấm từng âm chỉ thuộc lần đọc sắp bắt đầu */
-  /* V50 MOT BO NGHE TREN MAY: trên Chrome iPhone (CriOS) hoặc trình
-     duyệt không có bộ nghe sẵn (Firefox…), ghi âm + bộ nghe trên máy
-     là đường chấm CHÍNH của Luyện nói. Người học đã chủ động chọn
-     ghi âm tự kiểm tra (speakForceRecord) thì giữ lựa chọn đó. */
+  speakSrTried = false;
+  /* V67 GROQ CHAM NOI: ghi âm + Groq là đường chấm CHÍNH của Luyện
+     nói ở mọi trình duyệt. Người học đã chủ động chọn ghi âm tự
+     kiểm tra (speakForceRecord) thì giữ lựa chọn đó. */
   if(!speakForceRecord && localIsPrimary()){
     speakStartLocalSession();
     return;
@@ -7234,11 +6724,6 @@ function voiceLogText(){
 }
 function openVoiceDiag(){
   closeDisplayMenu(false);
-  /* V50: mở Chẩn đoán thì đồng bộ lại trạng thái bộ nghe trên máy
-     (tải nền có thể đã xong hoặc đang chạy). Hàm khai báo ở phần
-     INIT phía dưới — chỉ gọi khi đã tồn tại. */
-  if(typeof refreshLocalWhisperBtn === "function") refreshLocalWhisperBtn();
-  if(typeof refreshPhonModelBtn === "function") refreshPhonModelBtn();
   var pre = document.getElementById("voiceDiagText");
   if(pre) pre.textContent = voiceLogText();
   var copyBtn = document.getElementById("voiceDiagCopy");
@@ -7646,7 +7131,6 @@ function closeReadbackPanel(ctx){
   ctx.panel.innerHTML = "";
   if(ctx.btn) ctx.btn.classList.remove("listening");
   if(ctx.audioUrl){ try{ URL.revokeObjectURL(ctx.audioUrl); }catch(e){} ctx.audioUrl = null; }
-  if(typeof phonRemoveDetail === "function") phonRemoveDetail(ctx); /* V54: đóng panel thì thu cả khung chấm từng âm */
   if(typeof rbOpenCtx !== "undefined" && rbOpenCtx === ctx) rbOpenCtx = null;
 }
 /* ===== V16: KHỐI CHỮ ĐÍCH CỐ ĐỊNH Ở ĐẦU PANEL ĐỌC LẠI =====
@@ -8137,7 +7621,7 @@ function rbShowMessage(ctx, kind){
 function rbShowResult(ctx, best){
   ctx._errStreak = 0;
   var panel = rbPreparePanel(ctx);
-  /* V50 MOT BO NGHE TREN MAY: kết quả đến từ bộ nghe trên máy thì phía đích
+  /* V67 GROQ CHAM NOI: kết quả đến từ đường ghi âm + Groq thì phía đích
      cũng tách từ bằng localNormalize (đã mở rộng viết tắt) để khớp đúng
      với cách best.al đã được tính ở startLocalReadback. */
   var tWords = ctx._fromLocal ? localWords(ctx.target) : normalize(ctx.target).split(" ").filter(Boolean);
@@ -8245,13 +7729,6 @@ function rbShowResult(ctx, best){
   if(ctx.fromRecording && ctx.audioUrl){
     actions.appendChild(rbPlayBtn(ctx));
   }
-  /* V54 CHAM TUNG AM: lần chấm bằng ĐƯỜNG GHI ÂM (blob còn giữ ở
-     ctx.lastBlob) mà CHƯA ĐẠT (trượt hoặc “gần được”) → nút phụ xem
-     từng âm sai trên CHÍNH blob đó. Lớp xem thêm: verdict ở trên giữ
-     nguyên tuyệt đối. */
-  if(!perfect && ctx.fromRecording && ctx.lastBlob){
-    actions.appendChild(rbActionBtn("🔍 Xem âm nào sai", function(){ phonShowDetailForPanel(ctx); }, "vslow"));
-  }
   actions.appendChild(rbActionBtn("Đọc lại lần nữa", function(){ startReadback(ctx); }, "mic"));
   panel.appendChild(actions);
 }
@@ -8278,13 +7755,14 @@ function startReadback(ctx){
      trường: webview app khác / máy đã nhớ chế độ ghi âm → ghi âm tự
      kiểm tra ngay từ lần bấm đầu tiên; còn lại bộ chấm tự động. */
   var useSR = pickVoiceEngine(ctx._forceRecord) === "sr";
-  /* V50 MOT BO NGHE TREN MAY: Chrome iPhone (CriOS) hoặc trình duyệt
-     không có bộ nghe sẵn (Firefox…) → ghi âm + bộ nghe trên máy là
-     đường chấm CHÍNH. Lựa chọn ghi âm tự kiểm tra chủ động của người
-     học (_forceRecord) vẫn thắng. Mỗi lần bấm là một phiên mới hoàn
-     toàn: hai cờ dưới đây luôn được đặt lại từ đầu. */
+  /* V67 GROQ CHAM NOI: ghi âm + Groq là đường chấm CHÍNH ở mọi
+     trình duyệt. Lựa chọn ghi âm tự kiểm tra chủ động của người
+     học (_forceRecord) vẫn thắng. Mỗi lần bấm là một phiên mới
+     hoàn toàn: các cờ dưới đây luôn được đặt lại từ đầu. */
   var useLocal = !ctx._forceRecord && localIsPrimary();
   ctx._localTried = false;
+  ctx._srTried = false;
+  ctx._groqFailed = false;
   ctx._fromLocal = false;
   var session = MicSessions.begin({
     key: "readback", ownerCtx: ctx,
@@ -8781,7 +8259,13 @@ function startSRReadback(ctx, session){
      chối (not-allowed) thì không thử đường ghi âm vì đường đó cũng
      cần mic như vậy. */
   function rbSrFallbackToLocal(){
-    if(ctx._localTried) return false;
+    if(ctx._localTried){
+      /* V67 GROQ CHAM NOI: phiên SR này là dự phòng sau khi đường
+         Groq đã lỗi trong cùng lần bấm — cả hai đường đều không
+         được → hiện câu mềm kết thúc, không vòng lại Groq nữa. */
+      if(ctx._groqFailed){ rbShowSoftFail(ctx); return true; }
+      return false;
+    }
     ctx._localTried = true;
     /* Ghi sự kiện rơi đường vào nhật ký của chính phiên recognition
        vừa kết thúc (handle ev() vẫn ghi được sau finish) để lần chẩn
@@ -8979,47 +8463,29 @@ function rbPickMime(){
 }
 
 /* ================================================================
-   V50 MOT BO NGHE TREN MAY — ĐƯỜNG GHI ÂM CHẤM TRÊN MÁY
-   Đường chấm nói DUY NHẤT ngoài bộ nghe sẵn của trình duyệt: ghi âm
-   bằng getUserMedia + MediaRecorder rồi chép lời NGAY TRÊN MÁY bằng
-   bộ nghe whisper-tiny.en (xem LocalWhisper bên dưới), đưa chữ vào
-   ĐÚNG các hàm chấm sẵn có (rbShowResult cho panel Đọc lại — Từ
-   vựng / Hội thoại / Phát Âm; gradeSpeak cho Luyện nói). Đường chấm
-   qua máy chủ đã GỠ TOÀN BỘ ở V50: trang không còn gửi bản ghi đi
-   đâu cả, mất mạng vẫn chấm được sau khi bộ nghe đã tải về máy.
-   Chọn đường: ghi âm + bộ nghe trên máy là đường CHÍNH khi UA chứa
-   "CriOS" (Chrome trên iPhone) hoặc trình duyệt không có
-   SpeechRecognition (Firefox…). Chrome máy tính/Android và Safari
-   có bộ nghe sẵn giữ SpeechRecognition làm đường chính; recognition
-   lỗi/không có kết quả thì tự rơi xuống đường này trong cùng lần
-   bấm. Bộ nghe trên máy lỗi/chưa tải được thì rơi xuống ghi âm tự
-   kiểm tra như cũ. Không ghi âm đồng thời với recognition; mỗi lần
-   bấm là một phiên MicSessions hoàn toàn mới như cũ.
-   ================================================================ */
-/* ================================================================
-   V50 MOT BO NGHE TREN MAY — ĐỊNH TUYẾN MỘT BỘ NGHE DUY NHẤT
-   Giữ nguyên định tuyến của V48, chỉ thay đường ghi âm: nhóm ghi âm
-   làm chính (localIsPrimary) nay chấm THẲNG bằng bộ nghe trên máy
-   (whisper-tiny.en chạy trong trình duyệt) trên blob vừa ghi —
-   KHÔNG còn gọi mạng/máy chủ nào nữa. Nhóm bộ nghe sẵn làm chính
-   (Chrome/Edge máy tính + Android, Safari có webkitSpeechRecognition)
-   giữ nguyên: bộ nghe sẵn tức thì; lỗi/câm thì rơi xuống ghi âm +
-   bộ nghe trên máy trong cùng lần bấm. Nhận giọng và ghi âm vẫn
-   KHÔNG BAO GIỜ chạy song song (bất biến tranh mic từ V15/V16):
-   rơi đường = phiên recognition đã kết thúc hẳn rồi phiên ghi âm
-   mới bắt đầu. Tự kiểm tra là tầng cuối cho máy không chạy được
-   bộ nghe trên máy / không có mic.
+   V67 GROQ CHAM NOI — ĐƯỜNG GHI ÂM CHẤM QUA GROQ
+   Từ V67, đường ghi âm là đường chấm CHÍNH của cả Đọc lại lẫn
+   Luyện nói ở MỌI trình duyệt (localIsPrimary luôn đúng): ghi âm
+   bằng MediaRecorder như cũ → gửi qua proxy để Groq Whisper chép
+   lời (khối GroqSTT phía trên) → chấm bằng chính các hàm sẵn có
+   (gradeV51 + dung sai V52, localNormalize/localWords/
+   localSimilarity ở ngay dưới). Bộ nghe trên máy và bộ chấm từng
+   âm của các bản trước đã gỡ hẳn — trang không tải model nào về
+   máy nữa. Dự phòng khi proxy/Groq lỗi: SpeechRecognition của
+   trình duyệt nếu có; cả hai đều không được → câu mềm
+   “Chưa chấm được, bác thử lại nhé.” (rbLocalFail/speakLocalFail).
+   Tên các hàm giữ tiền tố "local" như cũ để khỏi đổi mọi nơi gọi —
+   "local" ở đây nghĩa là đường GHI ÂM của trang, không còn nghĩa
+   là chấm trên máy.
    ================================================================ */
 function localIsPrimary(){
-  var ua = navigator.userAgent || "";
-  if(/CriOS/.test(ua)) return true;
-  /* Safari thật có bộ nghe sẵn của Apple → bộ nghe sẵn là đường
-     CHÍNH (tức thì), bộ nghe trên máy là lưới dự phòng khi
-     recognition lỗi/câm. Safari KHÔNG có bộ nghe sẵn thì vẫn rơi
-     xuống ghi âm + bộ nghe trên máy làm chính ở dòng ngay dưới. */
-  if(/Safari\//.test(ua) && !/CriOS|FxiOS|EdgiOS/.test(ua) && (window.SpeechRecognition || window.webkitSpeechRecognition)) return false;
-  if(!(window.SpeechRecognition || window.webkitSpeechRecognition)) return true;
-  return false;
+  /* V67 GROQ CHAM NOI: đường ghi âm + Groq là đường chấm CHÍNH ở
+     MỌI trình duyệt — không còn phụ thuộc bộ nghe sẵn của trình
+     duyệt hay sức máy mạnh yếu, máy nào chấm cũng như nhau.
+     SpeechRecognition chỉ còn là dự phòng khi proxy/Groq lỗi
+     (xem rbLocalFail / speakLocalFail). Tên hàm giữ nguyên vì
+     nhiều nơi gọi vẫn đang dùng. */
+  return true;
 }
 /* Chuẩn hóa cho đường chấm trên máy: chữ thường, bỏ dấu câu, gộp khoảng trắng,
    mở rộng viết tắt phổ biến — áp cho CẢ phía đích lẫn phía bản ghi
@@ -9057,1033 +8523,96 @@ function localPickMime(){
   return "";
 }
 /* ================================================================
-   V50 MOT BO NGHE TREN MAY — BỘ NGHE DUY NHẤT TRÊN MÁY
-   Whisper chạy ngay trong trình duyệt bằng transformers.js
-   (@xenova/transformers 2.17.2) + model whisper-tiny.en lượng tử hóa
-   — bộ thắng cuộc đợt thi đấu model đo thật 17/11 (chấm giọng Việt
-   thật chuẩn nhất trong các model chạy trên máy; giữ nguyên model +
-   runtime + file vendor/models như V49, KHÔNG đổi). Cơ chế nạp giữ
-   đúng trang bench đã đo (nạp ~3s, chép clip 2–6s trong ~3–3,9s):
-   nạp thư viện bằng dynamic import() của file
-   vendor/transformers.min.js (ES module) ngay trong script thường
-   của trang; env.allowRemoteModels = false,
-   env.allowLocalModels = true, env.localModelPath = "./models/",
-   env.backends.onnx.wasm.wasmPaths = "./vendor/", pipeline
-   "automatic-speech-recognition" với model "whisper-tiny.en",
-   quantized: true, chạy trên main thread như bench. Audio đưa vào
-   pipeline đúng cách bench: blob ghi âm → arrayBuffer →
-   AudioContext.decodeAudioData → OfflineAudioContext resample về
-   16kHz mono → Float32Array kênh 0 → asr(audio).
-   CHÍNH SÁCH KÍCH HOẠT (V50): TỰ TẢI NỀN khi mở trang (xem
-   LocalPreload ngay dưới) + nạp theo nhu cầu ở lần đọc đầu tiên nếu
-   chưa sẵn sàng — giữ nguyên blob của lần đọc đó, báo đang chuẩn bị
-   bộ nghe rồi chép luôn blob đó trên máy, không bắt đọc lại. Đây là
-   đường chép lời DUY NHẤT cho mọi phiên ghi âm; không còn đường
-   máy chủ nào để đua hay cứu nguy nữa. Lỗi nạp/chạy (thiếu file
-   404, máy không hỗ trợ, hết bộ nhớ…) → tắt êm đường này, phiên đọc
-   rơi xuống ghi âm tự kiểm tra như cũ — chỉ ghi local-load /
-   local-ready / local-result / local-error vào nhật ký
-   tieng-anh-voice-log. Các nhánh bộ nghe sẵn (recognition) giữ
-   nguyên tuyệt đối như V48. */
-var LocalWhisper = (function(){
-  var state = "idle"; /* idle | loading | ready | failed */
-  var asr = null, loadPromise = null, progressCb = null;
-  /* V53 TU LANH SAU KHI TRANG BI AN: khi màn hình tắt hoặc người học
-     chuyển sang ứng dụng khác, trình duyệt đóng băng trang — phiên
-     ONNX/WASM và AudioContext có thể hỏng ngầm trong khi state vẫn
-     ghi "ready", và chỉ một lỗi chép sau đó là đủ để mã cũ kết án
-     state="failed" vĩnh viễn cho cả buổi học (chỉ nút “Tải lại” mới
-     cứu được). Ba biến dưới đây phục vụ cơ chế tự lành:
-     loadGen — thế hệ của lần nạp hiện hành; kết quả của một lần nạp
-       cũ (bị treo lúc trang ẩn rồi mới settle muộn) không được phép
-       ghi đè trạng thái của lần nạp mới.
-     loadStartedAt — mốc bắt đầu lần nạp, để phát hiện lần nạp bị
-       treo bất tận vì trang bị đóng băng giữa chừng.
-     recoverArmed — phiếu tự chữa cho lần chép đầu tiên sau khi quay
-       lại trang: chép lỗi → tự dựng lại pipeline rồi chép lại chính
-       bản ghi đó, mỗi lần quay lại trang được cấp lại một phiếu. */
-  var loadGen = 0, loadStartedAt = 0, recoverArmed = true;
-  /* Giải mã blob ghi âm sang Float32Array 16kHz mono — đúng hàm
-     getAudio của trang bench, chỉ khác nguồn: bench fetch file,
-     ở đây blob ghi âm có sẵn trong tay. */
-  function decodeBlobTo16k(blob){
-    return blob.arrayBuffer().then(function(buf){
-      var AC = window.AudioContext || window.webkitAudioContext;
-      if(!AC || typeof OfflineAudioContext === "undefined") throw new Error("no audiocontext");
-      var ctx = new AC();
-      function closeCtx(){ try{ ctx.close(); }catch(e){} }
-      /* V53: AudioContext tạo mới sau khi quay lại từ nền thường kẹt
-         ở trạng thái "suspended"/"interrupted" — decodeAudioData trên
-         context như vậy có thể treo hoặc ném lỗi (đúng lỗi khiến bộ
-         chấm chết sau khi màn hình tắt). Thử resume() trước, chờ tối
-         đa ~1 giây rồi vẫn giải mã tiếp; context được đóng ở MỌI
-         đường ra (trước đây đường lỗi không đóng → rò context, hết
-         hạn ngạch AudioContext của trình duyệt sau vài lần lỗi). */
-      var resumeP = Promise.resolve();
-      if(ctx.state && ctx.state !== "running" && typeof ctx.resume === "function"){
-        resumeP = Promise.race([
-          ctx.resume().then(function(){}, function(){}),
-          new Promise(function(res){ setTimeout(res, 1000); })
-        ]);
-      }
-      return resumeP.then(function(){
-        return ctx.decodeAudioData(buf);
-      }).then(function(decoded){
-        var offline = new OfflineAudioContext(1, Math.ceil(decoded.duration * 16000), 16000);
-        var src = offline.createBufferSource();
-        src.buffer = decoded;
-        src.connect(offline.destination);
-        src.start();
-        return offline.startRendering();
-      }).then(function(rendered){
-        closeCtx();
-        return rendered.getChannelData(0);
-      }).catch(function(err){
-        closeCtx();
-        throw err;
-      });
-    });
-  }
-  /* Nạp thư viện + model đúng một lần; các lần gọi sau dùng lại cùng
-     promise/kết quả. log: handle nhật ký của phiên đang chờ nạp (nếu
-     có) — không có thì tự mở một mục nhật ký riêng cho lần nạp này,
-     vẫn dùng khóa tieng-anh-voice-log sẵn có, không thêm khóa mới.
-     Resolve true/false, KHÔNG BAO GIỜ reject. force=true (chỉ nút
-     “Tải lại” trong Chẩn đoán mới dùng) cho phép thử nạp lại sau một
-     lần nạp lỗi; các đường tự động khác gặp state failed thì bỏ qua
-     ngay để rơi xuống tự kiểm tra, không kẹt người học. */
-  function ensureLoaded(log, force){
-    if(state === "ready") return Promise.resolve(true);
-    if(state === "failed"){
-      if(!force) return Promise.resolve(false);
-      state = "idle"; loadPromise = null;
-    }
-    if(loadPromise) return loadPromise;
-    state = "loading";
-    var myGen = ++loadGen; loadStartedAt = Date.now();
-    var slog = log || null, ownLog = false;
-    if(!slog){
-      try{ slog = voiceLogBegin("Bộ nghe trên máy", "", "local-whisper"); ownLog = true; }catch(e){ slog = null; }
-    }
-    function ev(name, detail){ if(slog){ try{ slog.ev(name, detail); }catch(e){} } }
-    function evDone(){ if(ownLog && slog){ try{ slog.finish(); }catch(e){} } }
-    ev("local-load", "bắt đầu nạp vendor/transformers.min.js + model whisper-tiny.en (~54MB lần đầu)");
-    loadPromise = import("./vendor/transformers.min.js").then(function(mod){
-      var env = mod.env;
-      env.allowRemoteModels = false;
-      env.allowLocalModels = true;
-      env.localModelPath = "./models/";
-      env.backends.onnx.wasm.wasmPaths = "./vendor/";
-      return mod.pipeline("automatic-speech-recognition", "whisper-tiny.en", {
-        quantized: true,
-        progress_callback: function(pr){ if(progressCb){ try{ progressCb(pr); }catch(e){} } }
-      });
-    }).then(function(pipe){
-      /* V53: lần nạp đã bị thay thế (trang bị ẩn làm treo, cơ chế tự
-         lành đã nạp lại từ đầu) → kết quả về muộn này không được đụng
-         vào trạng thái hiện hành. */
-      if(myGen !== loadGen) return state === "ready";
-      asr = pipe; state = "ready";
-      ev("local-ready", "bộ nghe trên máy đã sẵn sàng");
-      evDone();
-      return true;
-    }).catch(function(err){
-      if(myGen !== loadGen) return false;
-      state = "failed"; asr = null;
-      ev("local-error", "nạp thất bại: " + String(err && err.message || err).slice(0, 120));
-      evDone();
-      return false;
-    });
-    return loadPromise;
-  }
-  /* V53 TU LANH KHI QUAY LAI TRANG: gọi mỗi khi trang hiện trở lại
-     (visibilitychange → visible / pageshow). Ba việc:
-     1) cấp lại phiếu tự chữa cho lần chép đầu tiên sắp tới;
-     2) state "failed" → tự nạp lại ngay ở nền (trước đây chỉ nút
-        “Tải lại bộ nghe” trong Cài đặt mới làm được việc này, nên
-        quay lại trang là bộ chấm chết tới khi người học tự bấm nút);
-     3) state "loading" quá 20 giây → lần nạp đã bị đóng băng cùng
-        trang lúc ẩn và promise không bao giờ settle nữa → bỏ thế hệ
-        nạp cũ, nạp lại từ đầu.
-     state "ready" nhưng phiên ONNX đã hỏng ngầm thì không dò được
-     bằng trạng thái — trường hợp đó để transcribe tự chữa (chép lỗi
-     lần đầu → dựng lại pipeline → chép lại chính bản ghi đó).
-     Resolve true/false, không bao giờ reject. */
-  function healOnReturn(){
-    recoverArmed = true;
-    if(state === "failed"){
-      var flog = null;
-      try{ flog = voiceLogBegin("Bộ nghe trên máy", "", "local-whisper"); }catch(e){}
-      if(flog){ try{ flog.ev("local-heal", "quay lại trang thấy bộ nghe đang lỗi — tự nạp lại ở nền, không chờ bấm nút"); }catch(e){} }
-      return ensureLoaded(flog, true).then(function(ok){
-        if(flog){ try{ flog.finish(); }catch(e){} }
-        return ok;
-      });
-    }
-    if(state === "loading" && loadStartedAt && (Date.now() - loadStartedAt > 20000)){
-      var slog2 = null;
-      try{ slog2 = voiceLogBegin("Bộ nghe trên máy", "", "local-whisper"); }catch(e){}
-      if(slog2){ try{ slog2.ev("local-heal", "lần nạp bộ nghe bị treo từ lúc trang bị ẩn — bỏ và nạp lại từ đầu"); }catch(e){} }
-      loadGen++; state = "idle"; loadPromise = null;
-      return ensureLoaded(slog2, true).then(function(ok){
-        if(slog2){ try{ slog2.finish(); }catch(e){} }
-        return ok;
-      });
-    }
-    return Promise.resolve(state === "ready");
-  }
-  /* Chép một blob bằng bộ nghe trên máy. Resolve text (có thể rỗng);
-     reject khi lỗi thật sự không cứu được.
-     V53: phiên ONNX/WASM hỏng ngầm sau khi trang bị ẩn là lỗi THOÁNG
-     QUA, không phải lỗi chết — mã cũ đặt state="failed" ngay ở lỗi
-     đầu tiên khiến bộ chấm tắt hẳn tới khi người học bấm nút “Tải
-     lại”. Nay: còn phiếu tự chữa (cấp lúc mở trang và mỗi lần quay
-     lại trang) thì bỏ pipeline cũ, dựng lại từ đầu rồi chép lại
-     CHÍNH blob này — người học không phải đọc lại, không phải bấm
-     gì. Chỉ khi lần chép lại sau khi dựng lại vẫn lỗi mới đặt
-     state="failed" và reject như cũ. */
-  function transcribe(blob, log){
-    if(state !== "ready" || !asr) return Promise.reject(new Error("local not ready"));
-    var t0 = Date.now();
-    function runOnce(){
-      var pipe = asr;
-      return decodeBlobTo16k(blob).then(function(audio){
-        return pipe(audio);
-      }).then(function(res){
-        var text = (res && typeof res.text === "string") ? res.text : "";
-        if(log){ try{ log.ev("local-result", "chờ " + (Date.now() - t0) + "ms · “" + text.slice(0, 60) + "”"); }catch(e){} }
-        return text;
-      });
-    }
-    return runOnce().catch(function(err){
-      if(!recoverArmed){
-        state = "failed"; asr = null;
-        if(log){ try{ log.ev("local-error", "chạy thất bại: " + String(err && err.message || err).slice(0, 120)); }catch(e){} }
-        throw err;
-      }
-      recoverArmed = false;
-      if(log){ try{ log.ev("local-recover", "chép lỗi sau thời gian trang bị ẩn (“" + String(err && err.message || err).slice(0, 80) + "”) — tự dựng lại bộ nghe rồi chép lại bản ghi này"); }catch(e){} }
-      loadGen++; state = "idle"; asr = null; loadPromise = null;
-      return ensureLoaded(log, true).then(function(ok){
-        if(!ok || state !== "ready" || !asr) throw err;
-        return runOnce().catch(function(err2){
-          state = "failed"; asr = null;
-          if(log){ try{ log.ev("local-error", "chạy thất bại sau khi tự dựng lại: " + String(err2 && err2.message || err2).slice(0, 120)); }catch(e){} }
-          throw err2;
-        });
-      });
-    });
-  }
-  return {
-    ensureLoaded: ensureLoaded,
-    transcribe: transcribe,
-    healOnReturn: healOnReturn,
-    isReady: function(){ return state === "ready"; },
-    state: function(){ return state; },
-    setProgressHandler: function(fn){ progressCb = fn || null; }
-  };
-})();
-/* V53: móc tự lành vào đúng hai tín hiệu quay lại trang — trang hiện
-   lại sau khi bị ẩn (tắt màn hình / chuyển ứng dụng) và pageshow
-   (iOS khôi phục trang từ bộ nhớ đệm khi quay lại). Chữa xong thì
-   cập nhật lại dòng trạng thái ở khu Chẩn đoán để khớp thực tế. */
-document.addEventListener("visibilitychange", function(){
-  if(document.hidden) return;
-  try{
-    LocalWhisper.healOnReturn().then(function(){
-      if(typeof refreshLocalWhisperBtn === "function") refreshLocalWhisperBtn();
-    });
-  }catch(e){}
-});
-window.addEventListener("pageshow", function(){
-  try{
-    LocalWhisper.healOnReturn().then(function(){
-      if(typeof refreshLocalWhisperBtn === "function") refreshLocalWhisperBtn();
-    });
-  }catch(e){}
-});
-/* ================================================================
-   V54 CHAM TUNG AM — BỘ CHẤM TỪNG ÂM (wav2vec2-xlsr-53-espeak-cv-ft)
-   Anh đã duyệt thiết kế qua trang thử (thu-cham-am, bản v2 đang
-   live): chấm theo TỪ, từ Đúng khi ≥70% số âm khớp; nhóm chữ ứng
-   với âm sai/thiếu tô đỏ; đúng 1 dòng gợi ý cho mỗi từ chưa đúng;
-   KHÔNG hiện bảng âm. Mã nạp model + gieo cache + giải mã CTC +
-   align/canon/isMatch/CLOSE_PAIRS + luật gợi ý lấy NGUYÊN từ trang
-   thử đã kiểm chứng trên giọng thật.
-   Model: Dayfob/wav2vec2-xlsr-53-espeak-cv-ft-onnx
-   model_int8.onnx (355.373.822 byte) gieo vào "transformers-cache"
-   dưới ĐÚNG khóa onnx/model_quantized.onnx của repo
-   facebook/wav2vec2-xlsr-53-espeak-cv-ft — máy nào đã tải ở trang
-   thử (cùng origin) là dùng lại cache đó, KHÔNG tải lại.
-   Dùng CHUNG runtime transformers.js v2 của LocalWhisper
-   (env + ./vendor/): lúc nạp bộ âm vị tạm đặt
-   env.allowRemoteModels=true và env.allowLocalModels=false (đúng
-   cấu hình trang thử), nạp xong trả lại false/true — phiên
-   whisper-tiny.en đã nạp của LocalWhisper không bị đụng vào.
-   Lớp này là LỚP XEM THÊM: không đổi verdict qua/trượt của hệ chấm
-   V51/V52, không đổi tự chuyển câu/phần, không đổi tiến độ.
-   Không thêm khóa localStorage nào; nhật ký qua voiceLog sẵn có
-   với 2 loại dòng phon-load / phon-result. Bộ âm vị KHÔNG có trạng
-   thái failed vĩnh viễn: nạp lỗi thì lần bấm sau tự thử lại từ đầu;
-   healOnReturn (mở rộng kiểu V53) reset trạng thái nạp khi quay
-   lại trang mà bộ đang lỗi hoặc lần nạp treo quá 20 giây.
+   V67 GROQ CHAM NOI — BỘ NGHE GROQ WHISPER QUA PROXY
+   Thay toàn bộ bộ nghe trên máy whisper-tiny.en (V50) theo lệnh
+   chủ trang 30/11: bản ghi được gửi qua proxy Apps Script
+   "Goi Nini Proxy" (khóa Groq nằm trong Script Properties của
+   proxy — trang KHÔNG chứa khóa API) tới Groq whisper-large-v3
+   để chép lời; chữ chép được đưa vào ĐÚNG các hàm chấm sẵn có
+   (gradeV51 + dung sai V52, qua localNormalize như trước). Trang
+   không tải model nào về máy nữa: máy nào chấm cũng như nhau,
+   trang nhẹ hẳn. Chấm cần mạng; proxy/Groq lỗi thì các hàm fail
+   của từng phần tự rơi xuống SpeechRecognition (nếu trình duyệt
+   có) rồi tới câu mềm kết thúc — xem rbLocalFail / speakLocalFail.
+   PROXY_URL dưới đây phải trùng PROXY_URL trong khối Gọi Nini
+   (V65) ở cuối trang — cùng một proxy, cùng khóa giữ khóa.
    ================================================================ */
-/* V54-PURE-BEGIN — hàm thuần (chuẩn hóa âm vị / căn chỉnh / gợi ý /
-   chấm theo từ), trích xuất được để tự kiểm tra bằng node. */
-function phonCanon(tok){
-  var x = String(tok).replace(/[ˈˌ]/g, "");
-  x = x.replace(/ː$/, "");
-  if(x === "ɹ" || x === "ɾ") x = "r";
-  if(x === "ɑ") x = "a";
-  if(x === "ɛ") x = "e";
-  if(x === "ɔ") x = "o";
-  return x;
-}
-var PHON_CLOSE_PAIRS = { "aɪ|a": 1, "aɪ|i": 1, "eə|e": 1, "eɪ|e": 1, "aʊ|a": 1, "ɔɪ|o": 1, "ʌ|a": 1, "ə|ʊ": 1, "ə|o": 1, "ə|ɐ": 1 };
-function phonIsMatch(t, h){
-  var ct = phonCanon(t), ch = phonCanon(h);
-  return ct === ch || !!PHON_CLOSE_PAIRS[ct + "|" + ch];
-}
-var PHON_VOWEL_SET = { "a": 1, "e": 1, "i": 1, "o": 1, "u": 1, "ə": 1, "ʌ": 1, "ɑ": 1, "ɐ": 1, "ɛ": 1, "ɪ": 1, "ʊ": 1, "æ": 1, "ɔ": 1, "y": 1, "aɪ": 1, "eɪ": 1, "aʊ": 1, "ɔɪ": 1, "eə": 1, "ɪə": 1, "ʊə": 1, "oʊ": 1 };
-function phonIsVowel(tok){ return !!PHON_VOWEL_SET[phonCanon(tok)]; }
-/* Căn chỉnh có trọng số như trang thử: thay âm cùng nhóm rẻ hơn
-   thay chéo nhóm nguyên âm/phụ âm; xoá/thêm ở giữa hai mức đó. */
-function phonAlign(T, H){
-  var n = T.length, m = H.length, i, j;
-  function subCost(a, b){ return phonIsMatch(a, b) ? 0 : (phonIsVowel(a) !== phonIsVowel(b) ? 5 : 2); }
-  var dp = [];
-  for(i = 0; i <= n; i++){ dp.push([]); for(j = 0; j <= m; j++) dp[i][j] = 0; }
-  for(i = 1; i <= n; i++) dp[i][0] = dp[i - 1][0] + 2;
-  for(j = 1; j <= m; j++) dp[0][j] = dp[0][j - 1] + 2;
-  for(i = 1; i <= n; i++){
-    for(j = 1; j <= m; j++){
-      dp[i][j] = Math.min(dp[i - 1][j - 1] + subCost(T[i - 1], H[j - 1]), dp[i - 1][j] + 2, dp[i][j - 1] + 2);
-    }
+var PROXY_URL = 'https://script.google.com/macros/s/AKfycbxfBx1QuNoE3ru-Ry6MTBZc1vEOG0YxQQIDsQMwgYb3gaSPbq_Lb4oln_so72RyAAq2/exec';
+/* Mã thiết bị bền — dùng CHUNG khóa localStorage với khối Gọi Nini
+   để trần lượt/ngày của proxy tính gộp cho cả hai tính năng. */
+function groqDeviceId(){
+  var id = null;
+  try{ id = localStorage.getItem('nini-call-device'); }catch(e){}
+  if(!id){
+    id = 'dt-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
+    try{ localStorage.setItem('nini-call-device', id); }catch(e){}
   }
-  var pairs = []; i = n; j = m;
-  while(i > 0 || j > 0){
-    if(i > 0 && j > 0){
-      var c = subCost(T[i - 1], H[j - 1]);
-      if(dp[i][j] === dp[i - 1][j - 1] + c){ pairs.push({ ti: i - 1, hi: j - 1, kind: c === 0 ? "match" : "sub" }); i--; j--; continue; }
-    }
-    if(i > 0 && dp[i][j] === dp[i - 1][j] + 2){ pairs.push({ ti: i - 1, hi: null, kind: "del" }); i--; continue; }
-    pairs.push({ ti: null, hi: j - 1, kind: "ins" }); j--;
-  }
-  return pairs.reverse();
+  return id;
 }
-/* Gợi ý sửa cho MỘT từ chưa đúng — đúng 1 dòng, luật của trang thử,
-   thứ tự ưu tiên: th (thành z/s) -> thiếu r -> đuôi từ bị nuốt -> v. */
-function phonWordHint(wph, wpairs){
-  var heardW = [];
-  wpairs.forEach(function(p){ if(p.h != null) heardW.push(phonCanon(p.h)); });
-  var hasTh = false, hasR = false, hasV = false;
-  wph.forEach(function(ph){ if(ph === "ð") hasTh = true; if(phonCanon(ph) === "r") hasR = true; if(ph === "v") hasV = true; });
-  if(hasTh && (heardW.indexOf("z") >= 0 || heardW.indexOf("s") >= 0) && heardW.indexOf("ð") < 0 && heardW.indexOf("θ") < 0){
-    return "Âm 'th' đang thành z/s — đặt lưỡi giữa hai hàm răng rồi rung cổ họng.";
-  }
-  var rBad = false;
-  wpairs.forEach(function(p){ if(phonCanon(p.t) === "r" && p.kind !== "match") rBad = true; });
-  if(hasR && rBad) return "Thiếu âm r — uốn lưỡi nhẹ ra sau.";
-  var lastPh = wph.length ? phonCanon(wph[wph.length - 1]) : "";
-  var lastPair = wpairs.length ? wpairs[wpairs.length - 1] : null;
-  if((lastPh === "t" || lastPh === "s") && lastPair && lastPair.kind !== "match") return "Đuôi từ bị nuốt — đọc rõ âm cuối.";
-  if(hasV && heardW.indexOf("v") < 0) return "Âm v chưa rõ — cắn nhẹ môi dưới rồi rung.";
-  return "";
-}
-/* Chấm một đích (từ đơn hoặc cả câu) theo chuỗi âm vị nghe được.
-   Âm vị đích + nhóm chữ lấy từ PHONEME_TABLE (khóa = từ đã chuẩn
-   hóa như trang chấm: localNormalize). Âm vị rỗng "" trong bảng là
-   chữ câm (vd e cuối "love") — không chấm, không tô đỏ, đưa vào
-   đuôi chữ hiển thị. Từ không có trong bảng: missing=true. */
-function phonGradeTarget(targetText, heardToks){
-  var norm = (typeof localNormalize === "function")
-    ? localNormalize(targetText)
-    : String(targetText || "").toLowerCase().replace(/[^a-z0-9' ]/g, " ").replace(/\s+/g, " ").trim();
-  var keys = norm.split(" ").filter(Boolean);
-  var rawToks = String(targetText || "").split(/\s+/).map(function(w){ return w.replace(/^[^A-Za-z0-9']+|[^A-Za-z0-9']+$/g, ""); }).filter(Boolean);
-  var disp = (rawToks.length === keys.length) ? rawToks : keys;
-  var proc = keys.map(function(k){
-    var e = (typeof PHONEME_TABLE !== "undefined" && PHONEME_TABLE[k]) ? PHONEME_TABLE[k] : null;
-    if(!e) return null;
-    var p = [], g = [], silent = "";
-    e.p.forEach(function(ph, idx){
-      if(ph === ""){ silent += (e.g[idx] || ""); }
-      else { p.push(ph); g.push(e.g[idx] || ""); }
-    });
-    return { p: p, g: g, silent: silent };
+function blobToBase64(blob){
+  return new Promise(function(resolve, reject){
+    try{
+      var fr = new FileReader();
+      fr.onload = function(){
+        var s = String(fr.result || '');
+        var i = s.indexOf(',');
+        resolve(i >= 0 ? s.slice(i + 1) : s);
+      };
+      fr.onerror = function(){ reject(new Error('read-blob')); };
+      fr.readAsDataURL(blob);
+    }catch(e){ reject(e); }
   });
-  var flat = [], offsets = [], acc = 0;
-  proc.forEach(function(w){ offsets.push(acc); if(w) acc += w.p.length; });
-  proc.forEach(function(w){ if(w) w.p.forEach(function(ph){ flat.push(ph); }); });
-  var pairs = phonAlign(flat, heardToks || []);
-  var pairByTi = {};
-  pairs.forEach(function(p){ if(p.ti != null) pairByTi[p.ti] = p; });
-  var words = [], okCount = 0;
-  proc.forEach(function(w, wi){
-    var display = disp[wi] || keys[wi] || "";
-    if(!w){
-      words.push({ key: keys[wi], display: display, missing: true, ok: false, pct: 0, matched: 0, total: 0, groups: [], red: [], tail: "", hint: "" });
-      return;
-    }
-    var wpairs = w.p.map(function(ph, k){
-      var pr = pairByTi[offsets[wi] + k];
-      return { t: ph, h: (pr && pr.hi != null) ? heardToks[pr.hi] : null, kind: pr ? pr.kind : "del" };
-    });
-    var matched = 0;
-    wpairs.forEach(function(p){ if(p.kind === "match") matched++; });
-    var pct = w.p.length ? matched / w.p.length : 0;
-    var ok = pct >= 0.7;
-    if(ok) okCount++;
-    var red = wpairs.map(function(p){ return p.kind !== "match"; });
-    var joined = w.g.join("");
-    var tail = "";
-    var lowDisp = display.toLowerCase();
-    if(joined && lowDisp.indexOf(joined) === 0 && lowDisp.length > joined.length) tail = display.slice(joined.length);
-    if(w.silent && tail.indexOf(w.silent) < 0) tail += w.silent;
-    var hint = ok ? "" : phonWordHint(w.p, wpairs);
-    words.push({ key: keys[wi], display: display, missing: false, ok: ok, pct: pct, matched: matched, total: w.p.length, groups: w.g.slice(), red: red, tail: tail, hint: hint });
-  });
-  return { words: words, okCount: okCount, totalWords: keys.length };
 }
-/* V54-PURE-END */
-/* V54-MODEL-BEGIN — nạp model âm vị + gieo cache + giải mã CTC,
-   lấy nguyên cơ chế trang thử đã kiểm chứng. */
-var PhonCTC = (function(){
-  var MODEL_ID = "facebook/wav2vec2-xlsr-53-espeak-cv-ft";
-  var ONNX_KEY = "https://huggingface.co/facebook/wav2vec2-xlsr-53-espeak-cv-ft/resolve/main/onnx/model_quantized.onnx";
-  var ONNX_SRC = "https://huggingface.co/Dayfob/wav2vec2-xlsr-53-espeak-cv-ft-onnx/resolve/main/model_int8.onnx";
-  var ONNX_SIZE = 355373822;
-  var VOCAB_URL = "https://huggingface.co/Dayfob/wav2vec2-xlsr-53-espeak-cv-ft-onnx/resolve/main/vocab.json";
-  var state = "idle"; /* idle | loading | ready | failed (failed KHÔNG vĩnh viễn) */
-  var model = null, id2tok = null, padId = 0, TensorCtor = null;
-  var loadPromise = null, loadGen = 0, loadStartedAt = 0, loadPct = -1, attempts = 0;
-  /* V54.1 NHAN MO TU MAY: phân biệt đường nạp để hiện đúng chữ trạng
-     thái — null = chưa biết; true = file model_int8.onnx ĐÃ có trong
-     Cache Storage, lần nạp này chỉ mở/nạp từ máy (0 request mạng);
-     false = cache chưa có, phải tải thật từ mạng (~355MB). Chỉ đổi
-     chữ hiển thị, không đổi khóa cache / luồng nạp / chấm / heal. */
-  var loadFromCache = null;
-  function logEv(name, detail, target){
-    try{ var lg = voiceLogBegin("Bộ chấm từng âm", target || "", "phon-ctc"); lg.ev(name, detail); lg.finish(); }catch(e){}
-  }
-  function seedDownload(cache, onProgress){
-    loadFromCache = false; /* V54.1 NHAN MO TU MAY: đường tải thật từ mạng */
-    return fetch(ONNX_SRC).then(function(resp){
-      if(!resp.ok || !resp.body) throw new Error("không tải được bộ chấm (HTTP " + resp.status + ")");
-      var reader = resp.body.getReader();
-      var chunks = [], loaded = 0, lastPct = -1;
-      function step(){
-        return reader.read().then(function(r){
-          if(r.done) return;
-          chunks.push(r.value); loaded += r.value.byteLength;
-          var pct = Math.floor(loaded / ONNX_SIZE * 100);
-          if(pct !== lastPct){ lastPct = pct; if(onProgress) onProgress(loaded, ONNX_SIZE); }
-          return step();
-        });
-      }
-      return step().then(function(){
-        /* Đọc trọn thân file rồi mới cache.put bằng Response từ Blob —
-           đúng cách trang thử (Cache.put trên luồng trực tiếp lỗi). */
-        var blob = new Blob(chunks, { type: "application/octet-stream" });
-        if(blob.size !== ONNX_SIZE) throw new Error("tải chưa đủ bộ chấm (" + blob.size + "/" + ONNX_SIZE + " byte) — kiểm tra mạng rồi tải lại");
-        return cache.put(ONNX_KEY, new Response(blob, { headers: { "Content-Type": "application/octet-stream", "Content-Length": String(blob.size) } })).then(function(){
-          return cache.match(ONNX_KEY).then(function(chk){
-            if(!chk) throw new Error("không lưu được bộ chấm trên máy");
-            return "downloaded";
-          });
-        });
-      });
-    });
-  }
-  function seedCache(onProgress){
-    if(!("caches" in window)) return Promise.reject(new Error("trình duyệt không hỗ trợ lưu trữ (Cache API)"));
-    return caches.open("transformers-cache").then(function(cache){
-      return cache.match(ONNX_KEY).then(function(existing){
-        if(existing){
-          var len = parseInt(existing.headers.get("Content-Length") || "0", 10);
-          if(len === ONNX_SIZE){ loadFromCache = true; return "cached"; } /* V54.1 NHAN MO TU MAY: đã có sẵn trong cache */
-          return cache.delete(ONNX_KEY).then(function(){ return seedDownload(cache, onProgress); });
-        }
-        return seedDownload(cache, onProgress);
-      });
-    });
-  }
-  function restoreEnv(mod){
-    if(!mod) return;
-    try{ mod.env.allowRemoteModels = false; mod.env.allowLocalModels = true; }catch(e){}
-  }
-  /* Nạp bộ âm vị: resolve true/false, KHÔNG BAO GIỜ reject. Đang
-     lỗi thì lần gọi sau tự thử lại từ đầu (không kẹt failed). */
-  function ensureLoaded(onProgress){
-    if(state === "ready") return Promise.resolve(true);
-    if(loadPromise) return loadPromise;
-    state = "loading"; loadStartedAt = Date.now(); loadPct = -1; attempts++; loadFromCache = null;
-    var myGen = ++loadGen;
-    logEv("phon-load", "bắt đầu nạp bộ chấm từng âm (wav2vec2-xlsr-53-espeak, ~355MB lần đầu, chỉ tải 1 lần)");
-    var modRef = null;
-    loadPromise = seedCache(function(loaded, total){
-      loadPct = Math.max(0, Math.min(100, Math.floor(loaded / total * 100)));
-      if(onProgress){ try{ onProgress(loadPct); }catch(e){} }
-      if(typeof refreshPhonModelBtn === "function") refreshPhonModelBtn();
-    }).then(function(){
-      return fetch(VOCAB_URL);
-    }).then(function(r){
-      if(!r.ok) throw new Error("Không tải được bảng âm vị (HTTP " + r.status + ")");
-      return r.json();
-    }).then(function(vocab){
-      id2tok = {};
-      Object.keys(vocab).forEach(function(tok){ id2tok[vocab[tok]] = tok; });
-      padId = (typeof vocab["<pad>"] === "number") ? vocab["<pad>"] : 0;
-      return import("./vendor/transformers.min.js");
-    }).then(function(mod){
-      modRef = mod; TensorCtor = mod.Tensor;
-      /* Tạm mở remote + tắt local ĐÚNG cấu hình trang thử trong lúc
-         nạp bộ âm vị; nạp xong (dù thành hay bại) trả lại như cũ.
-         Phiên whisper-tiny.en đã nạp của LocalWhisper không bị đụng. */
-      try{ mod.env.allowRemoteModels = true; mod.env.allowLocalModels = false; }catch(e){}
-      return mod.Wav2Vec2ForCTC.from_pretrained(MODEL_ID, {
-        quantized: true,
-        progress_callback: function(pr){
-          if(pr && pr.status === "progress" && pr.file && pr.file.indexOf("onnx") >= 0 && typeof pr.progress === "number"){
-            loadPct = Math.max(0, Math.min(100, Math.round(pr.progress)));
-            if(onProgress){ try{ onProgress(loadPct); }catch(e){} }
-            if(typeof refreshPhonModelBtn === "function") refreshPhonModelBtn();
-          }
-        }
-      });
-    }).then(function(m){
-      restoreEnv(modRef);
-      if(myGen !== loadGen) return state === "ready";
-      model = m; state = "ready"; loadPct = 100;
-      logEv("phon-load", "bộ chấm từng âm đã sẵn sàng");
-      if(typeof refreshPhonModelBtn === "function") refreshPhonModelBtn();
-      return true;
-    }).catch(function(err){
-      restoreEnv(modRef);
-      if(myGen !== loadGen) return false;
-      state = "failed"; model = null; loadPromise = null;
-      logEv("phon-load", "nạp bộ chấm từng âm lỗi: " + String(err && err.message || err).slice(0, 120) + " — lần bấm sau sẽ tự thử lại từ đầu");
-      if(typeof refreshPhonModelBtn === "function") refreshPhonModelBtn();
-      return false;
-    });
-    return loadPromise;
-  }
-  /* Giải mã blob ghi âm -> Float32Array 16kHz mono (đúng trang thử) */
-  function decodeBlobTo16k(blob){
-    return blob.arrayBuffer().then(function(buf){
-      var AC = window.AudioContext || window.webkitAudioContext;
-      if(!AC || typeof OfflineAudioContext === "undefined") throw new Error("no audiocontext");
-      var ctx = new AC();
-      function closeCtx(){ try{ ctx.close(); }catch(e){} }
-      return ctx.decodeAudioData(buf).then(function(decoded){
-        var offline = new OfflineAudioContext(1, Math.ceil(decoded.duration * 16000), 16000);
-        var src = offline.createBufferSource();
-        src.buffer = decoded;
-        src.connect(offline.destination);
-        src.start();
-        return offline.startRendering();
-      }).then(function(rendered){
-        closeCtx();
-        return rendered.getChannelData(0);
-      }).catch(function(err){
-        closeCtx();
+var GroqSTT = (function(){
+  /* Chép lời một blob ghi âm qua proxy -> Promise<text>.
+     Mọi lỗi (mạng, proxy bận, hết lượt ngày, bản ghi quá lớn,
+     chép rỗng) đều reject để nơi gọi rơi xuống đường dự phòng.
+     Trần chờ 45 giây bằng AbortController (trình duyệt quá cũ
+     không có AbortController thì chờ fetch tự nhiên). */
+  function transcribe(blob, log){
+    function ev(name, detail){ if(log){ try{ log.ev(name, detail); }catch(e){} } }
+    return blobToBase64(blob).then(function(b64){
+      ev('groq-stt', 'gửi bản ghi ' + Math.round(blob.size / 1024) + 'KB qua proxy để Groq chép lời');
+      var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+      var timer = ctrl ? setTimeout(function(){ try{ ctrl.abort(); }catch(e){} }, 45000) : null;
+      var opts = {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ deviceId: groqDeviceId(), mode: 'stt', audioBase64: b64, mime: blob.type || 'audio/webm' })
+      };
+      if(ctrl) opts.signal = ctrl.signal;
+      return fetch(PROXY_URL, opts).then(function(r){
+        if(timer) clearTimeout(timer);
+        return r.json();
+      }, function(err){
+        if(timer) clearTimeout(timer);
         throw err;
       });
+    }).then(function(data){
+      if(data && data.text) return data.text;
+      throw new Error('groq-stt:' + ((data && data.error) || 'empty'));
     });
   }
-  /* Chạy model âm vị — giải mã CTC tham lam, đúng đường bench/trang thử */
-  function runPhonemes(audio){
-    var mean = 0, i;
-    for(i = 0; i < audio.length; i++) mean += audio[i];
-    mean = audio.length ? mean / audio.length : 0;
-    var varSum = 0;
-    for(i = 0; i < audio.length; i++){ var d = audio[i] - mean; varSum += d * d; }
-    var std = Math.sqrt(audio.length ? varSum / audio.length : 0) + 1e-7;
-    var norm = new Float32Array(audio.length);
-    for(i = 0; i < audio.length; i++) norm[i] = (audio[i] - mean) / std;
-    return model({ input_values: new TensorCtor("float32", norm, [1, audio.length]) }).then(function(out){
-      var logits = out.logits;
-      var frames = logits.dims[1], vsize = logits.dims[2], data = logits.data;
-      var toks = [], prev = -1;
-      for(var f = 0; f < frames; f++){
-        var best = 0, bestVal = -Infinity, off = f * vsize;
-        for(var v = 0; v < vsize; v++){ var val = data[off + v]; if(val > bestVal){ bestVal = val; best = v; } }
-        if(best !== prev && best !== padId) toks.push(id2tok[best] != null ? id2tok[best] : ("<" + best + ">"));
-        prev = best;
-      }
-      return toks;
-    });
-  }
-  function gradeBlob(blob, target){
-    return decodeBlobTo16k(blob).then(runPhonemes).then(function(toks){
-      var res = phonGradeTarget(target, toks);
-      try{
-        var lg = voiceLogBegin("Bộ chấm từng âm", target, "phon-ctc");
-        lg.ev("phon-result", "đích “" + String(target || "").slice(0, 60) + "” · " + res.words.map(function(w){
-          return w.missing ? (w.display + "=chưa có dữ liệu âm") : (w.display + "=" + Math.round(w.pct * 100) + "%");
-        }).join(" · ") + " · âm nghe được: " + toks.join(" "));
-        lg.finish();
-      }catch(e){}
-      return res;
-    });
-  }
-  /* Tự lành kiểu V53 cho bộ âm vị: quay lại trang mà bộ đang lỗi
-     hoặc lần nạp treo quá 20 giây thì RESET trạng thái nạp — lần
-     bấm sau nạp lại từ đầu, không kẹt, không bắt bấm nút nào. */
-  function healOnReturn(){
-    if(state === "failed"){
-      state = "idle"; loadPromise = null; model = null; loadFromCache = null;
-      logEv("phon-load", "quay lại trang thấy bộ chấm từng âm đang lỗi — reset trạng thái nạp, lần bấm sau tự nạp lại");
-    } else if(state === "loading" && loadStartedAt && (Date.now() - loadStartedAt > 20000)){
-      loadGen++; state = "idle"; loadPromise = null; model = null; loadFromCache = null;
-      logEv("phon-load", "lần nạp bộ chấm từng âm bị treo từ lúc trang bị ẩn — reset trạng thái nạp");
-    }
-    if(typeof refreshPhonModelBtn === "function") refreshPhonModelBtn();
-  }
-  return {
-    ensureLoaded: ensureLoaded,
-    gradeBlob: gradeBlob,
-    healOnReturn: healOnReturn,
-    isReady: function(){ return state === "ready"; },
-    state: function(){ return state; },
-    progress: function(){ return loadPct; },
-    fromCache: function(){ return loadFromCache; }, /* V54.1 NHAN MO TU MAY */
-    _test: { attempts: function(){ return attempts; }, grade: phonGradeTarget }
-  };
+  return { transcribe: transcribe };
 })();
-/* V54-MODEL-END */
-try{ window.PhonCTC = PhonCTC; }catch(e){}
-document.addEventListener("visibilitychange", function(){
-  if(document.hidden) return;
-  try{ PhonCTC.healOnReturn(); }catch(e){}
-});
-window.addEventListener("pageshow", function(){
-  try{ PhonCTC.healOnReturn(); }catch(e){}
-});
-/* ---------- V54: khung chi tiết chấm từng âm (lớp xem thêm) ---------- */
-var speakLastBlob = null;
-function phonRemoveDetail(ctx){
-  if(ctx && ctx._phonDetail){ try{ ctx._phonDetail.remove(); }catch(e){} ctx._phonDetail = null; }
-}
-function phonMakeDetail(target){
-  var d = document.createElement("div"); d.className = "phon-detail";
-  var head = document.createElement("div"); head.className = "phon-detail-head";
-  var t = document.createElement("span"); t.className = "phon-detail-title";
-  t.textContent = "Chấm từng âm — “" + target + "”";
-  var x = document.createElement("button"); x.type = "button"; x.className = "rb-close";
-  x.innerHTML = "Đóng " + X_IC;
-  x.setAttribute("aria-label", "Đóng khung chấm từng âm của “" + target + "”");
-  x.addEventListener("click", function(){ d._dead = true; if(d.parentNode) d.parentNode.removeChild(d); });
-  head.appendChild(t); head.appendChild(x);
-  var st = document.createElement("p"); st.className = "phon-status rb-line";
-  var body = document.createElement("div"); body.className = "phon-detail-body";
-  d.appendChild(head); d.appendChild(st); d.appendChild(body);
-  return d;
-}
-function phonBuildResultNodes(res){
-  var frag = document.createDocumentFragment();
-  if(res.totalWords > 1){
-    var sum = document.createElement("p"); sum.className = "phon-sum";
-    sum.textContent = "Đúng " + res.okCount + "/" + res.totalWords + " từ";
-    frag.appendChild(sum);
-  }
-  res.words.forEach(function(w){
-    var row = document.createElement("div"); row.className = "phon-word-row";
-    var wEl = document.createElement("span"); wEl.className = "phon-word";
-    if(w.missing){
-      wEl.textContent = w.display;
-    } else {
-      w.groups.forEach(function(g, k){
-        if(!g) return;
-        var s = document.createElement("span");
-        if(w.red[k]) s.className = "phon-bad";
-        s.textContent = g;
-        wEl.appendChild(s);
-      });
-      if(w.tail) wEl.appendChild(document.createTextNode(w.tail));
-      if(!wEl.childNodes.length) wEl.textContent = w.display;
-    }
-    row.appendChild(wEl);
-    var v = document.createElement("span");
-    if(w.missing){ v.className = "phon-verdict na"; v.textContent = "chưa có dữ liệu âm của từ này"; }
-    else { v.className = "phon-verdict " + (w.ok ? "ok" : "bad"); v.textContent = w.ok ? "Đúng ✓" : "Chưa đúng"; }
-    row.appendChild(v);
-    frag.appendChild(row);
-    if(!w.missing && !w.ok && w.hint){
-      var h = document.createElement("p"); h.className = "phon-hint"; h.textContent = w.hint;
-      frag.appendChild(h);
-    }
-  });
-  return frag;
-}
-function phonAddRetry(detail, target, blob){
-  var body = detail.querySelector(".phon-detail-body");
-  if(!body) return;
-  var actions = document.createElement("div"); actions.className = "rb-actions";
-  actions.appendChild(rbActionBtn("Thử lại", function(){
-    body.innerHTML = "";
-    phonRunIntoDetail(detail, target, blob);
-  }, "mic"));
-  body.appendChild(actions);
-}
-function phonRunIntoDetail(detail, target, blob){
-  var status = detail.querySelector(".phon-status");
-  var body = detail.querySelector(".phon-detail-body");
-  function setStatus(t){ if(status && !detail._dead) status.textContent = t; }
-  setStatus("Đang chuẩn bị bộ chấm từng âm…");
-  PhonCTC.ensureLoaded(function(pct){
-    /* V54.1 NHAN MO TU MAY: đã có trong cache thì nói rõ là mở từ
-       máy, không để người học hiểu lầm phải tải lại 355MB. */
-    var fromCache = null;
-    try{ fromCache = PhonCTC.fromCache(); }catch(e){}
-    if(fromCache) setStatus("Đang mở bộ chấm từng âm từ máy của bác… " + pct + "%");
-    else setStatus("Đang tải bộ chấm từng âm (khoảng 355MB, chỉ tải 1 lần)… " + pct + "%");
-  }).then(function(ok){
-    if(detail._dead) return;
-    if(!ok){
-      setStatus("Chưa tải được bộ chấm từng âm — bác kiểm tra mạng rồi bấm “Thử lại” nhé.");
-      phonAddRetry(detail, target, blob);
-      return;
-    }
-    setStatus("Đang chấm từng âm…");
-    return PhonCTC.gradeBlob(blob, target).then(function(res){
-      if(detail._dead) return;
-      if(status && status.parentNode) status.parentNode.removeChild(status);
-      if(body) body.appendChild(phonBuildResultNodes(res));
-    });
-  }).catch(function(err){
-    if(detail._dead) return;
-    setStatus("Chấm từng âm bị lỗi: " + String(err && err.message || err).slice(0, 100) + " — bác bấm “Thử lại” nhé.");
-    phonAddRetry(detail, target, blob);
-  });
-}
-/* Hiện khung chi tiết ngay dưới panel Đọc lại của ctx, chấm trên
-   CHÍNH blob lần đọc vừa rồi (ctx.lastBlob). */
-function phonShowDetailForPanel(ctx){
-  if(!ctx || !ctx.lastBlob) return;
-  phonRemoveDetail(ctx);
-  var detail = phonMakeDetail(ctx.target);
-  ctx._phonDetail = detail;
-  if(ctx.panel && ctx.panel.parentNode) ctx.panel.parentNode.insertBefore(detail, ctx.panel.nextSibling);
-  phonRunIntoDetail(detail, ctx.target, ctx.lastBlob);
-}
-/* Phần 5 Luyện nói: sau một lần chấm bằng đường ghi âm mà CHƯA ĐẠT
-   (điểm < 0,8), hiện nút phụ “Xem âm nào sai” dưới kết quả. */
-function phonOfferSpeakDetail(score){
-  var slot = document.getElementById("speakPhonSlot");
-  if(!slot) return;
-  slot.innerHTML = "";
-  if(score < 0.8 && speakLastBlob){
-    var target = (typeof speakItems !== "undefined" && speakItems[speakIndex]) ? speakItems[speakIndex].en : "";
-    var blob = speakLastBlob;
-    if(!target) return;
-    slot.appendChild(rbActionBtn("🔍 Xem âm nào sai", function(){
-      slot.innerHTML = "";
-      var detail = phonMakeDetail(target);
-      slot.appendChild(detail);
-      phonRunIntoDetail(detail, target, blob);
-    }, "vslow"));
-  }
-}
-/* ---------- V54: ghi MỘT lần đọc mới chỉ để chấm từng âm ----------
-   Đúng đường ghi âm hiện có của trang: MicSessions + xin mic qua
-   MicStreamKeeper + MediaRecorder + bộ dò im lặng dùng chung.
-   KHÔNG chạy song song với recognition (phiên MicSessions mới hủy
-   phiên cũ như mọi đường ghi khác), KHÔNG chép bằng Whisper, KHÔNG
-   đụng verdict chính / tự chuyển / tiến độ. */
-function phonStopCapture(session){
-  if(!MicSessions.isCurrent(session.id)) return;
-  if(session.capTimer){ clearTimeout(session.capTimer); session.capTimer = null; }
-  var rec = session.resources.recorder;
-  if(rec && rec.state === "recording"){ try{ rec.stop(); }catch(e){} }
-}
-function phonBeginRecorder(session, adapter, stream){
-  var log = session.voiceLog || null;
-  var chunks = [];
-  var mime = localPickMime();
-  var rec;
-  try{ rec = mime ? new MediaRecorder(stream, { mimeType: mime, audioBitsPerSecond: 32000 }) : new MediaRecorder(stream, { audioBitsPerSecond: 32000 }); }
-  catch(e1){
-    try{ rec = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream); }
-    catch(e){ if(log){ try{ log.finish(); }catch(e2){} } MicSessions.finish(session); adapter.error("audio-capture"); return; }
-  }
-  session.resources.recorder = rec;
-  var det = makeEndpointDetector({ silenceMs: 1200, speechRms: 0.02 });
-  try{
-    var AC = window.AudioContext || window.webkitAudioContext;
-    if(AC){
-      var ac = new AC(); session.resources.monitorCtx = ac;
-      if(ac.state === "suspended"){ try{ ac.resume(); }catch(e){} }
-      var srcN = ac.createMediaStreamSource(stream);
-      var an = ac.createAnalyser(); an.fftSize = 512; srcN.connect(an);
-      var buf = new Uint8Array(an.fftSize);
-      var iv = setInterval(function(){
-        if(!MicSessions.isCurrent(session.id)){ clearInterval(iv); return; }
-        an.getByteTimeDomainData(buf);
-        var sum = 0, i, v;
-        for(i = 0; i < buf.length; i++){ v = (buf[i] - 128) / 128; sum += v * v; }
-        var d = det.feed(Math.sqrt(sum / buf.length), Date.now());
-        if(d === "speech" && session.phase === "listening"){ MicSessions.setPhase(session, "recording"); adapter.phase("recording"); }
-        else if(d === "stop"){ phonStopCapture(session); }
-      }, 120);
-      session.resources.timers.push(iv);
-    }
-  }catch(e){}
-  rec.ondataavailable = function(ev){ if(ev.data && ev.data.size) chunks.push(ev.data); };
-  rec.onstop = function(){
-    if(session.resources.discard) return;
-    if(!MicSessions.isCurrent(session.id)) return;
-    var blob = new Blob(chunks, { type: rec.mimeType || mime || "audio/webm" });
-    if(session.capTimer){ clearTimeout(session.capTimer); session.capTimer = null; }
-    if(log){ try{ log.ev("rec-stop", "blob " + Math.round(blob.size / 1024) + "KB · chấm từng âm"); }catch(e){} }
-    MicSessions.finish(session);
-    if(!blob.size){ adapter.error("error"); return; }
-    adapter.blob(blob);
-  };
-  session.stopCapture = function(){ phonStopCapture(session); };
-  session.capTimer = setTimeout(function(){ phonStopCapture(session); }, session.capMs);
-  MicSessions.setPhase(session, "listening");
-  adapter.phase("listening");
-  try{ rec.start(250); if(log){ try{ log.ev("rec-start", "mime=" + (rec.mimeType || mime || "?") + " · chấm từng âm"); }catch(e){} } }
-  catch(e){ if(log){ try{ log.finish(); }catch(e2){} } MicSessions.finish(session); adapter.error("audio-capture"); }
-}
-function phonCaptureBlob(session, adapter){
-  var log = session.voiceLog || null;
-  adapter.phase("starting");
-  waitForTtsQuiet().then(function(){
-    if(!MicSessions.isCurrent(session.id)) return;
-    micAcquire().then(function(stream){
-      if(!MicSessions.isCurrent(session.id)) return;
-      if(log){ try{ log.ev("mic-ok", "đã có stream mic · chấm từng âm"); }catch(e){} }
-      phonBeginRecorder(session, adapter, stream);
-    }).catch(function(err){
-      if(!MicSessions.isCurrent(session.id)) return;
-      if(log){ try{ log.ev("mic-error", gumErrorKind(err)); log.finish(); }catch(e){} }
-      MicSessions.finish(session);
-      adapter.error(gumErrorKind(err));
-    });
-  });
-}
-/* Nút “🎙 Chấm từng âm” ở từng câu Hội thoại: ghi một lần đọc mới
-   của chính câu đó, chỉ chấm từng âm và hiện khung chi tiết. */
-function startPhonReadback(ctx){
-  cancelVocabFlow(); cancelDlgFlow();
-  if(window.speechSynthesis){ try{ window.speechSynthesis.cancel(); }catch(e){} }
-  var cur = MicSessions.get();
-  if(cur && cur.kind === "phon" && cur.ownerCtx === ctx && (cur.phase === "listening" || cur.phase === "recording")){
-    if(cur.stopCapture) cur.stopCapture();
-    return;
-  }
-  if(rbOpenCtx && rbOpenCtx !== ctx) closeReadbackPanel(rbOpenCtx);
-  rbOpenCtx = ctx;
-  phonRemoveDetail(ctx);
-  var session = MicSessions.begin({
-    key: "readback", ownerCtx: ctx, kind: "phon", capMs: capMsForTarget(ctx),
-    closeUI: function(s){ closeReadbackPanel(s.ownerCtx); }
-  });
-  session.voiceLog = voiceLogBegin("Đọc lại", ctx.target, "phon");
-  phonCaptureBlob(session, {
-    phase: function(p){
-      if(p === "starting") rbPhaseUI(ctx, session, p);
-      else if(p === "listening" || p === "recording") rbLocalPhaseUI(ctx, session, p);
-    },
-    blob: function(blob){
-      ctx.lastBlob = blob; ctx.fromRecording = true;
-      if(ctx.btn) ctx.btn.classList.remove("listening");
-      var panel = rbPreparePanel(ctx);
-      var st = document.createElement("p"); st.className = "rb-status";
-      st.textContent = "Đã ghi xong — kết quả chấm từng âm ở ngay dưới đây.";
-      panel.appendChild(st);
-      phonShowDetailForPanel(ctx);
-      if(session.voiceLog){ try{ session.voiceLog.finish(); }catch(e){} }
-    },
-    error: function(kind){
-      if(ctx.btn) ctx.btn.classList.remove("listening");
-      rbShowMessage(ctx, srKind(kind));
-    }
-  });
-}
-function phonReadbackBtn(target, vi, panel){
-  var b = document.createElement("button");
-  b.type = "button"; b.className = "icon-btn";
-  b.textContent = "🎙 Chấm từng âm";
-  b.setAttribute("aria-label", "Chấm từng âm “" + target + "”");
-  var ctxRef = null;
-  b.addEventListener("click", function(){
-    if(!ctxRef) ctxRef = { target: target, ipa: "", vi: vi || "", isWord: false, panel: panel, btn: b, session: 0 };
-    startPhonReadback(ctxRef);
-  });
-  return b;
-}
-/* ---------- V54: nút “🎙 Chấm từng âm” ở Phần 5 Luyện nói ---------- */
-var speakPhonBtnEl = document.getElementById("speakPhonBtn");
-if(speakPhonBtnEl){
-  speakPhonBtnEl.addEventListener("click", function(){
-    var cur = MicSessions.get();
-    if(cur && cur.kind === "phonspk" && (cur.phase === "listening" || cur.phase === "recording")){
-      if(cur.stopCapture) cur.stopCapture();
-      return;
-    }
-    cancelSpeakAutoNext();
-    if(window.speechSynthesis){ try{ window.speechSynthesis.cancel(); }catch(e){} }
-    hideSpeakSelfCheck(); hideSpeakVoiceRetry();
-    var target = (typeof speakItems !== "undefined" && speakItems[speakIndex]) ? speakItems[speakIndex].en : "";
-    if(!target) return;
-    var slot = document.getElementById("speakPhonSlot");
-    if(slot) slot.innerHTML = "";
-    var session = MicSessions.begin({
-      key: "phonspk", kind: "phonspk", capMs: 20000,
-      closeUI: function(){
-        speakPhonBtnEl.classList.remove("listening");
-        speakPhonBtnEl.textContent = "🎙 Chấm từng âm";
-      }
-    });
-    session.voiceLog = voiceLogBegin("Luyện nói", target, "phon");
-    phonCaptureBlob(session, {
-      phase: function(p){
-        if(p === "starting"){ speakPhonBtnEl.classList.add("listening"); spStatus("Đang mở mic… bác bấm “Cho phép” nếu máy hỏi nhé."); }
-        else if(p === "listening"){ speakPhonBtnEl.classList.add("listening"); speakPhonBtnEl.textContent = "⏹ Đang nghe… chạm để dừng"; spStatus("Đang nghe… bác đọc to câu mẫu ở trên. Đọc xong cứ im lặng, máy tự dừng và chấm từng âm."); }
-        else if(p === "recording"){ spStatus("Đang ghi… bác đang nói — nói xong cứ im lặng, máy tự dừng."); }
-      },
-      blob: function(blob){
-        speakPhonBtnEl.classList.remove("listening");
-        speakPhonBtnEl.textContent = "🎙 Chấm từng âm";
-        speakLastBlob = blob;
-        spStatus("Đã ghi xong — xem kết quả chấm từng âm ngay bên dưới nhé.");
-        if(session.voiceLog){ try{ session.voiceLog.finish(); }catch(e){} }
-        var slot2 = document.getElementById("speakPhonSlot");
-        if(!slot2) return;
-        slot2.innerHTML = "";
-        var detail = phonMakeDetail(target);
-        slot2.appendChild(detail);
-        phonRunIntoDetail(detail, target, blob);
-      },
-      error: function(kind){
-        speakPhonBtnEl.classList.remove("listening");
-        speakPhonBtnEl.textContent = "🎙 Chấm từng âm";
-        if(kind === "not-allowed") spStatus("Trang web chưa được phép dùng mic. Bác bấm cho phép (Allow) khi trình duyệt hỏi nhé.");
-        else if(kind === "audio-capture") spStatus("Không tìm thấy mic hoặc mic đang bận. Bác kiểm tra lại mic rồi thử lại nhé.");
-        else spStatus("Máy chưa ghi được lần này. Bác bấm “🎙 Chấm từng âm” và đọc lại nhé.");
-      }
-    });
-  });
-}
-/* ---------- V54: dòng trạng thái bộ chấm từng âm trong Chẩn đoán ---------- */
-var phonModelBtnEl = document.getElementById("phonModelBtn");
-var phonModelStatusEl = document.getElementById("phonModelStatus");
-function refreshPhonModelBtn(){
-  if(!phonModelStatusEl && !phonModelBtnEl) return;
-  var st = "idle";
-  try{ st = PhonCTC.state(); }catch(e){}
-  function showBtn(label){ if(phonModelBtnEl){ phonModelBtnEl.hidden = false; phonModelBtnEl.disabled = false; if(label) phonModelBtnEl.textContent = label; } }
-  function hideBtn(){ if(phonModelBtnEl){ phonModelBtnEl.hidden = true; phonModelBtnEl.disabled = true; } }
-  if(st === "ready"){
-    hideBtn();
-    if(phonModelStatusEl) phonModelStatusEl.textContent = "Bộ chấm từng âm đã sẵn sàng ✓ — sau một lần đọc chưa đạt, bấm “Xem âm nào sai” là xem được ngay.";
-  } else if(st === "loading"){
-    hideBtn();
-    var pc = -1;
-    try{ pc = PhonCTC.progress(); }catch(e){}
-    /* V54.1 NHAN MO TU MAY: đường mở từ cache ghi “Đang mở từ máy…” */
-    var fromCache = null;
-    try{ fromCache = PhonCTC.fromCache(); }catch(e){}
-    if(phonModelStatusEl){
-      if(fromCache) phonModelStatusEl.textContent = pc >= 0
-        ? "Đang mở từ máy… " + pc + "%"
-        : "Đang mở từ máy…";
-      else phonModelStatusEl.textContent = pc >= 0
-        ? "Đang tải bộ chấm từng âm… " + pc + "% (khoảng 355MB, chỉ tải 1 lần)."
-        : "Đang tải bộ chấm từng âm… (khoảng 355MB, chỉ tải 1 lần).";
-    }
-  } else if(st === "failed"){
-    showBtn("Tải lại bộ chấm từng âm");
-    if(phonModelStatusEl) phonModelStatusEl.textContent = "Chưa tải được bộ chấm từng âm lần này. Bác kiểm tra mạng rồi bấm “Tải lại” nhé — những lần bấm sau trang cũng tự thử lại, không kẹt.";
-  } else {
-    showBtn("Tải bộ chấm từng âm (khoảng 355MB)");
-    if(phonModelStatusEl) phonModelStatusEl.textContent = "Bộ chấm từng âm chưa tải. Bác bấm nút dưới đây để tải chủ động (khoảng 355MB, chỉ tải 1 lần), hoặc để trang tự tải ở lần đầu bác bấm “Xem âm nào sai”.";
-  }
-}
-if(phonModelBtnEl){
-  phonModelBtnEl.addEventListener("click", function(){
-    refreshPhonModelBtn();
-    PhonCTC.ensureLoaded(function(){ refreshPhonModelBtn(); }).then(function(){ refreshPhonModelBtn(); });
-  });
-}
-refreshPhonModelBtn();
-
 /* ================================================================
-   V50 MOT BO NGHE TREN MAY — TẢI NỀN KHI MỞ TRANG
-   Sau khi trang tải xong và rảnh (requestIdleCallback; dự phòng
-   setTimeout ~2500ms sau window load), TỰ ĐỘNG nạp bộ nghe trên máy
-   ở chế độ nền: không hộp thoại, không chặn việc học, không hiện
-   thông báo nào ngoài khu Chẩn đoán giọng nói. Bỏ qua tải nền khi
-   máy bật tiết kiệm dữ liệu (navigator.connection.saveData) hoặc
-   mạng thuộc nhóm chậm (effectiveType slow-2g/2g), hoặc bộ nghe đã
-   sẵn sàng/đang nạp. Nạp nền lỗi → tắt êm (ghi local-error như cũ),
-   trang chạy như thường; lần đọc đầu tiên mà bộ nghe chưa sẵn sàng
-   thì nạp theo nhu cầu ngay trong phiên đọc đó. Sự kiện nhật ký:
-   local-preload khi bắt đầu tải nền, local-ready khi xong. */
-var localPreloadSkipped = false;
-var LocalPreload = (function(){
-  var started = false;
-  function capable(){
-    try{ return typeof WebAssembly !== "undefined"; }catch(e){ return false; }
-  }
-  function skipReason(){
-    try{
-      var c = navigator.connection;
-      if(c){
-        if(c.saveData) return "tiết kiệm dữ liệu đang bật";
-        var et = c.effectiveType;
-        if(et === "slow-2g" || et === "2g") return "mạng đang rất chậm (" + et + ")";
-      }
-    }catch(e){}
-    return null;
-  }
-  function start(){
-    if(started) return; started = true;
-    var st = "idle";
-    try{ st = LocalWhisper.state(); }catch(e){ return; }
-    if(st === "ready" || st === "loading") return;
-    if(!capable()) return;
-    var skip = skipReason();
-    if(skip){
-      localPreloadSkipped = true;
-      if(typeof refreshLocalWhisperBtn === "function") refreshLocalWhisperBtn();
-      return;
-    }
-    var log = null;
-    try{ log = voiceLogBegin("Bộ nghe trên máy", "", "local-whisper"); }catch(e){}
-    if(log){ try{ log.ev("local-preload", "bắt đầu tải nền bộ nghe whisper-tiny.en khi trang đã rảnh"); }catch(e){} }
-    LocalWhisper.ensureLoaded(log).then(function(){
-      if(log){ try{ log.finish(); }catch(e){} }
-      if(typeof refreshLocalWhisperBtn === "function") refreshLocalWhisperBtn();
-    });
-  }
-  function schedule(){
-    var arm = function(){
-      if(typeof window.requestIdleCallback === "function"){
-        window.requestIdleCallback(function(){ start(); }, { timeout: 5000 });
-      } else {
-        setTimeout(function(){ start(); }, 2500);
-      }
-    };
-    if(document.readyState === "complete") arm();
-    else window.addEventListener("load", arm);
-  }
-  return { schedule: schedule, startNow: start };
-})();
+   V67 GROQ CHAM NOI: bộ chấm từng âm chạy trên máy (bản V54) đã
+   GỠ TOÀN BỘ theo lệnh chủ trang 30/11 — trang không còn nút xem
+   từng âm sai, không còn tải model chấm nào về máy; chấm nói nay
+   đi qua Groq (xem GroqSTT phía trên). Phần "Phân tích âm" tĩnh
+   theo bảng IPA trong rbShowResult là tính năng khác, giữ nguyên.
+   ================================================================ */
 function stopLocalCapture(session){
   if(!MicSessions.isCurrent(session.id)) return;
   if(session.capTimer){ clearTimeout(session.capTimer); session.capTimer = null; }
   var rec = session.resources.recorder;
   if(rec && rec.state === "recording"){ try{ rec.stop(); }catch(e){} }
 }
-/* Ghi âm một phiên chấm trên máy: chờ TTS im hẳn → xin mic qua
+/* Ghi âm một phiên chấm qua Groq: chờ TTS im hẳn → xin mic qua
    MicStreamKeeper (điểm getUserMedia duy nhất của trang, kèm khử
    vọng/khử ồn/tự chỉnh độ to) → MediaRecorder + bộ dò im lặng dùng
    chung để tự dừng khi đọc xong (trần cứng của phiên là 10 giây do
-   nơi gọi đặt). Dừng → chép ngay trên máy bằng LocalWhisper →
+   nơi gọi đặt). Dừng → gửi qua proxy để Groq chép lời (GroqSTT) →
    adapter.result(text, blob, durSec). Mọi lỗi đều qua
    adapter.error(kind) sau khi phiên đã được kết thúc sạch — không
    bao giờ để tính năng chết cứng.
@@ -10093,7 +8622,7 @@ function startLocalCapture(session, adapter){
     var tgt = "";
     if(session.ownerCtx && session.ownerCtx.target) tgt = session.ownerCtx.target;
     else if(session.key === "speak" && typeof speakItems !== "undefined" && speakItems[speakIndex]) tgt = speakItems[speakIndex].en;
-    session.voiceLog = voiceLogBegin(session.key === "speak" ? "Luyện nói" : "Đọc lại", tgt, "local");
+    session.voiceLog = voiceLogBegin(session.key === "speak" ? "Luyện nói" : "Đọc lại", tgt, "groq");
   }
   var log = session.voiceLog;
   log.ev("local", "bắt đầu — chờ TTS im rồi xin mic");
@@ -10173,12 +8702,11 @@ function beginLocalWithStream(session, adapter, stream){
       adapter.error("error");
       return;
     }
-    /* V50 MOT BO NGHE TREN MAY — LUỒNG CHẤM SAU KHI GHI: chép THẲNG
-       bằng bộ nghe trên máy trên chính blob vừa ghi, không gọi mạng,
-       không đua với đường nào khác. Chưa sẵn sàng (đang tải nền /
-       nạp theo nhu cầu) → hiện trạng thái chờ nạp qua phase
-       "local-loading" rồi chép ngay khi sẵn sàng; nạp/chép lỗi hoặc
-       chép ra rỗng → adapter.error để rơi xuống tự kiểm tra như cũ. */
+    /* V67 GROQ CHAM NOI — LUỒNG CHẤM SAU KHI GHI: gửi bản ghi qua
+       proxy để Groq Whisper chép lời (xem GroqSTT), không tải model
+       nào về máy, không đua với đường nào khác. Proxy/Groq lỗi
+       hoặc chép ra rỗng → adapter.error("error") để nơi gọi rơi
+       xuống bộ nghe sẵn của trình duyệt (nếu có). */
     function localFail(err){
       if(!MicSessions.isCurrent(session.id)) return;
       if(log){ log.ev("local-error", String(err && err.message || err)); log.finish(); }
@@ -10194,27 +8722,15 @@ function beginLocalWithStream(session, adapter, stream){
         var dsTarget = (session.ownerCtx && session.ownerCtx.target) || (session.key === "speak" && typeof speakItems !== "undefined" && speakItems[speakIndex] ? speakItems[speakIndex].en : "");
         if(dsTarget) dsTol = alignWords(localWords(dsTarget), localWords(text)).tolerant || 0;
       }catch(e){}
-      if(log){ log.ev("stt-result", "engine=local · chờ " + (Date.now() - localStopAt) + "ms · dung-sai=" + dsTol + " · “" + String(text).slice(0, 60) + "”"); log.finish(); }
+      if(log){ log.ev("stt-result", "engine=groq-whisper · chờ " + (Date.now() - localStopAt) + "ms · dung-sai=" + dsTol + " · “" + String(text).slice(0, 60) + "”"); log.finish(); }
       MicSessions.finish(session);
       adapter.result(text, blob, durSec);
     }
-    function localTranscribeNow(){
-      LocalWhisper.transcribe(blob, log).then(function(text){
-        if(!MicSessions.isCurrent(session.id)) return;
-        if(!text || !text.trim()){ localFail(new Error("local empty")); return; }
-        localWin(text);
-      }, function(e2){ localFail(e2); });
-    }
-    var localReady = false;
-    try{ localReady = LocalWhisper.isReady(); }catch(e){}
-    if(localReady){ localTranscribeNow(); return; }
-    try{ adapter.phase("local-loading"); }catch(e){}
-    if(log) log.ev("local-wait", "bộ nghe trên máy chưa sẵn sàng — chờ nạp xong rồi chép ngay bản ghi này");
-    LocalWhisper.ensureLoaded(log).then(function(ok){
+    GroqSTT.transcribe(blob, log).then(function(text){
       if(!MicSessions.isCurrent(session.id)) return;
-      if(!ok){ localFail(new Error("local load failed")); return; }
-      localTranscribeNow();
-    });
+      if(!text || !text.trim()){ localFail(new Error("groq empty")); return; }
+      localWin(text);
+    }, function(e2){ localFail(e2); });
   };
   session.stopCapture = function(){ stopLocalCapture(session); };
   session.capTimer = setTimeout(function(){ stopLocalCapture(session); }, session.capMs);
@@ -10224,26 +8740,11 @@ function beginLocalWithStream(session, adapter, stream){
   try{ rec.start(250); if(log) log.ev("local-start", "mime=" + (rec.mimeType || mime || "?")); }
   catch(e){ if(log){ log.ev("local-start-error", String(e && e.message || e)); log.finish(); } MicSessions.finish(session); adapter.error("audio-capture"); }
 }
-/* Trạng thái panel Đọc lại cho đường chấm trên máy: “starting” dùng
+/* Trạng thái panel Đọc lại cho đường ghi âm + Groq: “starting” dùng
    lại khung của rbPhaseUI; “listening/recording” hiện đúng dòng
    “Đang nghe… chạm để dừng” kèm nút Dừng; “grading” hiện “Đang chấm…”. */
 function rbLocalPhaseUI(ctx, session, phase){
   if(phase === "starting"){ rbPhaseUI(ctx, session, phase); return; }
-  /* V50 MOT BO NGHE TREN MAY: bộ nghe chưa sẵn sàng (đang tải nền
-     hoặc đang nạp theo nhu cầu) — báo rõ và giữ nguyên bản ghi vừa
-     rồi: nạp xong máy chép và chấm luôn, không bắt người học đọc lại. */
-  if(phase === "local-loading"){
-    var lp = rbPreparePanel(ctx);
-    var ls = document.createElement("p"); ls.className = "rb-status";
-    ls.textContent = "Đang chuẩn bị bộ nghe trên máy…";
-    lp.appendChild(ls);
-    var lh = document.createElement("p"); lh.className = "rb-line";
-    lh.textContent = "Lần đầu máy cần tải bộ nghe về (khoảng 54MB, chỉ tải một lần). Bác chờ một chút — chuẩn bị xong, máy sẽ chấm luôn bản ghi vừa rồi ngay trên máy, bác không phải đọc lại.";
-    lp.appendChild(lh);
-    appendWebviewNote(lp);
-    if(ctx.btn) ctx.btn.classList.remove("listening");
-    return;
-  }
   if(phase === "grading"){
     var gp = rbPreparePanel(ctx);
     var gs = document.createElement("p"); gs.className = "rb-status";
@@ -10273,13 +8774,13 @@ function rbLocalPhaseUI(ctx, session, phase){
   panel.appendChild(actions);
   appendWebviewNote(panel);
 }
-/* Phiên Đọc lại chấm trên máy: nhận {text} → chuẩn hóa cả hai phía bằng
+/* Phiên Đọc lại chấm qua Groq: nhận {text} → chuẩn hóa cả hai phía bằng
    localNormalize → alignWords (LCS từng từ, cùng hàm với đường SR) →
    rbShowResult chấm như cũ (tô xanh/đỏ, kết luận, gợi ý IPA tĩnh,
    đánh dấu đã thuộc, tự chuyển câu/phần đều giữ nguyên). Bản ghi thô
    được giữ lại để bác nghe lại giọng mình như đường tự kiểm tra. */
 function startLocalReadback(ctx, session){
-  session.voiceLog = voiceLogBegin("Đọc lại", ctx.target, "local");
+  session.voiceLog = voiceLogBegin("Đọc lại", ctx.target, "groq");
   ctx.fromRecording = false; ctx.lastBlob = null;
   if(ctx.audioUrl){ try{ URL.revokeObjectURL(ctx.audioUrl); }catch(e){} ctx.audioUrl = null; }
   var iv = setInterval(function(){
@@ -10308,23 +8809,29 @@ function startLocalReadback(ctx, session){
     error: function(kind){ rbLocalFail(ctx, kind); }
   });
 }
-/* V50 MOT BO NGHE TREN MAY: bộ nghe trên máy lỗi ở panel Đọc lại
-   (không tải được / chép lỗi / không nghe ra chữ) → hiện dòng thân
-   thiện “Chưa nghe rõ — bác thử lại nhé” rồi rơi thẳng xuống ghi âm
-   tự kiểm tra nghe lại — tầng cuối duy nhất, không còn đường máy chủ
-   hay vòng lại bộ nghe sẵn nữa. Lỗi mic bị từ chối thì báo đúng lỗi
-   quyền mic như cũ, không vòng qua đường nào khác. */
+/* V67 GROQ CHAM NOI: đường Groq lỗi ở panel Đọc lại (mạng đứt /
+   proxy bận / hết lượt ngày / chép lỗi / chép ra rỗng) → rơi xuống
+   bộ nghe sẵn của trình duyệt (SpeechRecognition) nếu trình duyệt
+   có — phiên SR được mở mới hoàn toàn, dùng lại đúng adapter và bộ
+   khung hiện trạng thái của đường SR. Không có bộ nghe sẵn, hoặc
+   chính đường SR dự phòng này cũng vừa lỗi trong cùng lần bấm
+   (cờ _srTried / _groqFailed) → hiện câu mềm kết thúc, KHÔNG rơi
+   xuống ghi âm tự kiểm tra nữa. Lỗi mic bị từ chối thì báo đúng
+   lỗi quyền mic như cũ, không vòng qua đường nào khác. */
 function rbLocalFail(ctx, kind){
   if(ctx.btn) ctx.btn.classList.remove("listening");
   if(kind === "not-allowed"){ rbShowMessage(ctx, "not-allowed"); return; }
   if(kind === "audio-capture"){ rbShowMessage(ctx, "audio-capture"); return; }
   ctx._localTried = true;
+  ctx._groqFailed = true;
+  if(!rbSupported() || ctx._srTried){ rbShowSoftFail(ctx); return; }
+  ctx._srTried = true;
   var panel = rbPreparePanel(ctx);
   var t = document.createElement("p"); t.className = "rb-status";
-  t.textContent = "Chưa nghe rõ — bác thử lại nhé";
+  t.textContent = "Đang thử bộ nghe có sẵn của máy…";
   panel.appendChild(t);
   var p = document.createElement("p"); p.className = "rb-line";
-  p.textContent = "Bộ nghe trên máy chưa chấm được lần này — trang tự chuyển sang ghi âm tự kiểm tra, bác chờ một chút rồi đọc lại nhé.";
+  p.textContent = "Bộ nghe qua mạng đang bận — trang thử chấm bằng bộ nghe có sẵn của trình duyệt, bác chờ một chút rồi đọc lại nhé.";
   panel.appendChild(p);
   appendWebviewNote(panel);
   setTimeout(function(){
@@ -10332,20 +8839,44 @@ function rbLocalFail(ctx, kind){
     if(!ctx.panel.classList.contains("show")) return;
     if(MicSessions.get()) return;
     var s2 = MicSessions.begin({
-      key: "readback", ownerCtx: ctx, kind: "record", capMs: capMsForTarget(ctx),
+      key: "readback", ownerCtx: ctx, kind: "sr", capMs: capMsForTarget(ctx),
       closeUI: function(s){ closeReadbackPanel(s.ownerCtx); }
     });
-    startRecorderCapture(s2, rbSelfAdapter(ctx, s2));
-  }, 900);
+    startSRReadback(ctx, s2);
+  }, 600);
 }
-/* ===== V50 MOT BO NGHE TREN MAY: Luyện nói chấm trên máy ===== */
+/* V67 GROQ CHAM NOI: cả đường Groq lẫn bộ nghe sẵn đều không chấm
+   được lần này → panel kết thúc mềm, đúng câu chủ trang chốt:
+   “Chưa chấm được, bác thử lại nhé.” kèm hai nút nghe mẫu chậm lại
+   và đọc lại — không tự mở thêm phiên ghi âm nào nữa. */
+function rbShowSoftFail(ctx){
+  if(ctx.btn) ctx.btn.classList.remove("listening");
+  var panel = rbPreparePanel(ctx);
+  var t = document.createElement("p"); t.className = "rb-status";
+  t.textContent = "Chưa chấm được";
+  panel.appendChild(t);
+  var p = document.createElement("p"); p.className = "rb-line";
+  p.textContent = "Chưa chấm được, bác thử lại nhé.";
+  panel.appendChild(p);
+  var actions = document.createElement("div"); actions.className = "rb-actions";
+  actions.appendChild(rbActionBtn("Nghe chậm lại", function(){
+    speak(ctx.target, 0.5);
+  }, "vslow"));
+  actions.appendChild(rbActionBtn("Đọc lại", function(){
+    startReadback(ctx);
+  }, "mic"));
+  panel.appendChild(actions);
+  appendWebviewNote(panel);
+}
+/* ===== V67 GROQ CHAM NOI: Luyện nói chấm qua Groq ===== */
 var speakLocalTried = false;
+var speakSrTried = false;
 function speakStartLocalSession(){
   var session = MicSessions.begin({
     key: "speak", kind: "local", capMs: 10000,
     closeUI: function(){ closeSpeakUI(); }
   });
-  session.voiceLog = voiceLogBegin("Luyện nói", speakItems[speakIndex] ? speakItems[speakIndex].en : "", "local");
+  session.voiceLog = voiceLogBegin("Luyện nói", speakItems[speakIndex] ? speakItems[speakIndex].en : "", "groq");
   startLocalCapture(session, spLocalAdapter(session));
 }
 function spLocalAdapter(session){
@@ -10355,12 +8886,9 @@ function spLocalAdapter(session){
       if(p === "starting"){ btn.classList.add("listening"); spStatus("Đang mở mic… bác bấm “Cho phép” nếu máy hỏi nhé."); }
       else if(p === "listening" || p === "recording"){ btn.classList.add("listening"); spStatus("Đang nghe… chạm để dừng"); }
       else if(p === "grading"){ btn.classList.remove("listening"); spStatus("Đang chấm…"); }
-      /* V50: bộ nghe trên máy chưa sẵn sàng — đang nạp rồi chấm luôn bản ghi vừa rồi */
-      else if(p === "local-loading"){ btn.classList.remove("listening"); spStatus("Đang chuẩn bị bộ nghe trên máy (lần đầu cần tải khoảng 54MB)… chuẩn bị xong máy chấm luôn bản ghi vừa rồi, bác không phải đọc lại."); }
     },
     result: function(text, blob){
       noteSrResult(); noteSrSessionAudible();
-      speakLastBlob = blob || null; /* V54: giữ blob để chấm từng âm khi chưa đạt */
       speakFromLocal = true;
       gradeSpeak(text);
       speakFromLocal = false;
@@ -10368,27 +8896,28 @@ function spLocalAdapter(session){
     error: function(kind){ speakLocalFail(kind); }
   };
 }
-/* V50 MOT BO NGHE TREN MAY: bộ nghe trên máy lỗi ở Luyện nói (không
-   tải được / chép lỗi / không nghe ra chữ) → hiện dòng thân thiện rồi
-   rơi thẳng xuống ghi âm tự kiểm tra nghe lại (spSelfAdapter) — tầng
-   cuối duy nhất, không còn đường máy chủ hay vòng lại bộ nghe sẵn.
-   Lỗi mic bị từ chối thì báo đúng như cũ, không vòng qua đường nào. */
+/* V67 GROQ CHAM NOI: đường Groq lỗi ở Luyện nói (mạng đứt / proxy
+   bận / hết lượt ngày / chép lỗi / chép ra rỗng) → rơi xuống bộ
+   nghe sẵn của trình duyệt (SpeechRecognition) nếu có, dùng đúng
+   phiên SR và adapter SR sẵn có của Luyện nói. Không có bộ nghe
+   sẵn, hoặc đường SR dự phòng cũng vừa lỗi trong cùng lượt bấm
+   (speakSrTried) → hiện đúng câu mềm “Chưa chấm được, bác thử lại
+   nhé.” — KHÔNG rơi xuống ghi âm tự kiểm tra nữa. Lỗi mic bị từ
+   chối thì báo đúng như cũ, không vòng qua đường nào. */
 function speakLocalFail(kind){
   document.getElementById("micBtn").classList.remove("listening");
   if(kind === "not-allowed"){ spStatus("Trang web chưa được phép dùng mic. Bác bấm cho phép (Allow) khi trình duyệt hỏi nhé."); return; }
   if(kind === "audio-capture"){ spStatus("Không tìm thấy mic hoặc mic đang bận. Bác kiểm tra lại mic rồi thử lại nhé."); return; }
-  spStatus("Chưa nghe rõ — bác thử lại nhé");
-  setTimeout(function(){
-    var panel = document.getElementById("panel-speak");
-    if(!panel || !panel.classList.contains("active")) return;
-    if(MicSessions.get()) return;
-    if(inAppBrowserInfo()) showSpeakWebviewNote();
-    var s2 = MicSessions.begin({
-      key: "speak", kind: "record", capMs: 20000,
-      closeUI: function(){ closeSpeakUI(); }
-    });
-    startRecorderCapture(s2, spSelfAdapter(s2));
-  }, 900);
+  speakLocalTried = true;
+  if(!rbSupported() || speakSrTried){ spStatus("Chưa chấm được, bác thử lại nhé."); return; }
+  speakSrTried = true;
+  spStatus("Bộ nghe qua mạng đang bận — đang thử bộ nghe có sẵn của máy, bác đọc lại nhé…");
+  if(MicSessions.get()) return;
+  var session = MicSessions.begin({
+    key: "speak", kind: "sr", capMs: 10000,
+    closeUI: function(){ closeSpeakUI(); }
+  });
+  startSRSession(session, spSRAdapter(session));
 }
 function rbPlayBtn(ctx){
   return rbActionBtn("Nghe lại giọng của bác", function(){
@@ -12229,58 +10758,9 @@ var voiceDiagCopyEl = document.getElementById("voiceDiagCopy");
 if(voiceDiagCopyEl) voiceDiagCopyEl.addEventListener("click", function(){ copyVoiceLog(voiceDiagCopyEl); });
 var voiceDiagOverlayEl = document.getElementById("voiceDiagOverlay");
 if(voiceDiagOverlayEl) voiceDiagOverlayEl.addEventListener("click", function(e){ if(e.target === voiceDiagOverlayEl) closeVoiceDiag(); });
-/* V50 MOT BO NGHE TREN MAY — TRẠNG THÁI BỘ NGHE TRÊN MÁY trong
-   Chẩn đoán giọng nói: bộ nghe TỰ tải nền khi mở trang (xem
-   LocalPreload), khu này chỉ HIỂN THỊ trạng thái — đang tải nền… x%
-   / đã sẵn sàng ✓ / chưa tải được — và hiện nút “Tải lại” CHỈ khi
-   nạp lỗi hoặc bị bỏ qua vì tiết kiệm dữ liệu/mạng chậm; bấm nút là
-   nạp ngay (ép thử lại cả sau lần nạp lỗi). Văn bản viết dễ hiểu
-   cho người lớn tuổi, không lộ lỗi kỹ thuật. */
-var localWhisperBtnEl = document.getElementById("localWhisperBtn");
-var localWhisperStatusEl = document.getElementById("localWhisperStatus");
-var localLoadPct = -1;
-function refreshLocalWhisperBtn(){
-  if(!localWhisperStatusEl && !localWhisperBtnEl) return;
-  var st = "idle";
-  try{ st = LocalWhisper.state(); }catch(e){}
-  function showBtn(label){ if(localWhisperBtnEl){ localWhisperBtnEl.hidden = false; localWhisperBtnEl.disabled = false; if(label) localWhisperBtnEl.textContent = label; } }
-  function hideBtn(){ if(localWhisperBtnEl){ localWhisperBtnEl.hidden = true; localWhisperBtnEl.disabled = true; } }
-  if(st === "ready"){
-    hideBtn();
-    if(localWhisperStatusEl) localWhisperStatusEl.textContent = "Bộ nghe đã sẵn sàng ✓ — bác đọc là máy chấm ngay trên máy, không cần mạng.";
-  } else if(st === "loading"){
-    hideBtn();
-    if(localWhisperStatusEl) localWhisperStatusEl.textContent = localLoadPct >= 0
-      ? "Đang tải bộ nghe về máy… " + localLoadPct + "% — tải xong là đọc chấm được ngay trên máy."
-      : "Đang tải bộ nghe về máy… — tải xong là đọc chấm được ngay trên máy.";
-  } else if(st === "failed"){
-    showBtn("Tải lại bộ nghe");
-    if(localWhisperStatusEl) localWhisperStatusEl.textContent = "Chưa tải được bộ nghe về máy lần này. Bác kiểm tra mạng rồi bấm “Tải lại bộ nghe” nhé — trong lúc chưa có bộ nghe, phần đọc vẫn dùng được ở chế độ tự kiểm tra.";
-  } else if(typeof localPreloadSkipped !== "undefined" && localPreloadSkipped){
-    showBtn("Tải bộ nghe ngay (khoảng 54MB)");
-    if(localWhisperStatusEl) localWhisperStatusEl.textContent = "Máy đang bật tiết kiệm dữ liệu hoặc mạng đang chậm nên trang chưa tự tải bộ nghe. Bác muốn đọc được chấm ngay trên máy thì bấm nút dưới đây để tải ngay (khoảng 54MB, chỉ tải một lần).";
-  } else {
-    hideBtn();
-    if(localWhisperStatusEl) localWhisperStatusEl.textContent = "Bộ nghe chấm điểm chạy ngay trên máy này — trang tự tải về khi mở trang, bác không cần làm gì thêm.";
-  }
-}
-try{
-  LocalWhisper.setProgressHandler(function(pr){
-    if(pr && pr.status === "progress" && typeof pr.progress === "number") localLoadPct = Math.max(0, Math.min(100, Math.round(pr.progress)));
-    refreshLocalWhisperBtn();
-  });
-}catch(e){}
-if(localWhisperBtnEl) localWhisperBtnEl.addEventListener("click", function(){
-  localPreloadSkipped = false;
-  refreshLocalWhisperBtn();
-  if(localWhisperStatusEl) localWhisperStatusEl.textContent = "Đang tải bộ nghe về máy…";
-  LocalWhisper.ensureLoaded(null, true).then(function(){
-    refreshLocalWhisperBtn();
-  });
-});
-refreshLocalWhisperBtn();
-/* V50 MOT BO NGHE TREN MAY: hẹn tải nền bộ nghe ngay khi trang rảnh */
-try{ LocalPreload.schedule(); }catch(e){}
+/* V67 GROQ CHAM NOI: khu Chẩn đoán không còn trạng thái bộ nghe
+   trên máy — chấm nói nay qua Groq, không tải gì về máy; chữ
+   giải thích tĩnh nằm sẵn trong HTML của hộp Chẩn đoán. */
 loadState();
 examLoad();
 updateStreak();
@@ -15067,8 +13547,8 @@ else document.addEventListener("DOMContentLoaded", init);
 
   function el(id){ return document.getElementById(id); }
   var callBtn = el('ncCallBtn'), hangBtn = el('ncHangBtn'), micBtn = el('ncMicBtn'),
-      sendBtn = el('ncSendBtn'), textInp = el('ncText');
-  if(!callBtn || !hangBtn || !micBtn || !sendBtn || !textInp) return;
+      sendBtn = el('ncSendBtn'), textInp = el('ncText'), retryBtn = el('ncRetryBtn');
+  if(!callBtn || !hangBtn || !micBtn || !sendBtn || !textInp || !retryBtn) return;
 
   var loi = [];            // lịch sử hội thoại: {role:'user'|'assistant', content}
   var dangGoi = false;
@@ -15177,6 +13657,77 @@ else document.addEventListener("DOMContentLoaded", init);
     });
   }
 
+  /* ---------- Tong ket sau cup may (KD-3011-002) ----------
+     Cho assess: sau ~20s chua ve thi hien dong tran an de bac khong
+     tuong trang treo; sau ~90s van chua ve (hoac assess loi) thi hien
+     nut "Xem lai tong ket" de bac bam thu lai, khong mat phien goi. */
+
+  var tkTimer20 = null, tkTimer90 = null, tkXong = true, tkToken = 0;
+
+  function dungChoTongKet() {
+    if (tkTimer20) { clearTimeout(tkTimer20); tkTimer20 = null; }
+    if (tkTimer90) { clearTimeout(tkTimer90); tkTimer90 = null; }
+  }
+
+  function huyChoTongKet() {
+    tkToken++;
+    tkXong = true;
+    dungChoTongKet();
+    retryBtn.style.display = 'none';
+  }
+
+  function hienTongKet(a) {
+    el('ncScore').textContent = a.diem;
+    el('ncComment').textContent = a.nhanXet || '';
+    var ul = el('ncErrors');
+    ul.innerHTML = '';
+    (a.loiHayGap || []).forEach(function (muc) {
+      var li = document.createElement('li');
+      li.textContent = muc;
+      ul.appendChild(li);
+    });
+    el('ncExercise').textContent = a.baiTapDeXuat || '';
+    el('ncSummary').style.display = 'block';
+    el('ncSummary').scrollIntoView({ behavior: 'smooth' });
+    datTrangThai('Đây là tổng kết của bác hôm nay.');
+  }
+
+  function xinTongKet() {
+    var token = ++tkToken;
+    tkXong = false;
+    retryBtn.style.display = 'none';
+    dungChoTongKet();
+    datTrangThai('Cô Nini đang xem lại buổi nói chuyện…');
+    tkTimer20 = setTimeout(function () {
+      if (!tkXong && token === tkToken) {
+        datTrangThai('Cô Nini đang chấm kỹ, bác chờ thêm chút nhé…');
+      }
+    }, 20000);
+    tkTimer90 = setTimeout(function () {
+      if (!tkXong && token === tkToken) {
+        datTrangThai('Tổng kết về hơi chậm. Bác bấm nút “Xem lại tổng kết” bên dưới để thử lại nhé.');
+        retryBtn.style.display = 'block';
+      }
+    }, 90000);
+    goiProxy('assess', function (data) {
+      if (token !== tkToken || tkXong) return;
+      tkXong = true;
+      dungChoTongKet();
+      if (data && data.assess) {
+        retryBtn.style.display = 'none';
+        hienTongKet(data.assess);
+      } else {
+        datTrangThai('Chưa xem được tổng kết. Bác bấm nút “Xem lại tổng kết” bên dưới để thử lại nhé.');
+        retryBtn.style.display = 'block';
+      }
+    });
+  }
+
+  retryBtn.addEventListener('click', function () {
+    if (dangGoi) return;
+    xinTongKet();
+  });
+
   /* ---------- Bắt đầu / kết thúc cuộc gọi ---------- */
 
   callBtn.addEventListener('click', function () {
@@ -15184,6 +13735,7 @@ else document.addEventListener("DOMContentLoaded", init);
     loi = [];
     el('ncChat').innerHTML = '';
     el('ncSummary').style.display = 'none';
+    huyChoTongKet();
     callBtn.style.display = 'none';
     hangBtn.style.display = 'block';
     el('ncInput').style.display = 'block';
@@ -15205,26 +13757,7 @@ else document.addEventListener("DOMContentLoaded", init);
       datTrangThai('Buổi nói chuyện hơi ngắn. Lần sau bác nói thêm vài câu nhé!');
       return;
     }
-    goiProxy('assess', function (data) {
-      if (data && data.assess) {
-        var a = data.assess;
-        el('ncScore').textContent = a.diem;
-        el('ncComment').textContent = a.nhanXet || '';
-        var ul = el('ncErrors');
-        ul.innerHTML = '';
-        (a.loiHayGap || []).forEach(function (muc) {
-          var li = document.createElement('li');
-          li.textContent = muc;
-          ul.appendChild(li);
-        });
-        el('ncExercise').textContent = a.baiTapDeXuat || '';
-        el('ncSummary').style.display = 'block';
-        el('ncSummary').scrollIntoView({ behavior: 'smooth' });
-        datTrangThai('Đây là tổng kết của bác hôm nay.');
-      } else {
-        datTrangThai('Chưa xem được tổng kết. Bác thử gọi lại lần sau nhé.');
-      }
-    });
+    xinTongKet();
   });
 
   /* ---------- Nhập bằng chữ ---------- */
