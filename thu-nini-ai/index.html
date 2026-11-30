@@ -56,7 +56,7 @@
     <div style="height:10px"></div>
     <button class="primary" id="loadBtn">⬇️ Nạp model (tải ~1.117 MB — chỉ lần đầu)</button>
     <button class="secondary" id="runCasesBtn" disabled>▶️ Chạy 5 ca đo mẫu</button>
-    <p class="note">Bản này dùng đúng engine <b>Candle viết bằng Rust</b> biên dịch sang WebAssembly (khác bản đo trước dùng Transformers.js). Model là Qwen2.5-1.5B-Instruct (bản lớn gấp 3 lần bản 0.5B ở lượt đo trước) — model <i>không</i> có phần suy luận ẩn (không reasoning) nên không bị kẹt như Qwen3 ở lượt trước. Mỗi câu trả lời giới hạn tối đa 120 token. <b>Bản V2 — vá prompt bằng ví dụ mẫu (few-shot):</b> đầu hội thoại có thêm 4 lượt ví dụ mẫu để ép đúng khuôn trả lời: tiếng Anh A1 rất đơn giản, có lỗi thì mở đầu bằng câu sửa nhẹ “Good try! You can say: …”, hỏi lại 1 câu gợi mở, và luôn kết thúc bằng đúng 1 dòng tiếng Việt bắt đầu bằng 🇻🇳.</p>
+    <p class="note">Bản này dùng đúng engine <b>Candle viết bằng Rust</b> biên dịch sang WebAssembly (khác bản đo trước dùng Transformers.js). Model là Qwen2.5-1.5B-Instruct (bản lớn gấp 3 lần bản 0.5B ở lượt đo trước) — model <i>không</i> có phần suy luận ẩn (không reasoning) nên không bị kẹt như Qwen3 ở lượt trước. Mỗi câu trả lời giới hạn tối đa 120 token. <b>Bản V3 — vá prompt bằng ví dụ mẫu (few-shot):</b> đầu hội thoại có thêm 7 lượt ví dụ mẫu để ép đúng khuôn trả lời: tiếng Anh A1 rất đơn giản, có lỗi thì LUÔN mở đầu bằng câu sửa “Good try! You can say: …”, hỏi lại 1 câu gợi mở, và luôn kết thúc bằng đúng 1 dòng tiếng Việt bắt đầu bằng 🇻🇳 (chỉ dùng chữ tiếng Việt, không dùng chữ Hán).</p>
   </div>
 
   <div class="card">
@@ -84,11 +84,14 @@ Rules:
 - Speak English in VERY simple, short sentences. Only easy A1 words.
 - After the English part, add ONE short line in Vietnamese to explain or translate.
 - Be warm and friendly, like a close friend.
-- If the learner makes a mistake, gently show the correct sentence once.
+- If the learner makes a mistake, ALWAYS start your answer with 'Good try! You can say: ...' and show the correct sentence once.
+- The final Vietnamese line must be written ONLY in Vietnamese words (never use Chinese characters).
 - Always end with ONE easy question, so the learner can answer and keep talking.
 - Keep the whole answer under 60 words.`;
 
-// V2 few-shot: 4 fake example turns (ChatML) placed BEFORE the learner's real turn.
+// V3 few-shot: 7 fake example turns (ChatML) placed BEFORE the learner's real turn.
+// V3 adds 3 turns for the 2 error types V2 still missed systematically
+// (question missing auxiliary 'do', 'like + bare verb') and the grandchild-teaches-me case.
 // The Rust side formats the first turn as:
 //   <|im_start|>system\n{SYSTEM_FULL}<|im_end|>\n<|im_start|>user\n{real}...
 // so this suffix closes the system block, adds 4 example user/assistant turns,
@@ -116,7 +119,22 @@ Wow, a small dog! Dogs are very friendly. What is your dog's name?
 Today I am very tired. I don't want to study.<|im_end|>
 <|im_start|>assistant
 It is OK. You can rest today. We can talk again tomorrow. Do you want to listen to music?
-🇻🇳 Mệt thì cứ nghỉ ngơi, ngày mai học tiếp cũng được, không sao đâu.`;
+🇻🇳 Mệt thì cứ nghỉ ngơi, ngày mai học tiếp cũng được, không sao đâu.<|im_end|>
+<|im_start|>user
+What you do today?<|im_end|>
+<|im_start|>assistant
+Good try! You can say: 'What do you do today?' A question needs 'do' before 'you'. I read a book today. What do you do today?
+🇻🇳 Câu hỏi cần thêm 'do': 'What do you do today?' nghĩa là hôm nay bạn làm gì.<|im_end|>
+<|im_start|>user
+I like eat pho.<|im_end|>
+<|im_start|>assistant
+Good try! You can say: 'I like to eat pho.' After 'like', use 'to' before the verb. Pho is yummy. Do you eat pho every week?
+🇻🇳 Sau 'like' phải có 'to' trước động từ: 'I like to eat pho' nghĩa là tôi thích ăn phở.<|im_end|>
+<|im_start|>user
+My grandson teach me phone.<|im_end|>
+<|im_start|>assistant
+Good try! You can say: 'My grandson teaches me to use the phone.' Your grandson is the teacher, and you are the student. Does he teach you every day?
+🇻🇳 Cháu trai là người dạy, bạn là người học: 'My grandson teaches me to use the phone' nghĩa là cháu trai dạy tôi dùng điện thoại.`;
 const SYSTEM_FULL = SYSTEM + FEWSHOT;
 
 const CASES = [
