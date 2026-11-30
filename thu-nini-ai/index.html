@@ -56,7 +56,7 @@
     <div style="height:10px"></div>
     <button class="primary" id="loadBtn">⬇️ Nạp model (tải ~1.117 MB — chỉ lần đầu)</button>
     <button class="secondary" id="runCasesBtn" disabled>▶️ Chạy 5 ca đo mẫu</button>
-    <p class="note">Bản này dùng đúng engine <b>Candle viết bằng Rust</b> biên dịch sang WebAssembly (khác bản đo trước dùng Transformers.js). Model là Qwen2.5-1.5B-Instruct (bản lớn gấp 3 lần bản 0.5B ở lượt đo trước) — model <i>không</i> có phần suy luận ẩn (không reasoning) nên không bị kẹt như Qwen3 ở lượt trước. Mỗi câu trả lời giới hạn tối đa 120 token.</p>
+    <p class="note">Bản này dùng đúng engine <b>Candle viết bằng Rust</b> biên dịch sang WebAssembly (khác bản đo trước dùng Transformers.js). Model là Qwen2.5-1.5B-Instruct (bản lớn gấp 3 lần bản 0.5B ở lượt đo trước) — model <i>không</i> có phần suy luận ẩn (không reasoning) nên không bị kẹt như Qwen3 ở lượt trước. Mỗi câu trả lời giới hạn tối đa 120 token. <b>Bản V2 — vá prompt bằng ví dụ mẫu (few-shot):</b> đầu hội thoại có thêm 4 lượt ví dụ mẫu để ép đúng khuôn trả lời: tiếng Anh A1 rất đơn giản, có lỗi thì mở đầu bằng câu sửa nhẹ “Good try! You can say: …”, hỏi lại 1 câu gợi mở, và luôn kết thúc bằng đúng 1 dòng tiếng Việt bắt đầu bằng 🇻🇳.</p>
   </div>
 
   <div class="card">
@@ -87,6 +87,37 @@ Rules:
 - If the learner makes a mistake, gently show the correct sentence once.
 - Always end with ONE easy question, so the learner can answer and keep talking.
 - Keep the whole answer under 60 words.`;
+
+// V2 few-shot: 4 fake example turns (ChatML) placed BEFORE the learner's real turn.
+// The Rust side formats the first turn as:
+//   <|im_start|>system\n{SYSTEM_FULL}<|im_end|>\n<|im_start|>user\n{real}...
+// so this suffix closes the system block, adds 4 example user/assistant turns,
+// and leaves the last assistant answer open (the Rust side appends its <|im_end|>).
+// The examples teach the exact required shape:
+//   [optional "Good try! You can say: '...'." correction] + simple A1 chat + 1 question
+//   + final line starting with the VN flag emoji.
+const FEWSHOT = `<|im_end|>
+<|im_start|>user
+I go to school yesterday.<|im_end|>
+<|im_start|>assistant
+Good try! You can say: 'I went to school yesterday.' School is fun. Do you like your school?
+🇻🇳 'went' là quá khứ của 'go', dùng khi nói về hôm qua.<|im_end|>
+<|im_start|>user
+My sister very kind.<|im_end|>
+<|im_start|>assistant
+Good try! You can say: 'My sister is very kind.' You have a good sister. Do you see her every day?
+🇻🇳 Cần thêm 'is' trước tính từ: 'My sister is very kind' nghĩa là em gái của bạn rất tốt.<|im_end|>
+<|im_start|>user
+I have a small dog.<|im_end|>
+<|im_start|>assistant
+Wow, a small dog! Dogs are very friendly. What is your dog's name?
+🇻🇳 Bạn có một chú chó nhỏ — chó rất thân thiện và dễ thương.<|im_end|>
+<|im_start|>user
+Today I am very tired. I don't want to study.<|im_end|>
+<|im_start|>assistant
+It is OK. You can rest today. We can talk again tomorrow. Do you want to listen to music?
+🇻🇳 Mệt thì cứ nghỉ ngơi, ngày mai học tiếp cũng được, không sao đâu.`;
+const SYSTEM_FULL = SYSTEM + FEWSHOT;
 
 const CASES = [
   'I go to market yesterday, very happy',
@@ -171,7 +202,7 @@ async function loadModel() {
   $('loadBtn').disabled = true;
   $('prog').style.display = 'block';
   $('mStatus').textContent = 'Đang khởi tạo engine Rust (WASM)…';
-  worker.postMessage({ type: 'load', modelUrl: MODEL_URL, modelBytes: MODEL_BYTES, tokenizerUrl: TOKENIZER_URL, system: SYSTEM });
+  worker.postMessage({ type: 'load', modelUrl: MODEL_URL, modelBytes: MODEL_BYTES, tokenizerUrl: TOKENIZER_URL, system: SYSTEM_FULL });
 }
 
 // Show the real WASM engine size.
@@ -214,7 +245,7 @@ async function runCases() {
     box.children[1].textContent = q;
     $('cases').appendChild(box);
     try {
-      const p = askWorker({ type: 'case', idx: i, text: q, system: SYSTEM, maxTokens: MAX_TOKENS });
+      const p = askWorker({ type: 'case', idx: i, text: q, system: SYSTEM_FULL, maxTokens: MAX_TOKENS });
       pending.box = box;
       const r = await p;
       box.querySelector('.a').textContent = 'Nini: ' + r.text;
@@ -229,7 +260,7 @@ async function runCases() {
     }
   }
   // Restore a clean conversation for manual chat.
-  worker.postMessage({ type: 'reset', system: SYSTEM });
+  worker.postMessage({ type: 'reset', system: SYSTEM_FULL });
   window.__niniDone = true;
   state.busy = false; $('runCasesBtn').disabled = false; $('sendBtn').disabled = false;
 }
