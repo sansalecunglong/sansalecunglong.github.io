@@ -2822,17 +2822,12 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
 .nini-note{margin:14px 0 0;font-weight:700;color:#8f1d14;font-size:17px}
 #viewNini .panel{border-radius:26px;padding:26px}
 #viewNini .panel h3{font-size:24px;margin-top:0}
-#niniGenBtn,#niniReflexStart{min-height:58px;font-size:19px;border-radius:16px;width:100%}
+#niniGenBtn{min-height:58px;font-size:19px;border-radius:16px;width:100%}
 #niniSubmit{min-height:54px;font-size:18px;border-radius:14px}
-.nini-q{font-size:24px;font-weight:800;line-height:1.4}
-.nini-qvi{color:var(--muted);font-weight:600;font-size:17px}
-.nini-timer{font-size:26px;font-weight:800;margin:14px 0;color:#8f1d14}
-.nini-stage{margin-top:16px}
 .nini-prog{font-size:19px;font-weight:800}
 .nini-rate-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0;font-size:17px}
 .nini-rate-row .q-opt.selected{background:#8f1d14;color:#fff;border-color:#8f1d14}
 .nini-mix{font-weight:700;margin:12px 0;font-size:17px;line-height:1.5}
-#niniRText{font-size:18px}
 </style>
 <style id="lb-css-v59">
 /* V59 KD-2811-001-A — hộp tên/đơn vị + bảng xếp hạng */
@@ -3130,12 +3125,11 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
           <span class="nini-avatar" aria-hidden="true">N</span>
           <div>
             <h2 id="niniHomeTitle">Trợ lý giáo viên Nini</h2>
-            <p>Nini là cô giáo nhỏ ngay trong trang, luôn ở đây cùng bác. Nini soạn <b>bài kiểm tra vừa đúng sức bác</b> từ những bài đã học, và <b>luyện phản xạ giao tiếp</b>: Nini hỏi, bác trả lời ngay bằng tiếng Anh. Mọi thứ chạy ngay trên máy của bác, không tốn tiền, không gửi ghi âm đi đâu cả.</p>
+            <p>Nini là cô giáo nhỏ ngay trong trang, luôn ở đây cùng bác. Nini soạn <b>bài kiểm tra vừa đúng sức bác</b> từ những bài đã học. Mọi thứ chạy ngay trên máy của bác, không tốn tiền, không gửi ghi âm đi đâu cả.</p>
           </div>
         </div>
         <div class="nini-btns">
           <button type="button" class="btn btn-primary" id="niniGoTest">Làm bài kiểm tra theo năng lực</button>
-          <button type="button" class="btn btn-accent" id="niniGoReflex">Luyện phản xạ cùng Nini</button>
           <button type="button" class="btn btn-soft" id="niniGoChat">Hội thoại đóng vai cùng Nini</button>
           <button type="button" class="btn btn-soft" id="niniGoFix">Hỏi Nini &amp; sửa câu tiếng Anh</button>
         </div>
@@ -3712,7 +3706,7 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
     <div class="lesson-head txt-card">
       <button type="button" class="btn btn-ghost btn-sm" data-backhome>Quay lại trang chính</button>
       <h2>Trợ lý giáo viên Nini</h2>
-      <div class="lesson-goal">Nini chào bác! Ở đây có hai việc Nini giúp bác: làm bài kiểm tra soạn riêng theo sức học của bác, và luyện phản xạ — Nini hỏi, bác đáp ngay. Cứ thong thả, sai thì Nini đưa vào mục ôn lại, không có gì phải ngại. Giờ Nini còn giúp bác thêm ba việc nữa: <b>đóng vai hội thoại</b> theo đúng tình huống từng chương, <b>trả lời câu hỏi dễ</b> ngay trong trang, và <b>sửa câu tiếng Anh</b> bác tự viết.</div>
+      <div class="lesson-goal">Nini chào bác! Ở đây Nini giúp bác làm bài kiểm tra soạn riêng theo sức học của bác. Cứ thong thả, sai thì Nini đưa vào mục ôn lại, không có gì phải ngại. Giờ Nini còn giúp bác thêm ba việc nữa: <b>đóng vai hội thoại</b> theo đúng tình huống từng chương, <b>trả lời câu hỏi dễ</b> ngay trong trang, và <b>sửa câu tiếng Anh</b> bác tự viết.</div>
     </div>
     <!-- V65 GOI NINI: panel goi thoai truc tiep (proxy Apps Script + Groq) -->
     <div class="panel" id="ncPanel" style="margin-top:16px">
@@ -3756,36 +3750,10 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
       </div>
       <div class="quiz-result" id="niniResult" role="status"></div>
     </div>
-    <div class="panel" id="niniReflexPanel" style="margin-top:16px">
-      <h3>Luyện phản xạ giao tiếp</h3>
-      <p class="panel-sub">Nini đọc một câu hỏi trong hội thoại đã học, bác trả lời ngay bằng tiếng Anh. Nini tính giờ thật từ lúc hỏi xong tới lúc bác đáp, và chấm bằng đúng bộ chấm của trang. Mỗi lượt 5 câu, mỗi câu tối đa 20 giây.</p>
-      <div class="nini-rate-row">
-        <span style="font-weight:700">Tốc độ Nini hỏi:</span>
-        <button type="button" class="q-opt selected" data-nini-rate="1">Thường</button>
-        <button type="button" class="q-opt" data-nini-rate="0.5">Chậm</button>
-      </div>
-      <button type="button" class="btn btn-accent" id="niniReflexStart">Bắt đầu luyện phản xạ (5 câu)</button>
-      <div class="nini-stage" id="niniReflexStage" style="display:none">
-        <p class="nini-prog" id="niniRProg"></p>
-        <p class="nini-q" id="niniRQ"></p>
-        <p class="nini-qvi" id="niniRQVi"></p>
-        <p class="nini-timer" id="niniRTimer">Thời gian đáp: 0,0 giây</p>
-        <p id="niniRNote" style="font-weight:600"></p>
-        <div style="display:flex; gap:10px; flex-wrap:wrap; margin:10px 0">
-          <button type="button" class="btn btn-primary" id="niniRMic">Nói câu trả lời</button>
-          <button type="button" class="btn btn-ghost" id="niniRSkip">Bỏ qua câu này</button>
-        </div>
-        <div style="display:flex; gap:10px; flex-wrap:wrap; margin:10px 0">
-          <input type="text" id="niniRText" placeholder="Hoặc gõ câu trả lời vào đây…" style="flex:1; min-width:220px; padding:12px; font-size:18px; border-radius:10px; border:2px solid #ccc" autocomplete="off">
-          <button type="button" class="btn btn-soft" id="niniRAnswer">Trả lời</button>
-        </div>
-        <p id="niniRHeard" style="font-weight:600"></p>
-        <div class="feedback" id="niniRFeedback" role="status"></div>
-      </div>
-    </div>
+    <!-- V66 XOA PHAN XA: da go panel Luyen phan xa khoi viewNini theo lenh anh 30/11 -->
     <div class="panel" id="niniHistoryPanel" style="margin-top:16px">
       <h3>Các phiên đã học với Nini</h3>
-      <p class="panel-sub">Mỗi lần làm bài kiểm tra hay luyện phản xạ xong, Nini lưu lại toàn văn phiên ở đây — trên chính máy của bác — để bác mở xem lại câu hỏi, câu trả lời, nhận xét và điểm từng câu bất cứ lúc nào.</p>
+      <p class="panel-sub">Mỗi lần làm bài kiểm tra xong, Nini lưu lại toàn văn phiên ở đây — trên chính máy của bác — để bác mở xem lại câu hỏi, câu trả lời, nhận xét và điểm từng câu bất cứ lúc nào.</p>
       <div id="niniHistoryList"></div>
     </div>
     <!-- ================= NINI GIAI ĐOẠN 2 (V63 KD-2811-002) ================= -->
@@ -14208,11 +14176,10 @@ else document.addEventListener("DOMContentLoaded", init);
        của 60 bài (từ vựng + cụm câu), thích ứng theo tiến độ,
        điểm kiểm tra gần nhất và số lần sai (state.gameWrong).
        Câu sai → recordWrong() → tự vào hàng "Ôn lại hôm nay".
-   (b) Luyện phản xạ: Nini đọc câu hỏi (SpeechSynthesis, 2 tốc
-       độ), người học đáp bằng mic (nhận giọng nói của trình
-       duyệt) hoặc gõ chữ khi máy không có mic nghe; chấm bằng
-       gradeV51 sẵn có của trang; đo thời gian đáp THẬT từ lúc
-       câu hỏi đọc xong tới lúc có câu trả lời được chấm.
+   V66 XOA PHAN XA (30/11): da go phan (b) Luyen phan xa theo
+       lenh anh; khoi nay chi con (a). Du lieu phien phan xa cu
+       trong may nguoi hoc van hien thi o muc lich su phien va
+       cong thuc diem Bang xep hang giu nguyen cho du lieu cu.
    Không gửi dữ liệu ra ngoài; mọi thứ chạy ngay trên máy.
    ============================================================ */
 (function(){
@@ -14358,157 +14325,11 @@ else document.addEventListener("DOMContentLoaded", init);
     resEl.textContent = msg;
     niniLevelText();
   });
-  /* ---------- (b) LUYỆN PHẢN XẠ ---------- */
-  var RF = { pairs:[], idx:0, rate:1, t0:0, timer:null, recog:null, done:false, results:[], active:false };
-  window.__niniReflex = RF;
-  function rfPairs(){
-    var doneLessons = LESSONS.filter(function(L){ return state.completed[L.id]; });
-    var src = doneLessons.length ? doneLessons : [LESSONS[0]];
-    var out = [];
-    src.forEach(function(L){
-      for(var i=0;i+1<L.dialogue.length;i++){
-        var a = L.dialogue[i], b = L.dialogue[i+1];
-        if(a.who !== b.who) out.push({ q:a.en, qvi:a.vi, a:b.en, avi:b.vi, src:"Chương " + L.ch + " · Bài " + L.n + " — " + L.title });
-      }
-    });
-    return out;
-  }
-  function rfSpeak(text, cb){
-    var fired = false;
-    function go(){ if(!fired){ fired = true; cb(); } }
-    try{
-      var synth = window.speechSynthesis;
-      if(!synth){ setTimeout(go, 600); return; }
-      synth.cancel();
-      var u = new SpeechSynthesisUtterance(text);
-      u.lang = "en-US"; u.rate = RF.rate;
-      try{ var vs = synth.getVoices() || []; for(var i=0;i<vs.length;i++){ if(/^en[-_]/i.test(vs[i].lang)){ u.voice = vs[i]; break; } } }catch(e){}
-      u.onend = function(){ setTimeout(go, 150); };
-      u.onerror = function(){ setTimeout(go, 300); };
-      synth.speak(u);
-      setTimeout(go, 6000); /* canh: máy không phát được tiếng thì vẫn bắt đầu tính giờ */
-    }catch(e){ setTimeout(go, 600); }
-  }
-  function rfSetBusy(b){ window.__niniBusy = b; RF.active = b; }
-  function rfStopTimer(){ if(RF.timer){ clearInterval(RF.timer); RF.timer = null; } }
-  function rfShowTimer(ms, remain){
-    var t = $("niniRTimer"); if(!t) return;
-    t.textContent = "Thời gian đáp: " + (ms/1000).toFixed(1).replace(".", ",") + " giây · Còn tối đa " + Math.max(0, Math.ceil(remain)) + " giây";
-  }
-  function rfNext(){
-    RF.done = false;
-    if(RF.idx >= RF.pairs.length){ rfFinish(); return; }
-    var p = RF.pairs[RF.idx];
-    $("niniRProg").textContent = "Câu " + (RF.idx+1) + "/" + RF.pairs.length + " · " + p.src;
-    $("niniRQ").textContent = "Nini hỏi: “" + p.q + "”";
-    $("niniRQVi").textContent = "Gợi ý nghĩa câu hỏi: " + p.qvi;
-    $("niniRHeard").textContent = "";
-    $("niniRFeedback").classList.add("show"); $("niniRFeedback").textContent = "Bác nghe Nini hỏi, rồi trả lời ngay bằng tiếng Anh nhé.";
-    $("niniRText").value = "";
-    rfShowTimer(0, 20);
-    rfSetBusy(true);
-    rfSpeak(p.q, function(){
-      RF.t0 = performance.now();
-      rfStopTimer();
-      RF.timer = setInterval(function(){
-        var ms = performance.now() - RF.t0;
-        rfShowTimer(ms, 20 - ms/1000);
-        if(ms >= 20000){ rfAnswer(null, true); }
-      }, 100);
-      rfStartSR();
-    });
-  }
-  function rfStartSR(){
-    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    var note = $("niniRNote");
-    if(!SR){ if(note) note.textContent = "Máy này không có nhận giọng nói — bác gõ câu trả lời vào ô dưới rồi bấm “Trả lời”, Nini vẫn chấm thật bằng bộ chấm của trang."; return; }
-    try{
-      var r = new SR(); RF.recog = r;
-      r.lang = "en-US"; r.interimResults = false; r.maxAlternatives = 1;
-      r.onresult = function(ev){
-        var txt = ev.results[0][0].transcript || "";
-        rfAnswer(txt, false);
-      };
-      r.onerror = function(){
-        if(note) note.textContent = "Nini chưa nghe rõ qua mic — bác gõ câu trả lời vào ô dưới rồi bấm “Trả lời” nhé.";
-      };
-      r.start();
-    }catch(e){ if(note) note.textContent = "Chưa mở được mic — bác gõ câu trả lời vào ô dưới rồi bấm “Trả lời” nhé."; }
-  }
-  function rfAnswer(said, timeout){
-    if(RF.done || !RF.active) return;
-    RF.done = true;
-    rfStopTimer();
-    try{ if(RF.recog) RF.recog.stop(); }catch(e){}
-    var ms = RF.t0 ? (performance.now() - RF.t0) : 0;
-    var p = RF.pairs[RF.idx];
-    var fb = $("niniRFeedback"), heard = $("niniRHeard"); fb.classList.add("show");
-    if(timeout || !said){
-      fb.textContent = "Hết giờ cho câu này — không sao, mình qua câu tiếp nhé. Câu trả lời mẫu: “" + p.a + "” (" + p.avi + ").";
-      RF.results.push({ ms:null, pass:false, timeout:true, q:p.q, qvi:p.qvi, expected:p.a, avi:p.avi, said:"", pts:0 });
-    } else {
-      heard.textContent = "Trang web nghe được: “" + said + "”";
-      var g = gradeV51(p.a, said, false);
-      var pass = !!g.pass;
-      if(pass){
-        fb.textContent = "Đúng rồi! Bác đáp trong " + (ms/1000).toFixed(1).replace(".", ",") + " giây. " + "Câu mẫu: “" + p.a + "” (" + p.avi + "). Điểm câu này: 2 điểm.";
-      } else {
-        fb.textContent = "Gần được rồi. Câu đúng là: “" + p.a + "” (" + p.avi + ")." + (g.wrong && g.wrong.length ? " Từ cần chú ý: " + g.wrong.join(", ") + "." : "") + " Điểm câu này: 0 điểm.";
-        var av = allVocab();
-        (g.wrong||[]).forEach(function(w){
-          av.forEach(function(v){ if(v.en.toLowerCase() === String(w).toLowerCase()) recordWrong(v.en); });
-        });
-      }
-      RF.results.push({ ms:Math.round(ms), pass:pass, timeout:false, q:p.q, qvi:p.qvi, expected:p.a, avi:p.avi, said:said, wrong:(g.wrong || []), pts:(pass ? 2 : 0) });
-      RF.lastMs = Math.round(ms); RF.lastPass = pass;
-    }
-    rfSetBusy(false);
-    RF.idx++;
-    setTimeout(rfNext, 1600);
-  }
-  function rfFinish(){
-    rfSetBusy(false);
-    var ans = RF.results.filter(function(r){ return !r.timeout; });
-    var passed = RF.results.filter(function(r){ return r.pass; }).length;
-    var avg = ans.length ? Math.round(ans.reduce(function(s2,r){ return s2 + r.ms; }, 0) / ans.length) : null;
-    var st = niniStore();
-    st.reflex.push({ date:todayStr(), passed:passed, total:RF.pairs.length, avgMs:avg });
-    if(st.reflex.length > 10) st.reflex = st.reflex.slice(-10);
-    saveState();
-    $("niniRProg").textContent = "Đã luyện xong " + RF.pairs.length + " câu.";
-    $("niniRFeedback").classList.add("show"); $("niniRFeedback").textContent = "Kết quả phản xạ: đúng " + passed + "/" + RF.pairs.length + " câu" + (avg !== null ? ", thời gian đáp trung bình " + (avg/1000).toFixed(1).replace(".", ",") + " giây/câu (đo thật từ lúc Nini hỏi xong)." : ".") + " Bác bấm “Bắt đầu luyện phản xạ” để luyện lượt mới nhé.";
-    var rfSess = { id:Date.now(), kind:"reflex", when:new Date().toISOString(), score:passed, total:RF.pairs.length, lbPts:passed * 2, avgMs:avg, items:RF.results };
-    st.sessions.push(rfSess); if(st.sessions.length > 20) st.sessions = st.sessions.slice(-20);
-    window.__niniLastSession = rfSess;
-    saveState();
-    $("niniRFeedback").textContent += " Điểm phiên: đúng " + passed + " câu × 2 = " + (passed * 2) + " điểm, cộng dồn vào Bảng xếp hạng. Toàn văn phiên đã lưu ở mục “Các phiên đã học với Nini” phía dưới.";
-    renderNiniHistory();
-    RF.active = false;
-  }
-  var rfStartBtn = $("niniReflexStart");
-  if(rfStartBtn) rfStartBtn.addEventListener("click", function(){
-    var pool = rfPairs();
-    if(!pool.length){ $("niniRFeedback").classList.add("show"); $("niniRFeedback").textContent = "Chưa có câu hội thoại nào để luyện — bác học Bài 1 trước nhé."; return; }
-    RF.pairs = shuffle(pool.slice()).slice(0,5);
-    RF.idx = 0; RF.results = [];
-    $("niniReflexStage").style.display = "";
-    rfNext();
-  });
-  var rfMicBtn = $("niniRMic");
-  if(rfMicBtn) rfMicBtn.addEventListener("click", function(){ rfStartSR(); $("niniRFeedback").classList.add("show"); $("niniRFeedback").textContent = "Nini đang nghe — bác nói câu trả lời nhé."; });
-  var rfAnsBtn = $("niniRAnswer");
-  if(rfAnsBtn) rfAnsBtn.addEventListener("click", function(){
-    var v = $("niniRText").value.trim();
-    if(v) rfAnswer(v, false);
-  });
-  var rfSkipBtn = $("niniRSkip");
-  if(rfSkipBtn) rfSkipBtn.addEventListener("click", function(){ rfAnswer(null, true); });
-  document.querySelectorAll("[data-nini-rate]").forEach(function(b){
-    b.addEventListener("click", function(){
-      RF.rate = parseFloat(b.getAttribute("data-nini-rate"));
-      document.querySelectorAll("[data-nini-rate]").forEach(function(x){ x.classList.toggle("selected", x === b); });
-    });
-  });
+  /* V66 XOA PHAN XA (30/11): da go toan bo ma luyen phan xa
+     (RF, rfPairs, rfSpeak, rfNext, rfStartSR, rfAnswer, rfFinish,
+     nut bat dau/dap an/bo qua, chon toc do data-nini-rate).
+     Nhanh hien thi phien phan xa trong lich su o muc (c) duoi day
+     duoc GIU NGUYEN de du lieu cu tren may nguoi hoc khong vo. */
   /* ---------- (c) LỊCH SỬ PHIÊN & TOÀN VĂN (V62) ---------- */
   function sessWhen(iso){
     var d = new Date(iso);
@@ -14522,7 +14343,7 @@ else document.addEventListener("DOMContentLoaded", init);
     if(!sessions.length){
       var e = document.createElement("p");
       e.style.cssText = "font-weight:600;color:var(--muted)";
-      e.textContent = "Chưa có phiên nào — bác làm một bài kiểm tra hoặc luyện phản xạ là Nini lưu lại ở đây.";
+      e.textContent = "Chưa có phiên nào — bác làm một bài kiểm tra là Nini lưu lại ở đây.";
       box.appendChild(e); return;
     }
     sessions.forEach(function(s){
@@ -14578,18 +14399,16 @@ else document.addEventListener("DOMContentLoaded", init);
   var logBack = $("niniLogBack");
   if(logBack) logBack.addEventListener("click", function(){ showView("viewNini"); });
   var bnNiniBtn = $("bnNini");
-  if(bnNiniBtn) bnNiniBtn.addEventListener("click", function(){ openNini(false); });
+  if(bnNiniBtn) bnNiniBtn.addEventListener("click", function(){ openNini(); });
   renderNiniHistory();
   /* Lối vào từ trang chủ */
-  function openNini(focusReflex){
+  function openNini(){
     showView("viewNini");
     niniLevelText();
     renderNiniHistory();
-    if(focusReflex){ var p = $("niniReflexPanel"); if(p) p.scrollIntoView({behavior:"smooth", block:"start"}); }
-    else { var t = $("niniTestPanel"); if(t) t.scrollIntoView({behavior:"smooth", block:"start"}); }
+    var t = $("niniTestPanel"); if(t) t.scrollIntoView({behavior:"smooth", block:"start"});
   }
-  var g1 = $("niniGoTest"); if(g1) g1.addEventListener("click", function(){ openNini(false); });
-  var g2 = $("niniGoReflex"); if(g2) g2.addEventListener("click", function(){ openNini(true); });
+  var g1 = $("niniGoTest"); if(g1) g1.addEventListener("click", function(){ openNini(); });
   niniLevelText();
 })();
 </script>
