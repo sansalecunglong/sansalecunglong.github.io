@@ -2881,7 +2881,7 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
 #bottomNav #bnNini.on{outline:3px solid #7a1503;outline-offset:1px}
 </style>
 <style id="nini3-css-v63">
-/* V63 NINI GD2 — hội thoại đóng vai + hỏi đáp + sửa câu + cầu nối Muse */
+/* V63 NINI GD2 — hội thoại đóng vai + hỏi đáp + sửa câu */
 .nini3-chat{background:var(--surface);border:2px solid var(--border);border-radius:18px;padding:16px;min-height:120px}
 .nini3-line{margin:0 0 12px;line-height:1.55;font-size:18px}
 .nini3-line .who{font-weight:800}
@@ -2902,7 +2902,6 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
 .nini3-scen{display:flex;flex-direction:column;gap:10px;margin-top:12px}
 .nini3-scen .btn{min-height:56px;font-size:18px;border-radius:14px;width:100%;text-align:left;justify-content:flex-start}
 .nini3-scen .btn[disabled]{opacity:.55}
-#niniBridgeText{width:100%;min-height:130px;padding:12px;font-size:17px;border-radius:10px;border:2px solid #ccc;line-height:1.55}
 </style>
 </head>
 <body>
@@ -3682,7 +3681,7 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
     <div class="lesson-head txt-card">
       <button type="button" class="btn btn-ghost btn-sm" data-backhome>Quay lại trang chính</button>
       <h2>Trợ lý giáo viên Nini</h2>
-      <div class="lesson-goal">Nini chào bác! Ở đây có hai việc Nini giúp bác: làm bài kiểm tra soạn riêng theo sức học của bác, và luyện phản xạ — Nini hỏi, bác đáp ngay. Cứ thong thả, sai thì Nini đưa vào mục ôn lại, không có gì phải ngại. Giờ Nini còn giúp bác thêm ba việc nữa: <b>đóng vai hội thoại</b> theo đúng tình huống từng chương, <b>trả lời câu hỏi dễ</b> ngay trong trang, và <b>sửa câu tiếng Anh</b> bác tự viết — câu nào khó quá thì Nini soạn sẵn lệnh để bác hỏi Muse.</div>
+      <div class="lesson-goal">Nini chào bác! Ở đây có hai việc Nini giúp bác: làm bài kiểm tra soạn riêng theo sức học của bác, và luyện phản xạ — Nini hỏi, bác đáp ngay. Cứ thong thả, sai thì Nini đưa vào mục ôn lại, không có gì phải ngại. Giờ Nini còn giúp bác thêm ba việc nữa: <b>đóng vai hội thoại</b> theo đúng tình huống từng chương, <b>trả lời câu hỏi dễ</b> ngay trong trang, và <b>sửa câu tiếng Anh</b> bác tự viết.</div>
     </div>
     <div class="panel" id="niniTestPanel" style="margin-top:16px">
       <h3>Bài kiểm tra theo năng lực</h3>
@@ -3769,21 +3768,7 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
       </div>
       <div class="nini3-out" id="niniFixOut"></div>
     </div>
-    <div class="panel" id="niniBridgePanel" style="margin-top:16px">
-      <h3>Hỏi Muse những câu khó hơn</h3>
-      <p class="panel-sub">Việc cần suy nghĩ sâu hơn (trò chuyện tự do, sửa câu lạ) thì để Muse giúp. Nini soạn sẵn một “lệnh” có ghi rõ trình độ và bài bác đang học — bác chỉ cần bấm “Sao chép lệnh”, mở ứng dụng Muse và dán vào. Nini không tự gửi bất cứ thứ gì đi: bác không bấm sao chép và dán thì không có gì rời khỏi máy của bác cả.</p>
-      <div class="nini3-row">
-        <input type="text" id="niniBridgeQ" class="nini3-input" placeholder="Bác muốn hỏi Muse điều gì…" autocomplete="off">
-        <button type="button" class="btn btn-soft" id="niniBridgeMake">Soạn lệnh</button>
-      </div>
-      <div style="margin-top:12px">
-        <textarea id="niniBridgeText" readonly></textarea>
-      </div>
-      <div class="nini3-row">
-        <button type="button" class="btn btn-primary" id="niniBridgeCopy">Sao chép lệnh</button>
-      </div>
-      <p id="niniBridgeNote" style="font-weight:600"></p>
-    </div>
+    <!-- V64 BO CAU NOI: da go panel cau noi khoi viewNini -->
   </div>
 </div>
 
@@ -14557,10 +14542,10 @@ else document.addEventListener("DOMContentLoaded", init);
    (b) Hỏi đáp theo trình độ Pre-A1/A1 bằng bộ luật soạn sẵn,
        giải thích tiếng Việt, không vượt trình độ người học.
    (c) Sửa câu sai bằng bộ luật lỗi phổ biến của người Việt.
-       Luật không phủ được thì Nini nói rõ "chưa chắc" và gợi
-       ý cầu nối — TUYỆT ĐỐI không bịa bài sửa.
-   (d) Cầu nối "Lệnh gửi Muse": chỉ soạn văn bản + sao chép
-       khi người học bấm. Không tự gửi gì ra ngoài.
+       Luật không phủ được thì Nini nói rõ "chưa chắc" —
+       TUYỆT ĐỐI không bịa bài sửa.
+   V64 BO CAU NOI: da go phan cau noi (muc d cu) khoi trang
+       theo lenh anh 30/11 — nguoi hoc khong biet Muse.
    ============================================================ */
 (function(){
   "use strict";
@@ -14572,24 +14557,6 @@ else document.addEventListener("DOMContentLoaded", init);
     if(!state.nini || typeof state.nini !== "object") state.nini = { lastTest:null, reflex:[] };
     if(!Array.isArray(state.nini.rp)) state.nini.rp = [];
     return state.nini;
-  }
-  function doneCount(){ var n=0; LESSONS.forEach(function(L){ if(state.completed && state.completed[L.id]) n++; }); return n; }
-  function levelLabel(){
-    var d = doneCount();
-    if(d <= 0) return "Pre-A1 (mới bắt đầu, chưa học xong bài nào)";
-    if(d < 20) return "Pre-A1 (đã học xong " + d + "/60 bài)";
-    if(d < 50) return "gần A1 (đã học xong " + d + "/60 bài)";
-    return "A1 (đã học xong " + d + "/60 bài)";
-  }
-  function curLessonLabel(){
-    if(typeof currentLesson !== "undefined" && currentLesson){
-      return "Chương " + currentLesson.ch + " · Bài " + currentLesson.n + " — " + currentLesson.title;
-    }
-    var next = null, last = null;
-    LESSONS.forEach(function(L){ if(state.completed && state.completed[L.id]) last = L; else if(!next) next = L; });
-    if(next) return "sắp học Chương " + next.ch + " · Bài " + next.n + " — " + next.title;
-    if(last) return "vừa học xong Chương " + last.ch + " · Bài " + last.n + " — " + last.title;
-    return "chưa bắt đầu bài nào";
   }
   function speak3(text){
     try{
@@ -14854,9 +14821,7 @@ else document.addEventListener("DOMContentLoaded", init);
     var hit = niniAnswer(v);
     if(hit){ qaShow("<b>Nini trả lời:</b> " + esc(hit.a)); }
     else {
-      qaShow("<span class=\"warn\">Câu này ngoài những gì Nini đã học để trả lời ngay.</span> Phần này Nini chưa chắc nên không trả lời bừa. Bác bấm nút dưới đây, Nini soạn sẵn lệnh hỏi Muse cho bác — Muse là trợ lý mạnh hơn, bác dán lệnh vào ứng dụng Muse là hỏi được. <div class=\"nini3-row\"><button type=\"button\" class=\"btn btn-primary\" id=\"niniQaBridge\">Hỏi Muse câu này</button></div>");
-      var bb = $("niniQaBridge");
-      if(bb) bb.addEventListener("click", function(){ bridgeFill(v); });
+      qaShow("<span class=\"warn\">Câu này ngoài những gì Nini đã học để trả lời ngay.</span> Phần này Nini chưa chắc, bác thử hỏi lại bằng câu đơn giản hơn nhé.");
     }
   }
   var qaBtn = $("niniQaAsk"); if(qaBtn) qaBtn.addEventListener("click", qaAsk);
@@ -15003,7 +14968,7 @@ else document.addEventListener("DOMContentLoaded", init);
     if(allKnown){
       return { status:"ok", fixed:s, explains:["Nini đọc kỹ rồi — trong những lỗi Nini biết kiểm tra (số nhiều, mạo từ, thì, thiếu “be”, giới từ, trật tự từ), Nini không thấy lỗi nào. Bác viết tốt lắm!"] };
     }
-    return { status:"unsure", fixed:null, explains:["Câu này dài hoặc có từ ngoài những bài Nini đã học, nên phần này Nini chưa chắc. Nini không sửa bừa — bác bấm nút “Hỏi Muse câu này” ở dưới, Nini soạn sẵn lệnh cho bác."] };
+    return { status:"unsure", fixed:null, explains:["Câu này dài hoặc có từ ngoài những bài Nini đã học, nên phần này Nini chưa chắc. Nini không sửa bừa — bác thử viết lại bằng câu ngắn và đơn giản hơn nhé."] };
   }
   window.__niniFix = niniFixSentence;
   function fixRun(){
@@ -15015,36 +14980,13 @@ else document.addEventListener("DOMContentLoaded", init);
     } else if(r.status === "ok"){
       o.innerHTML = "<div class=\"fix-en\">“" + esc(r.fixed) + "”</div>" + r.explains.map(function(e){ return "<div>• " + esc(e) + "</div>"; }).join("");
     } else {
-      o.innerHTML = "<span class=\"warn\">" + esc(r.explains[0]) + "</span>" + (v ? " <div class=\"nini3-row\"><button type=\"button\" class=\"btn btn-primary\" id=\"niniFixBridge\">Hỏi Muse câu này</button></div>" : "");
-      var bb = $("niniFixBridge");
-      if(bb) bb.addEventListener("click", function(){ bridgeFill("Hãy sửa câu tiếng Anh này và giải thích bằng tiếng Việt thật dễ hiểu: “" + v + "”"); });
+      o.innerHTML = "<span class=\"warn\">" + esc(r.explains[0]) + "</span>";
     }
     o.classList.add("show");
   }
   var fixBtn = $("niniFixBtn"); if(fixBtn) fixBtn.addEventListener("click", fixRun);
   var fixInp = $("niniFixText"); if(fixInp) fixInp.addEventListener("keydown", function(e){ if(e.key === "Enter") fixRun(); });
 
-  /* ================= (d) CẦU NỐI "LỆNH GỬI CLAUDE" ================= */
-  function bridgeCompose(q){
-    var qq = (q || "").trim() || "(bác gõ câu muốn hỏi vào ô phía trên rồi bấm Soạn lệnh)";
-    return "Tôi đang học tiếng Anh trên trang “Học Tiếng Anh Cho Người Mới Bắt Đầu”. Trình độ của tôi: " + levelLabel() + ". Bài tôi đang học: " + curLessonLabel() + ". Tôi là người lớn tuổi mới học lại tiếng Anh, hãy trả lời bằng tiếng Việt thật dễ hiểu, chậm rãi, chỉ dùng tiếng Anh ở trình độ Pre-A1/A1 và cho ví dụ ngắn. Câu tôi muốn hỏi: " + qq;
-  }
-  function bridgeFill(q){
-    var inp = $("niniBridgeQ"); if(inp) inp.value = q || "";
-    var t = $("niniBridgeText"); if(t) t.value = bridgeCompose(q);
-    var p = $("niniBridgePanel"); if(p) p.scrollIntoView({behavior:"smooth", block:"start"});
-    var n = $("niniBridgeNote"); if(n) n.textContent = "Nini đã soạn sẵn lệnh ở ô trên. Bác bấm “Sao chép lệnh” rồi dán vào ứng dụng Muse để hỏi.";
-  }
-  window.__niniBridgeCompose = bridgeCompose;
-  var mkBtn = $("niniBridgeMake"); if(mkBtn) mkBtn.addEventListener("click", function(){ bridgeFill(($("niniBridgeQ").value || "").trim()); });
-  var cpBtn = $("niniBridgeCopy"); if(cpBtn) cpBtn.addEventListener("click", function(){
-    var t = $("niniBridgeText"); if(!t) return;
-    if(!t.value) bridgeFill(($("niniBridgeQ").value || "").trim());
-    function done(){ var n = $("niniBridgeNote"); if(n) n.textContent = "Đã sao chép lệnh. Bác mở ứng dụng Muse, dán vào khung trò chuyện và gửi là hỏi được. Nini không tự gửi gì đi đâu ạ."; }
-    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t.value).then(done, function(){ t.select(); try{ document.execCommand("copy"); }catch(e){} done(); }); }
-    else { t.select(); try{ document.execCommand("copy"); }catch(e){} done(); }
-  });
-  var bt = $("niniBridgeText"); if(bt) bt.value = bridgeCompose("");
 })();
 </script>
 <script>
