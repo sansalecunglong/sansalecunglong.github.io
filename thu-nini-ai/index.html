@@ -44,8 +44,8 @@
     <h2>📊 Số đo thật</h2>
     <div class="kv"><span>Engine</span><b>Candle (Rust → WebAssembly) — engine Rust thật</b></div>
     <div class="kv"><span>Dung lượng engine WASM</span><b id="mWasm">—</b></div>
-    <div class="kv"><span>Model</span><b>Qwen2.5-0.5B-Instruct (GGUF Q4_K_M)</b></div>
-    <div class="kv"><span>Dung lượng model</span><b>491,4 MB — tải stream từ Hugging Face khi mở trang (không host trên GitHub)</b></div>
+    <div class="kv"><span>Model</span><b>Qwen2.5-1.5B-Instruct (GGUF Q4_K_M)</b></div>
+    <div class="kv"><span>Dung lượng model</span><b>1.117,3 MB — tải stream từ Hugging Face khi mở trang (không host trên GitHub)</b></div>
     <div class="kv"><span>Trạng thái</span><b id="mStatus">Chưa nạp</b></div>
     <div class="kv"><span>Đã tải về</span><b id="mDown">0 MB</b></div>
     <div class="kv"><span>Thời gian nạp model</span><b id="mLoad">—</b></div>
@@ -54,9 +54,9 @@
     <div class="kv"><span>Luồng giao diện</span><b>Sinh chữ chạy trong Web Worker — trang không bị đơ</b></div>
     <progress id="prog" value="0" max="100" style="display:none"></progress>
     <div style="height:10px"></div>
-    <button class="primary" id="loadBtn">⬇️ Nạp model (tải ~491 MB — chỉ lần đầu)</button>
+    <button class="primary" id="loadBtn">⬇️ Nạp model (tải ~1.117 MB — chỉ lần đầu)</button>
     <button class="secondary" id="runCasesBtn" disabled>▶️ Chạy 5 ca đo mẫu</button>
-    <p class="note">Bản này dùng đúng engine <b>Candle viết bằng Rust</b> biên dịch sang WebAssembly (khác bản đo trước dùng Transformers.js). Model là Qwen2.5-0.5B-Instruct — model <i>không</i> có phần suy luận ẩn (không reasoning) nên không bị kẹt như Qwen3 ở lượt trước. Mỗi câu trả lời giới hạn tối đa 120 token.</p>
+    <p class="note">Bản này dùng đúng engine <b>Candle viết bằng Rust</b> biên dịch sang WebAssembly (khác bản đo trước dùng Transformers.js). Model là Qwen2.5-1.5B-Instruct (bản lớn gấp 3 lần bản 0.5B ở lượt đo trước) — model <i>không</i> có phần suy luận ẩn (không reasoning) nên không bị kẹt như Qwen3 ở lượt trước. Mỗi câu trả lời giới hạn tối đa 120 token.</p>
   </div>
 
   <div class="card">
@@ -75,8 +75,8 @@
 </div>
 
 <script type="module">
-const MODEL_URL = 'https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/qwen2.5-0.5b-instruct-q4_k_m.gguf';
-const MODEL_BYTES = 491400032; // đo từ Hugging Face API
+const MODEL_URL = 'https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/main/qwen2.5-1.5b-instruct-q4_k_m.gguf';
+const MODEL_BYTES = 1117320736; // đo từ Hugging Face API (X-Linked-Size)
 const TOKENIZER_URL = './tokenizer.json';
 const MAX_TOKENS = 120;
 const SYSTEM = `You are Nini, a kind friend and English tutor for a Vietnamese beginner. The learner's English is level A1.
