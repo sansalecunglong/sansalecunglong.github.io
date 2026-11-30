@@ -1,4 +1,4 @@
-// Nini AI worker — Candle (Rust -> WebAssembly), Qwen2.5-0.5B-Instruct GGUF Q4_K_M.
+// Nini AI worker — Candle (Rust -> WebAssembly), Qwen2.5-1.5B-Instruct GGUF Q4_K_M.
 // Generation runs entirely inside this Web Worker so the page UI never freezes.
 import init, { Model } from './pkg/candle_wasm_example_nini_qwen2.js';
 
