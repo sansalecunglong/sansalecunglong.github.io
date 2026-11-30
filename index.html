@@ -862,7 +862,7 @@ const CONFIG = {
 };
 
 /* === AUTO-DATA-START: khu vực Muse tự cập nhật định kỳ — chỉ sửa trong 2 mốc này === */
-const PAGE_UPDATED = "30/11/2026";   // ← ngày cập nhật dữ liệu gần nhất
+const PAGE_UPDATED = "01/12/2026";   // ← ngày cập nhật dữ liệu gần nhất
 /* API dữ liệu sản phẩm Shopee qua RapidAPI (Long duyệt tối 26/10/2026):
    khóa do Long đăng ký gói miễn phí rồi gắn vào đây; để trống = tính năng tự tra tắt. */
 const RAPIDAPI_KEY = ""; /* TAM TAT 26/10/2026: goi free API v2 chi 5 luot/thang da het; cho Long quyet dinh nang goi hay doi nguon khac */
@@ -873,8 +873,8 @@ const RAPIDAPI_HOST = "shopee-product-scraper2.p.rapidapi.com";
    TUYỆT ĐỐI không ghi mã chữ cụ thể chưa lên sóng. */
 const UPCOMING = [
   { icon: "👑", when: "Mỗi ngày", title: "Shopee VIP & Voucher Xtra back lượt", desc: "Nhả lại theo các khung 0H • 9H • 12H • 15H • 18H • 20H — canh đúng khung giờ, vào app Shopee bấm Lưu ở banner tương ứng." },
-  { icon: "🖤", when: "27/11 — 30/11", title: "27.11 Siêu Sale Black Friday", desc: "Đợt sale Black Friday của Shopee đang diễn ra 25–30/11: mã toàn sàn và deal ngành hàng mở theo khung 0H • 9H • 12H • 15H • 18H • 20H — canh vào app Shopee lưu mã." },
   { icon: "🎄", when: "12/12", title: "Siêu sale 12/12 — sale đôi cuối năm", desc: "Đợt sale đôi cuối năm của Shopee ngày 12/12: mã toàn sàn và deal ngành hàng mở theo khung 0H • 9H • 12H • 15H • 18H • 20H — canh vào app Shopee lưu mã từ đầu ngày." },
+  { icon: "💰", when: "25/12", title: "Sale ngày lương 25/12", desc: "Đợt sale ngày lương cuối năm của Shopee ngày 25/12: mã toàn sàn và deal ngành hàng mở theo khung 0H • 9H • 12H • 15H • 18H • 20H — canh vào app Shopee lưu mã từ đầu ngày." },
 ];
 
 /* Sản phẩm hot — 10 món đầu là BẢNG XẾP HẠNG, xếp theo độ BÁN CHẠY trên Shopee (sản phẩm xu hướng / lượt bán tăng / ngành dẫn đầu), các món sau là hot bổ sung; tuyển chọn mức giá rẻ nhất + ưu tiên shop đánh giá 4.5★+;
@@ -884,20 +884,20 @@ const UPCOMING = [
    mỗi mã phải có mặt trên nguồn tổng hợp (ANM tra mã / noti.sale) trong cửa sổ
    còn hiệu lực; TUYỆT ĐỐI không bịa mã, không bịa số lượt còn. Job nền mỗi giờ
    rà lại: mã nào nguồn không còn liệt kê hoặc đã hết hạn thì gỡ. */
-const VOUCHER_UPDATED = "04:48 30/11/2026";
+const VOUCHER_UPDATED = "05:17 01/12/2026";
 const VOUCHERS = [
-  { code: "2711SWALL4500K", off: "Giảm 23% tối đa 4500K", cond: "Đơn từ 5000K", fam: "Toàn sàn Shopee", exp: "Hết hạn 30/11/2026", chk: "ANM, 04:48 30/11" },
-  { code: "161911SWALL3000K4", off: "Giảm 18% tối đa 3500K", cond: "Đơn từ 5000K", fam: "Toàn sàn Shopee", exp: "Hết hạn 30/11/2026", chk: "ANM, 04:48 30/11" },
-  { code: "SVIPDDVMU3011M0C1000", off: "Giảm 25% tối đa 2500K", cond: "Đơn từ 1000K", fam: "Toàn sàn Shopee", exp: "Hết hạn 30/11/2026", chk: "ANM, 04:48 30/11" },
-  { code: "ELPN2TB", off: "Giảm 25% tối đa 2000K", cond: "Đơn từ 0K", fam: "Toàn sàn Shopee", exp: "Hết hạn 30/11/2026", chk: "ANM, 04:48 30/11" },
-  { code: "23011ELHA100K1", off: "Giảm 25% tối đa 1300K", cond: "Đơn từ 3000K", fam: "Toàn sàn Shopee", exp: "Hết hạn 30/11/2026", chk: "ANM, 04:48 30/11" },
-  { code: "SVIPDDVP111M200C1000", off: "Giảm 25% tối đa 1000K", cond: "Đơn từ 200K", fam: "Toàn sàn Shopee", exp: "Hết hạn 30/11/2026", chk: "ANM, 04:48 30/11" },
-  { code: "3011SWALL1000K", off: "Giảm 21% tối đa 1000K", cond: "Đơn từ 3000K", fam: "Toàn sàn Shopee", exp: "Hết hạn 30/11/2026", chk: "ANM, 04:48 30/11" },
-  { code: "ELPN500B", off: "Giảm 25% tối đa 500K", cond: "Đơn từ 0K", fam: "Toàn sàn Shopee", exp: "Hết hạn 30/11/2026", chk: "ANM, 04:48 30/11" },
-  { code: "126STYLE650FF4", off: "Giảm 26% tối đa 400K", cond: "Đơn từ 650K", fam: "Thời Trang", exp: "Hết hạn 30/11/2026", chk: "ANM, 04:48 30/11" },
-  { code: "VIDEO-1543205259087872", off: "Giảm 25% tối đa 350K", cond: "Đơn từ 100K", fam: "Shopee Video — Shopee Debut", exp: "Hết hạn 30/11/2026", chk: "ANM, 04:48 30/11" },
-  { code: "VIDEO-1546205117321216", off: "Giảm 25% tối đa 200K", cond: "Đơn từ 100K", fam: "Shopee Video — KOL x First To Launch", exp: "Hết hạn 30/11/2026", chk: "ANM, 04:48 30/11" },
-  { code: "VIDEO-1541813832814592", off: "Giảm 20% tối đa 1200K", cond: "Đơn từ 1200K", fam: "Shopee Video — Hàng Quốc Tế", exp: "Hết hạn 30/11/2026", chk: "ANM, 04:48 30/11" }
+  { code: "SVIPDDVKH112M1C12000", off: "Giảm 25% tối đa 12000K", cond: "Đơn từ 1000K", fam: "Toàn sàn Shopee", exp: "Hết hạn 12/12/2026", chk: "ANM, 05:17 01/12" },
+  { code: "112SWALL4500K1", off: "Giảm 21% tối đa 4500K", cond: "Đơn từ 10000K", fam: "Toàn sàn Shopee", exp: "Hết hạn 01/12/2026", chk: "ANM, 05:17 01/12" },
+  { code: "112VCX4500K2", off: "Giảm 18% tối đa 4500K", cond: "Đơn từ 10000K", fam: "Toàn sàn Shopee", exp: "Hết hạn 01/12/2026", chk: "ANM, 05:17 01/12" },
+  { code: "112SWALL3800K", off: "Giảm 23% tối đa 3800K", cond: "Đơn từ 3000K", fam: "Toàn sàn Shopee", exp: "Hết hạn 01/12/2026", chk: "ANM, 05:17 01/12" },
+  { code: "112SWALL3500K2", off: "Giảm 21% tối đa 3500K", cond: "Đơn từ 5000K", fam: "Toàn sàn Shopee", exp: "Hết hạn 01/12/2026", chk: "ANM, 05:17 01/12" },
+  { code: "112SWALL3500K1", off: "Giảm 19% tối đa 3500K", cond: "Đơn từ 5000K", fam: "Toàn sàn Shopee", exp: "Hết hạn 01/12/2026", chk: "ANM, 05:17 01/12" },
+  { code: "ELPN2TC", off: "Giảm 30% tối đa 2000K", cond: "Đơn từ 0K", fam: "Toàn sàn Shopee", exp: "Hết hạn 31/12/2026", chk: "ANM, 05:17 01/12" },
+  { code: "SVIPD0112M2000C2000A", off: "Giảm 22% tối đa 2000K", cond: "Đơn từ 1000K", fam: "Toàn sàn Shopee", exp: "Hết hạn 01/12/2026", chk: "ANM, 05:17 01/12" },
+  { code: "NSKUDEC2", off: "Giảm 25% tối đa 1000K", cond: "Đơn từ 250K", fam: "Toàn sàn Shopee", exp: "Hết hạn 31/12/2026", chk: "ANM, 05:17 01/12" },
+  { code: "ELPN500C", off: "Giảm 30% tối đa 500K", cond: "Đơn từ 0K", fam: "Toàn sàn Shopee", exp: "Hết hạn 31/12/2026", chk: "ANM, 05:17 01/12" },
+  { code: "VIDEO-1562928673099776", off: "Giảm 20% tối đa 1200K", cond: "Đơn từ 1200K", fam: "Shopee Video — Hàng Quốc Tế", exp: "Hết hạn 31/12/2026", chk: "ANM, 05:17 01/12" },
+  { code: "VIDEO-1562928664186880", off: "Giảm 20% tối đa 700K", cond: "Đơn từ 850K", fam: "Shopee Video — Hàng Quốc Tế", exp: "Hết hạn 31/12/2026", chk: "ANM, 05:17 01/12" }
 ];
 
 const PRODUCTS = [
