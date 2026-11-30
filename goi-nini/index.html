@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gọi Nini — Trò chuyện tiếng Anh</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(160deg, #0B2A5B 0%, #2563EB 100%);
+    min-height: 100vh; color: #16110d;
+    display: flex; justify-content: center; padding: 16px;
+  }
+  .khung { width: 100%; max-width: 560px; }
+  h1 { color: #fff; font-size: 26px; text-align: center; margin: 10px 0 4px; }
+  .phu { color: #cfe1ff; text-align: center; font-size: 17px; margin-bottom: 18px; }
+
+  /* Màn hình gọi */
+  .man-goi {
+    background: #fff; border-radius: 24px; padding: 26px 20px 22px;
+    text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,.25);
+  }
+  .avatar {
+    width: 120px; height: 120px; border-radius: 50%; margin: 0 auto 12px;
+    background: linear-gradient(145deg, #ffb03a, #ff6a2b);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 44px; font-weight: 800; color: #fff;
+    border: 5px solid #ffe3c2;
+  }
+  .avatar.dang-noi { animation: nhip 1s infinite alternate; }
+  @keyframes nhip { from { transform: scale(1); } to { transform: scale(1.06); } }
+  .ten { font-size: 24px; font-weight: 700; }
+  .trang-thai { font-size: 18px; color: #555; min-height: 26px; margin: 6px 0 14px; }
+  .nut-goi, .nut-cup {
+    border: none; cursor: pointer; width: 100%; min-height: 64px;
+    border-radius: 999px; font-size: 22px; font-weight: 700; color: #fff;
+  }
+  .nut-goi { background: #22a06b; }
+  .nut-cup { background: #d64541; }
+  .nut-goi:active, .nut-cup:active { transform: scale(.98); }
+
+  /* Vùng hội thoại */
+  .hoi-thoai { margin-top: 16px; display: none; }
+  .bong {
+    background: #fff; border-radius: 18px; padding: 14px 16px; margin-bottom: 10px;
+    font-size: 19px; line-height: 1.5; text-align: left;
+    box-shadow: 0 3px 10px rgba(0,0,0,.12); white-space: pre-wrap; word-break: break-word;
+  }
+  .bong.nini { border-left: 6px solid #ff6a2b; }
+  .bong.bac { border-left: 6px solid #2563EB; background: #eef4ff; }
+  .bong .nhan { display: block; font-size: 14px; font-weight: 700; color: #888; margin-bottom: 4px; }
+
+  /* Vùng nhập */
+  .vung-nhap { display: none; margin-top: 6px; }
+  .nut-mic {
+    border: none; cursor: pointer; width: 100%; min-height: 64px; border-radius: 999px;
+    background: #2563EB; color: #fff; font-size: 22px; font-weight: 700; margin-bottom: 10px;
+  }
+  .nut-mic.dang-nghe { background: #d64541; }
+  .hang-go { display: flex; gap: 8px; }
+  .hang-go input {
+    flex: 1; min-height: 56px; border-radius: 14px; border: 2px solid #c9d6f2;
+    padding: 0 14px; font-size: 19px; min-width: 0;
+  }
+  .hang-go button {
+    border: none; cursor: pointer; min-height: 56px; padding: 0 22px;
+    border-radius: 14px; background: #ffb03a; font-size: 19px; font-weight: 700; color: #4a2c00;
+  }
+
+  /* Thẻ tổng kết */
+  .tong-ket {
+    display: none; background: #fff8ec; border: 2px solid #ffb03a; border-radius: 20px;
+    padding: 20px; margin-top: 16px; text-align: left; font-size: 19px; line-height: 1.55;
+  }
+  .tong-ket h2 { font-size: 23px; margin-bottom: 8px; }
+  .tong-ket .diem { font-size: 30px; font-weight: 800; color: #ff6a2b; }
+  .tong-ket ul { margin: 6px 0 6px 22px; }
+  .thong-bao {
+    display: none; background: #fff3f3; border: 2px solid #d64541; color: #8c1f1a;
+    border-radius: 16px; padding: 14px 16px; margin-top: 14px; font-size: 18px; text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="khung">
+  <h1>📞 Gọi Nini</h1>
+  <p class="phu">Nói chuyện tiếng Anh thoải mái — Nini nghe, sửa nhẹ và trò chuyện cùng bác.</p>
+
+  <div class="man-goi">
+    <div class="avatar" id="avatar">Nini</div>
+    <div class="ten">Cô Nini</div>
+    <div class="trang-thai" id="trangThai">Bấm nút Gọi để bắt đầu nhé.</div>
+    <button class="nut-goi" id="nutGoi">📞 Gọi Nini</button>
+    <button class="nut-cup" id="nutCup" style="display:none">📴 Cúp máy — Xem tổng kết</button>
+  </div>
+
+  <div class="hoi-thoai" id="hoiThoai"></div>
+
+  <div class="vung-nhap" id="vungNhap">
+    <button class="nut-mic" id="nutMic">🎤 Bấm để nói</button>
+    <div class="hang-go">
+      <input id="oGo" type="text" placeholder="Hoặc gõ câu tiếng Anh vào đây…" autocomplete="off">
+      <button id="nutGui">Gửi</button>
+    </div>
+  </div>
+
+  <div class="thong-bao" id="thongBao"></div>
+
+  <div class="tong-ket" id="tongKet">
+    <h2>🌟 Tổng kết buổi nói chuyện</h2>
+    <div>Điểm hôm nay: <span class="diem" id="tkDiem">–</span>/10</div>
+    <p id="tkNhanXet" style="margin-top:8px"></p>
+    <p style="margin-top:10px"><strong>Lỗi hay gặp:</strong></p>
+    <ul id="tkLoi"></ul>
+    <p style="margin-top:8px"><strong>Bài tập đề xuất:</strong> <span id="tkBaiTap"></span></p>
+  </div>
+</div>
+
+<script>
+'use strict';
+/* ============================================================
+   CẤU HÌNH — sau khi deploy proxy Apps Script xong, thay địa chỉ
+   dưới đây bằng URL /exec thật (Muse sẽ điền giúp).
+   Trang này KHÔNG chứa khóa API — khóa nằm trong Apps Script.
+   ============================================================ */
+var PROXY_URL = 'DIEN_URL_PROXY_SAU_KHI_DEPLOY';
+
+var loi = [];            // lịch sử hội thoại: {role:'user'|'assistant', content}
+var dangGoi = false;
+var dangCho = false;
+var deviceId = layDeviceId();
+
+function layDeviceId() {
+  var id = null;
+  try { id = localStorage.getItem('goi-nini-device'); } catch (e) {}
+  if (!id) {
+    id = 'dt-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
+    try { localStorage.setItem('goi-nini-device', id); } catch (e) {}
+  }
+  return id;
+}
+
+var $ = function (id) { return document.getElementById(id); };
+
+function datTrangThai(text) { $('trangThai').textContent = text; }
+
+function themBong(nguoi, text) {
+  var hop = $('hoiThoai');
+  hop.style.display = 'block';
+  var d = document.createElement('div');
+  d.className = 'bong ' + (nguoi === 'nini' ? 'nini' : 'bac');
+  var nhan = document.createElement('span');
+  nhan.className = 'nhan';
+  nhan.textContent = (nguoi === 'nini') ? 'CÔ NINI' : 'BÁC';
+  d.appendChild(nhan);
+  d.appendChild(document.createTextNode(text));
+  hop.appendChild(d);
+  d.scrollIntoView({ behavior: 'smooth', block: 'end' });
+}
+
+function docTo(text) {
+  try {
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    // Chỉ đọc phần tiếng Anh (bỏ dòng 🇻🇳)
+    var phanAnh = text.split('\n').filter(function (dong) {
+      return dong.indexOf('🇻🇳') !== 0;
+    }).join(' ');
+    var u = new SpeechSynthesisUtterance(phanAnh);
+    u.lang = 'en-US';
+    u.rate = 0.95;
+    var av = $('avatar');
+    u.onstart = function () { av.classList.add('dang-noi'); };
+    u.onend = function () { av.classList.remove('dang-noi'); };
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
+
+function baoLoiMem(text) {
+  var tb = $('thongBao');
+  tb.textContent = text;
+  tb.style.display = 'block';
+  setTimeout(function () { tb.style.display = 'none'; }, 6000);
+}
+
+function goiProxy(mode, callback) {
+  if (PROXY_URL.indexOf('http') !== 0) {
+    baoLoiMem('Trang thử chưa nối với cô Nini. Bác báo lại cho người quản trang nhé.');
+    callback(null);
+    return;
+  }
+  fetch(PROXY_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ deviceId: deviceId, mode: mode, messages: loi })
+  })
+    .then(function (r) { return r.json(); })
+    .then(function (data) {
+      if (data && data.error === 'daily_limit') {
+        baoLoiMem('Hôm nay bác đã nói chuyện với cô Nini nhiều rồi. Mai bác quay lại nhé!');
+        callback(null);
+        return;
+      }
+      if (data && data.error) {
+        baoLoiMem('Cô Nini đang bận, bác thử lại sau ít phút nhé.');
+        callback(null);
+        return;
+      }
+      callback(data);
+    })
+    .catch(function () {
+      baoLoiMem('Cô Nini đang bận, bác thử lại sau ít phút nhé.');
+      callback(null);
+    });
+}
+
+function guiCau(text) {
+  text = (text || '').trim();
+  if (!text || !dangGoi || dangCho) return;
+  themBong('bac', text);
+  loi.push({ role: 'user', content: text });
+  dangCho = true;
+  datTrangThai('Cô Nini đang nghe…');
+  goiProxy('chat', function (data) {
+    dangCho = false;
+    if (data && data.reply) {
+      loi.push({ role: 'assistant', content: data.reply });
+      themBong('nini', data.reply);
+      docTo(data.reply);
+      datTrangThai('Tới lượt bác nói nhé.');
+    } else {
+      datTrangThai('Bác bấm mic nói lại nhé.');
+    }
+  });
+}
+
+/* ---------- Bắt đầu / kết thúc cuộc gọi ---------- */
+
+$('nutGoi').addEventListener('click', function () {
+  dangGoi = true;
+  loi = [];
+  $('hoiThoai').innerHTML = '';
+  $('tongKet').style.display = 'none';
+  $('nutGoi').style.display = 'none';
+  $('nutCup').style.display = 'block';
+  $('vungNhap').style.display = 'block';
+  var chao = 'Hello! I am Nini. Nice to talk with you. What is your name?';
+  loi.push({ role: 'assistant', content: chao });
+  themBong('nini', chao);
+  docTo(chao);
+  datTrangThai('Tới lượt bác nói nhé.');
+});
+
+$('nutCup').addEventListener('click', function () {
+  dangGoi = false;
+  try { window.speechSynthesis.cancel(); } catch (e) {}
+  $('nutCup').style.display = 'none';
+  $('vungNhap').style.display = 'none';
+  $('nutGoi').style.display = 'block';
+  datTrangThai('Cô Nini đang xem lại buổi nói chuyện…');
+  if (loi.length < 3) {
+    datTrangThai('Buổi nói chuyện hơi ngắn. Lần sau bác nói thêm vài câu nhé!');
+    return;
+  }
+  goiProxy('assess', function (data) {
+    if (data && data.assess) {
+      var a = data.assess;
+      $('tkDiem').textContent = a.diem;
+      $('tkNhanXet').textContent = a.nhanXet || '';
+      var ul = $('tkLoi');
+      ul.innerHTML = '';
+      (a.loiHayGap || []).forEach(function (muc) {
+        var li = document.createElement('li');
+        li.textContent = muc;
+        ul.appendChild(li);
+      });
+      $('tkBaiTap').textContent = a.baiTapDeXuat || '';
+      $('tongKet').style.display = 'block';
+      $('tongKet').scrollIntoView({ behavior: 'smooth' });
+      datTrangThai('Đây là tổng kết của bác hôm nay.');
+    } else {
+      datTrangThai('Chưa xem được tổng kết. Bác thử gọi lại lần sau nhé.');
+    }
+  });
+});
+
+/* ---------- Nhập bằng chữ ---------- */
+
+$('nutGui').addEventListener('click', function () {
+  var v = $('oGo').value;
+  $('oGo').value = '';
+  guiCau(v);
+});
+$('oGo').addEventListener('keydown', function (e) {
+  if (e.key === 'Enter') $('nutGui').click();
+});
+
+/* ---------- Nói bằng mic ---------- */
+
+var nhanGiong = null;
+var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (SR) {
+  nhanGiong = new SR();
+  nhanGiong.lang = 'en-US';
+  nhanGiong.interimResults = false;
+  nhanGiong.maxAlternatives = 1;
+  nhanGiong.onresult = function (ev) {
+    var text = ev.results[0][0].transcript || '';
+    $('nutMic').classList.remove('dang-nghe');
+    $('nutMic').textContent = '🎤 Bấm để nói';
+    guiCau(text);
+  };
+  nhanGiong.onerror = function () {
+    $('nutMic').classList.remove('dang-nghe');
+    $('nutMic').textContent = '🎤 Bấm để nói';
+    baoLoiMem('Chưa nghe rõ. Bác nói lại gần mic hơn, hoặc gõ chữ vào ô bên dưới nhé.');
+  };
+  nhanGiong.onend = function () {
+    $('nutMic').classList.remove('dang-nghe');
+    $('nutMic').textContent = '🎤 Bấm để nói';
+  };
+} else {
+  $('nutMic').textContent = '🎤 Máy này không có nhận giọng — bác gõ chữ nhé';
+  $('nutMic').disabled = true;
+}
+$('nutMic').addEventListener('click', function () {
+  if (!nhanGiong || !dangGoi || dangCho) return;
+  try {
+    $('nutMic').classList.add('dang-nghe');
+    $('nutMic').textContent = '🔴 Đang nghe… bác nói đi';
+    nhanGiong.start();
+  } catch (e) {}
+});
+</script>
+</body>
+</html>
