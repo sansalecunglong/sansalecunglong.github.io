@@ -2928,6 +2928,74 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
 .nc-summary ul{margin:6px 0 6px 22px}
 .nc-note{display:none;background:#fff3f3;border:2px solid #d64541;color:#8c1f1a;border-radius:16px;padding:14px 16px;margin-top:14px;font-size:18px;text-align:center}
 </style>
+
+<style>
+/* ============================================================
+   V68 BANG VANG MAU 1 — Bảng Vàng Vinh Danh (mẫu "Bục vàng" đã duyệt 02/12)
+   Thẻ vàng lớn ở Trang chủ (ngay dưới lời chào) + màn Bảng Vàng riêng:
+   bục 1-2-3 vàng/bạc/đồng + danh sách từ hạng 4. Desktop >=1024px:
+   bục dàn ngang lớn + danh sách dạng bảng rộng nhiều cột.
+   ============================================================ */
+.bv-card{display:flex;flex-wrap:wrap;align-items:center;gap:14px;width:100%;box-sizing:border-box;text-align:left;font:inherit;cursor:pointer;background:linear-gradient(135deg,#FFE066 0%,#FFB800 55%,#F59E0B 100%);border:2px solid #FFF3C4;border-radius:24px;padding:20px;box-shadow:0 10px 24px rgba(0,0,0,.28)}
+.bv-card-ic{font-size:52px;line-height:1}
+.bv-card-main{flex:1;min-width:200px;display:flex;flex-direction:column}
+.bv-card-title{font-size:25px;font-weight:900;color:#5C3800;line-height:1.15}
+.bv-card-sub{font-size:16.5px;font-weight:700;color:#7A4A00;margin-top:4px}
+.bv-card-leader{font-size:17px;font-weight:800;color:#5C3800;margin-top:6px}
+.bv-card-cta{flex-basis:100%;background:#0B2A5B;color:#fff;font-size:19px;font-weight:800;text-align:center;padding:14px;border-radius:999px}
+.bv-card:active{transform:scale(.99)}
+.bv-pod{display:flex;gap:10px;align-items:flex-end;background:#fff;border-radius:20px;padding:16px 14px 0;box-shadow:0 3px 12px rgba(11,42,91,.10)}
+.bv-slot{flex:1;text-align:center;min-width:0}
+.bv-medal{font-size:34px}
+.bv-ava{width:56px;height:56px;margin:2px auto;border-radius:50%;background:#2563EB;color:#fff;font-size:24px;font-weight:900;display:flex;align-items:center;justify-content:center;border:3px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.2)}
+.bv-ava-empty{background:#B9CDEE;color:#5B7BA5}
+.bv-slot.me .bv-ava{box-shadow:0 0 0 3px #FFB800,0 3px 8px rgba(0,0,0,.2)}
+.bv-nm{font-size:16.5px;font-weight:800;color:#12283F;line-height:1.2;margin-top:4px;overflow-wrap:break-word}
+.bv-nm-empty{color:#5B7BA5}
+.bv-un{font-size:13.5px;color:#5B7BA5;font-weight:700;overflow-wrap:break-word}
+.bv-pt{font-size:17px;font-weight:900;color:#B45309}
+.bv-col{border-radius:12px 12px 0 0;margin-top:6px;display:flex;align-items:flex-start;justify-content:center;padding-top:8px;font-size:26px;font-weight:900;color:rgba(0,0,0,.45)}
+.bv-col-1{height:118px;background:linear-gradient(180deg,#FFE066,#FFB800)}
+.bv-col-2{height:88px;background:linear-gradient(180deg,#F1F5F9,#C7D2DE)}
+.bv-col-3{height:66px;background:linear-gradient(180deg,#F5C08A,#D98E4A)}
+.bv-msg{background:#fff;border-radius:16px;padding:18px;margin-top:12px;box-shadow:0 2px 8px rgba(11,42,91,.07);font-size:18px;font-weight:700;color:#0B2A5B;text-align:center;line-height:1.5}
+.bv-listhead{display:none}
+.bv-row{display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:12px 14px;margin-top:10px;box-shadow:0 2px 8px rgba(11,42,91,.07)}
+.bv-row.me{border:2px solid #FFB800;background:#FFF7E0}
+.bv-rk{font-size:24px;font-weight:900;color:#5B7BA5;text-align:center}
+.bv-who{min-width:0}
+.bv-rname{display:block;font-size:19px;font-weight:800;color:#12283F;overflow-wrap:break-word}
+.bv-runit{display:block;font-size:15px;color:#5B7BA5;font-weight:600}
+.bv-runit2{display:none}
+.bv-rpt{font-size:20px;font-weight:900;color:#2563EB;white-space:nowrap;text-align:right}
+.bv-rpt small{display:block;font-size:12px;color:#5B7BA5;font-weight:700}
+.bv-foot{text-align:center;color:#5B7BA5;font-size:14.5px;font-weight:600;margin-top:14px}
+@media (min-width:1024px){
+  .bv-card{flex-wrap:nowrap;gap:26px;padding:26px 32px}
+  .bv-card-ic{font-size:84px}
+  .bv-card-title{font-size:31px}
+  .bv-card-sub{font-size:18px}
+  .bv-card-cta{flex-basis:auto;padding:16px 28px;white-space:nowrap}
+  .bv-pod{gap:22px;padding:26px 34px 0;border-radius:24px}
+  .bv-medal{font-size:46px}
+  .bv-ava{width:76px;height:76px;font-size:32px;border-width:4px}
+  .bv-slot-1 .bv-ava{width:92px;height:92px;font-size:38px}
+  .bv-nm{font-size:22px}
+  .bv-un{font-size:16px}
+  .bv-pt{font-size:21px}
+  .bv-col{border-radius:16px 16px 0 0;padding-top:12px;font-size:40px}
+  .bv-col-1{height:190px}
+  .bv-col-2{height:138px}
+  .bv-col-3{height:104px}
+  .bv-listhead{display:grid;grid-template-columns:90px 1fr 150px 150px;gap:12px;padding:0 18px;margin-top:20px;font-size:15px;color:#5B7BA5;font-weight:800;letter-spacing:.4px}
+  .bv-row{grid-template-columns:90px 1fr 150px 150px;padding:16px 18px}
+  .bv-rk{text-align:left;font-size:21px}
+  .bv-runit{display:none}
+  .bv-runit2{display:block;font-size:19px;color:#12283F}
+  .bv-rpt{font-size:21px;text-align:left}
+  .bv-rpt small{display:inline;font-size:21px;color:#2563EB;font-weight:900;margin-left:4px}
+}
+</style>
 </head>
 <body>
 <!-- V38 ICON PHOSPHOR: sprite Phosphor Duotone (32 symbol, fill=currentColor) -->
@@ -3023,6 +3091,21 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
       </div>
     </div>
   </div>
+
+  <!-- V68 BANG VANG MAU 1: thẻ vàng vinh danh ngay dưới lời chào -->
+  <section class="block" id="bvHomeSection" aria-labelledby="bvCardTitle" style="padding-top:14px">
+    <div class="wrap">
+      <button type="button" class="bv-card" id="bvCardBtn" aria-label="Mở Bảng Vàng Vinh Danh">
+        <span class="bv-card-ic" aria-hidden="true">🏆</span>
+        <span class="bv-card-main">
+          <span class="bv-card-title" id="bvCardTitle">BẢNG VÀNG VINH DANH</span>
+          <span class="bv-card-sub">Vinh danh bác học chăm nhất tuần này</span>
+          <span class="bv-card-leader" id="bvLeaderLine" style="display:none"></span>
+        </span>
+        <span class="bv-card-cta">Xem bảng vinh danh ›</span>
+      </button>
+    </div>
+  </section>
 
   <section class="block" style="padding-top:6px" aria-labelledby="pronBannerTitle">
     <div class="wrap">
@@ -3137,19 +3220,7 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
     </div>
   </section>
 
-    <section class="block" id="lbHomeSection" aria-labelledby="lbHomeTitle" style="padding-top:6px">
-    <div class="wrap">
-      <div class="lb-board-card txt-card">
-        <h2 id="lbHomeTitle">Bảng xếp hạng</h2>
-        <p style="color:var(--muted);font-weight:600;margin:0">Ai học chăm sẽ có tên ở đây. Điểm tính từ số bài đã học xong, điểm kiểm tra và điểm luyện cùng Nini. Chỉ hiện tên, đơn vị và điểm — không hiện gì khác.</p>
-        <p style="font-weight:800;margin:10px 0 0" id="lbMyScore"></p>
-        <select class="lb-filter" id="lbUnitFilter" aria-label="Lọc bảng xếp hạng theo đơn vị">
-          <option value="">Tất cả đơn vị</option>
-        </select>
-        <div id="lbBoardBody"><p style="font-weight:600;color:var(--muted)">Đang tải bảng xếp hạng…</p></div>
-      </div>
-    </div>
-  </section><section class="block" id="lessonsSection" aria-labelledby="lessonsTitle" style="padding-top:6px">
+    <section class="block" id="lessonsSection" aria-labelledby="lessonsTitle" style="padding-top:6px">
     <div class="wrap">
       <div class="sec-head">
         <h2 id="lessonsTitle">Lộ trình 6 chương · 60 bài học đời thường</h2>
@@ -3828,6 +3899,26 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
     </div>
     <div id="reviewWrap" style="margin-top:16px"></div>
     <div class="quiz-result" id="reviewResult" role="status"></div>
+  </div>
+</div>
+
+<!-- ================= BANG VANG VIEW ================= -->
+<!-- V68 BANG VANG MAU 1: màn Bảng Vàng riêng — bục 1-2-3 + danh sách.
+     lbMyScore / lbUnitFilter / lbBoardBody chuyển nguyên từ khối BXH cũ
+     ở Trang chủ sang đây (cùng id, cùng luồng dữ liệu en_leaderboard). -->
+<div class="view" id="viewBangVang">
+  <div class="wrap">
+    <div class="lesson-head txt-card">
+      <button type="button" class="btn btn-ghost btn-sm" data-backhome><svg class="ic" aria-hidden="true"><use href="#ic-arrow-left"></use></svg> Quay lại trang chính</button>
+      <h2>🏆 Bảng Vàng Vinh Danh</h2>
+      <div class="lesson-goal">Tuần này · cập nhật mỗi sáng · Vinh danh bác học chăm nhất</div>
+      <p style="font-weight:800;margin:10px 0 0" id="lbMyScore"></p>
+      <select class="lb-filter" id="lbUnitFilter" aria-label="Lọc bảng vàng theo đơn vị">
+        <option value="">Tất cả đơn vị</option>
+      </select>
+    </div>
+    <div id="lbBoardBody" style="margin-top:16px"><p style="font-weight:600;color:var(--muted)">Đang tải bảng vàng…</p></div>
+    <p class="bv-foot">Điểm = bài học xong + kiểm tra + học với Nini</p>
   </div>
 </div>
 
@@ -5111,7 +5202,7 @@ function showView(id){
   MicSessions.cancelCurrent(); stopGameTimer();
   if(typeof stopChGame === "function") stopChGame();
   if(typeof closeFsPanel === "function") closeFsPanel(false);
-  ["viewHome","viewLesson","viewTotal","viewGate","viewPron","viewChGame","viewReview","viewSettings","viewNini","viewNiniLog"].forEach(function(v){
+  ["viewHome","viewLesson","viewTotal","viewGate","viewPron","viewChGame","viewReview","viewSettings","viewNini","viewNiniLog","viewBangVang"].forEach(function(v){
     document.getElementById(v).classList.toggle("active", v===id);
   });
   /* V43 BO HEADER CAI DAT TOAN MAN HINH: không còn header để ẩn/hiện nữa. */
@@ -12468,7 +12559,7 @@ try{
   /* --- 7) THANH ĐIỀU HƯỚNG DƯỚI: nối vào các màn hình thật --- */
   var bnHome = document.getElementById("bnHome"), bnLesson = document.getElementById("bnLesson"), bnPron = document.getElementById("bnPron"), bnReview = document.getElementById("bnReview");
   function syncNav(){
-    var map = { viewHome: "bnHome", viewLesson: "bnLesson", viewGate: "bnLesson", viewTotal: "bnLesson", viewPron: "bnPron", viewReview: "bnReview", viewSettings: "bnSettings", viewNini: "bnNini", viewNiniLog: "bnNini" };
+    var map = { viewHome: "bnHome", viewLesson: "bnLesson", viewGate: "bnLesson", viewTotal: "bnLesson", viewPron: "bnPron", viewReview: "bnReview", viewSettings: "bnSettings", viewNini: "bnNini", viewNiniLog: "bnNini", viewBangVang: "bnHome" };
     var active = "bnHome";
     Object.keys(map).forEach(function(id){
       var v = document.getElementById(id);
@@ -12508,7 +12599,7 @@ try{
       openSettingsView();
     });
   }
-  ["viewHome", "viewLesson", "viewGate", "viewTotal", "viewPron", "viewReview", "viewSettings", "viewNini", "viewNiniLog"].forEach(function(id){
+  ["viewHome", "viewLesson", "viewGate", "viewTotal", "viewPron", "viewReview", "viewSettings", "viewNini", "viewNiniLog", "viewBangVang"].forEach(function(id){
     var v = document.getElementById(id);
     if(v && window.MutationObserver) new MutationObserver(syncNav).observe(v, { attributes: true, attributeFilter: ["class"] });
   });
@@ -13404,42 +13495,94 @@ else document.addEventListener("DOMContentLoaded", init);
   /* Gửi lại khi điểm thay đổi (kiểm tra nhẹ mỗi 30 giây, chỉ gửi khi khác) */
   setInterval(function(){ lbSubmit(false); }, 30000);
 
-  /* ---------- Bảng xếp hạng ở trang chủ ---------- */
+  /* ---------- Bảng Vàng Vinh Danh (V68 BANG VANG MAU 1) ----------
+     Thay hẳn trình bày BXH cũ ở trang chủ: thẻ vàng ở Trang chủ mở màn
+     Bảng Vàng riêng (viewBangVang) có bục 1-2-3 + danh sách từ hạng 4.
+     Dữ liệu giữ nguyên luồng en_leaderboard (đúng 4 trường như cũ). */
   var lbRows = null, lbTableOk = null;
+  function bvEsc(t){
+    return String(t == null ? "" : t).replace(/[&<>"']/g, function(c){
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function bvInitial(name){
+    var parts = String(name || "").trim().split(/\s+/);
+    var w = parts.length ? parts[parts.length - 1] : "";
+    return w ? w.charAt(0).toUpperCase() : "?";
+  }
+  function bvSlot(r, rank, p){
+    var medals = ["\uD83E\uDD47", "\uD83E\uDD48", "\uD83E\uDD49"];
+    var html = "<div class=\"bv-slot bv-slot-" + rank + (r && p.joined && r.name === p.name && r.unit === p.unit ? " me" : "") + "\">";
+    html += "<div class=\"bv-medal\" aria-hidden=\"true\">" + medals[rank - 1] + "</div>";
+    if(r){
+      html += "<div class=\"bv-ava\" aria-hidden=\"true\">" + bvEsc(bvInitial(r.name)) + "</div>";
+      html += "<div class=\"bv-nm\">" + bvEsc(r.name) + "</div>";
+      html += "<div class=\"bv-un\">" + bvEsc(r.unit) + "</div>";
+      html += "<div class=\"bv-pt\">" + bvEsc(r.score) + " điểm</div>";
+    } else {
+      html += "<div class=\"bv-ava bv-ava-empty\" aria-hidden=\"true\">?</div>";
+      html += "<div class=\"bv-nm bv-nm-empty\">Đang chờ…</div>";
+      html += "<div class=\"bv-un\">&nbsp;</div>";
+      html += "<div class=\"bv-pt\">&nbsp;</div>";
+    }
+    html += "<div class=\"bv-col bv-col-" + rank + "\" aria-hidden=\"true\">" + rank + "</div>";
+    return html + "</div>";
+  }
+  function bvPodiumEmpty(p){
+    return "<div class=\"bv-pod\" aria-hidden=\"true\">" + bvSlot(null, 2, p) + bvSlot(null, 1, p) + bvSlot(null, 3, p) + "</div>";
+  }
+  function bvLeader(){
+    var el = $("bvLeaderLine"); if(!el) return;
+    if(lbTableOk && lbRows && lbRows.length){
+      var t = lbRows[0];
+      el.textContent = "\uD83E\uDD47 Đang dẫn đầu: " + t.name + " · " + t.unit + " · " + t.score + " điểm";
+      el.style.display = "";
+    } else if(lbTableOk === false){
+      el.textContent = "Bảng vàng đang được mở — bác học chăm là lên bảng nhé!";
+      el.style.display = "";
+    } else {
+      el.style.display = "none";
+    }
+  }
   function lbRender(){
     var body = $("lbBoardBody"); if(!body) return;
     var mine = $("lbMyScore");
     var p = prof();
     if(mine) mine.textContent = p.joined ? ("Điểm của bác (" + p.name + " · " + p.unit + "): " + lbScore() + " điểm") : "";
+    bvLeader();
     if(lbTableOk === false){
-      body.innerHTML = "";
-      var note = document.createElement("p");
-      note.style.cssText = "font-weight:600;color:var(--muted)";
-      note.textContent = "Bảng xếp hạng đang được mở — bác cứ học bình thường, điểm của bác vẫn tính sẵn trên máy này.";
-      body.appendChild(note); return;
+      body.innerHTML = bvPodiumEmpty(p)
+        + "<p class=\"bv-msg\">Bảng vàng đang được mở — bác học và làm bài kiểm tra để lên bảng nhé!</p>";
+      return;
     }
     if(!lbRows){
-      body.innerHTML = "<p style=\"font-weight:600;color:var(--muted)\">Đang tải bảng xếp hạng…</p>"; return;
+      body.innerHTML = "<p style=\"font-weight:600;color:var(--muted)\">Đang tải bảng vàng…</p>"; return;
     }
     var filter = ($("lbUnitFilter") || {}).value || "";
     var rows = lbRows.filter(function(r){ return !filter || r.unit === filter; }).slice(0, 20);
-    body.innerHTML = "";
     if(!rows.length){
-      var e = document.createElement("p");
-      e.style.cssText = "font-weight:600;color:var(--muted)";
-      e.textContent = "Chưa có ai trong mục này — bác học và tham gia là người đầu tiên nhé!";
-      body.appendChild(e); return;
+      if(!filter && !lbRows.length){
+        body.innerHTML = bvPodiumEmpty(p)
+          + "<p class=\"bv-msg\">Bảng vàng đang được mở — bác học và làm bài kiểm tra để lên bảng nhé!</p>";
+      } else {
+        body.innerHTML = "<p class=\"bv-msg\">Chưa có ai trong mục này — bác học và tham gia là người đầu tiên nhé!</p>";
+      }
+      return;
     }
-    rows.forEach(function(r, i){
-      var row = document.createElement("div"); row.className = "lb-row" + (p.joined && r.name === p.name && r.unit === p.unit ? " me" : "");
-      var left = document.createElement("span");
-      var nm = document.createElement("span"); nm.className = "lb-name"; nm.textContent = (i+1) + ". " + r.name;
-      var un = document.createElement("span"); un.className = "lb-unit"; un.textContent = " · " + r.unit;
-      left.appendChild(nm); left.appendChild(un);
-      var sc = document.createElement("span"); sc.className = "lb-score"; sc.textContent = r.score + " điểm";
-      row.appendChild(left); row.appendChild(sc);
-      body.appendChild(row);
-    });
+    var html = "<div class=\"bv-pod\">" + bvSlot(rows[1] || null, 2, p) + bvSlot(rows[0] || null, 1, p) + bvSlot(rows[2] || null, 3, p) + "</div>";
+    if(rows.length > 3){
+      html += "<div class=\"bv-listhead\" aria-hidden=\"true\"><span>HẠNG</span><span>HỌ TÊN</span><span>ĐƠN VỊ</span><span>TỔNG ĐIỂM</span></div>";
+      for(var i = 3; i < rows.length; i++){
+        var r = rows[i];
+        var me = p.joined && r.name === p.name && r.unit === p.unit;
+        html += "<div class=\"bv-row" + (me ? " me" : "") + "\">"
+          + "<span class=\"bv-rk\">" + (i + 1) + "</span>"
+          + "<span class=\"bv-who\"><span class=\"bv-rname\">" + bvEsc(r.name) + "</span><span class=\"bv-runit\">" + bvEsc(r.unit) + "</span></span>"
+          + "<span class=\"bv-runit2\">" + bvEsc(r.unit) + "</span>"
+          + "<span class=\"bv-rpt\">" + bvEsc(r.score) + "<small>điểm</small></span></div>";
+      }
+    }
+    body.innerHTML = html;
   }
   function lbLoad(){
     fetch(LB_URL + "?select=name,unit,score,updated_at&order=updated_at.desc&limit=500", {
@@ -13470,6 +13613,12 @@ else document.addEventListener("DOMContentLoaded", init);
   }
   var lbFilter = $("lbUnitFilter");
   if(lbFilter) lbFilter.addEventListener("change", lbRender);
+  /* V68: thẻ vàng ở Trang chủ mở màn Bảng Vàng và nạp lại dữ liệu */
+  var bvBtn = $("bvCardBtn");
+  if(bvBtn) bvBtn.addEventListener("click", function(){
+    if(typeof showView === "function") showView("viewBangVang");
+    lbLoad();
+  });
 
   /* ---------- Hộp thoại lần đầu + Cài đặt ---------- */
   function lbShowDialog(){
