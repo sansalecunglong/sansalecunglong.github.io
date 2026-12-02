@@ -3092,7 +3092,7 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
     </div>
   </div>
 
-  <!-- V68 BANG VANG MAU 1: thẻ vàng vinh danh ngay dưới lời chào -->
+  <!-- V68 BANG VANG MAU 1: thẻ vàng vinh danh ngay dưới lời chào | V68.1 KD-0212-001: vị trí hiển thị thật do script V23 quyết định — thẻ được chèn vào đầu chuỗi sắp xếp ngay sau hero (bước 0 trong khối V23) -->
   <section class="block" id="bvHomeSection" aria-labelledby="bvCardTitle" style="padding-top:14px">
     <div class="wrap">
       <button type="button" class="bv-card" id="bvCardBtn" aria-label="Mở Bảng Vàng Vinh Danh">
@@ -12389,6 +12389,18 @@ try{
   /* --- 1) THỐNG KÊ 2×2: tách hàng số liệu thật khỏi thẻ tiến độ --- */
   var statsTop = document.querySelector(".progress-card .progress-top");
   var lastAnchor = hero;
+
+  /* --- 0) V68.1 (KD-0212-001): thẻ vàng Bảng Vàng phải đứng NGAY SAU hero.
+         Trong HTML tĩnh thẻ đã nằm sau hero, nhưng chuỗi insertBefore ở các
+         bước 1–5 dưới đây dồn thẻ xuống sau lessonsSection (bản V68 đo thực
+         tế ở 390px: thẻ ở độ sâu ~6933px). Chèn thẻ vào đầu chuỗi sắp xếp
+         này để giữ đúng vị trí Mẫu 1 đã duyệt. --- */
+  var bvSec = document.getElementById("bvHomeSection");
+  if(bvSec){
+    home.insertBefore(bvSec, lastAnchor.nextSibling);
+    lastAnchor = bvSec;
+  }
+
   if(statsTop){
     var statsSec = makeSection("v23Stats", "Thành tích của bạn");
     statsSec.wrap.appendChild(statsTop);
