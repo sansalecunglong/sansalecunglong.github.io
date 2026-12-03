@@ -2079,23 +2079,33 @@ html.hc .votd-letter{background:#DCE8FA; color:#0B2A5B; border-bottom:2px solid 
 #v23Votd .hero-mini{display:none}
 #wotdGo{margin-top:14px; width:100%}
 
-/* --- 4 thẻ lối tắt pastel như bản thảo --- */
+/* --- V72.1 LAM DEP 4 THE: 4 thẻ lối tắt gradient ĐẬM rực như banner Bảng Vàng
+       (nền đậm theo màu riêng từng thẻ, chữ trắng, ô icon trắng nổi khối,
+        nút pill trắng chữ màu thẻ; bóng đổ trung tính đen-alpha) --- */
 .shortcuts{display:grid; grid-template-columns:1fr 1fr; gap:12px}
-.shortcut{border-radius:20px; padding:16px 14px 14px; box-shadow:var(--shadow-sm); text-align:left; border:none; width:100%; color:var(--ink)}
-.shortcut .sc-ic{width:48px; height:48px; border-radius:14px; display:grid; place-items:center; color:#fff; margin-bottom:10px}
-.shortcut h3{margin:0 0 3px; font-size:18.5px; font-weight:800; color:#0B2A5B; line-height:1.3}
-.shortcut p{margin:0 0 12px; font-size:15px; color:#54627E; line-height:1.4}
-.sc-pill{display:inline-block; padding:8px 16px; border-radius:999px; color:#fff; font-weight:800; font-size:15px}
-.sc-pink{background:#FFE9F0} .sc-pink .sc-ic{background:#E11D63} .sc-pink .sc-pill{background:#E11D63}
-.sc-mint{background:#E2F6EC} .sc-mint .sc-ic{background:#16A34A} .sc-mint .sc-pill{background:#15803D}
-.sc-sun{background:#FFF3D1} .sc-sun .sc-ic{background:#D97706} .sc-sun .sc-pill{background:#B45309}
-.sc-sky{background:#E1EEFF} .sc-sky .sc-ic{background:#2563EB} .sc-sky .sc-pill{background:#2563EB}
+.shortcut{position:relative; overflow:hidden; border-radius:22px; padding:18px 16px 16px; box-shadow:0 12px 26px rgba(0,0,0,.18),0 3px 8px rgba(0,0,0,.12); text-align:left; border:none; width:100%; color:#fff; transition:transform .15s ease, box-shadow .15s ease}
+.shortcut::before{content:""; position:absolute; inset:0; background:linear-gradient(115deg, rgba(255,255,255,.22), rgba(255,255,255,0) 46%); pointer-events:none}
+.shortcut::after{content:""; position:absolute; right:-34px; bottom:-44px; width:130px; height:130px; border-radius:50%; background:rgba(255,255,255,.13); pointer-events:none}
+.shortcut>*{position:relative; z-index:1}
+@media (hover:hover){ .shortcut:hover{transform:translateY(-2px); box-shadow:0 16px 32px rgba(0,0,0,.22),0 4px 10px rgba(0,0,0,.14)} }
+.shortcut:active{transform:translateY(1px) scale(.99)}
+.shortcut .sc-ic{width:56px; height:56px; border-radius:16px; display:grid; place-items:center; background:#fff; margin-bottom:12px; box-shadow:0 6px 14px rgba(0,0,0,.22), inset 0 -3px 0 rgba(0,0,0,.06)}
+.shortcut .sc-ic .ic{width:30px; height:30px}
+.shortcut h3{margin:0 0 3px; font-size:18.5px; font-weight:800; color:#fff; line-height:1.3; text-shadow:0 1px 2px rgba(0,0,0,.20)}
+.shortcut p{margin:0 0 12px; font-size:15px; color:rgba(255,255,255,.9); line-height:1.4}
+.sc-pill{display:inline-block; padding:8px 16px; border-radius:999px; background:#fff; font-weight:800; font-size:15px; box-shadow:0 4px 10px rgba(0,0,0,.20)}
+.sc-pink{background:linear-gradient(135deg,#FB4D8D 0%,#E11D63 55%,#B30E4C 100%)} .sc-pink .sc-ic{color:#D81159} .sc-pink .sc-pill{color:#BE0F52}
+.sc-mint{background:linear-gradient(135deg,#2ECC71 0%,#16A34A 55%,#0C7A34 100%)} .sc-mint .sc-ic{color:#12963F} .sc-mint .sc-pill{color:#0C7A34}
+.sc-sun{background:linear-gradient(135deg,#F7B733 0%,#F08C0A 55%,#C2570B 100%)} .sc-sun .sc-ic{color:#D97706} .sc-sun .sc-pill{color:#B45309}
+.sc-sky{background:linear-gradient(135deg,#4F9CF9 0%,#2563EB 55%,#1E40AF 100%)} .sc-sky .sc-ic{color:#2563EB} .sc-sky .sc-pill{color:#1D4ED8}
 @media (prefers-color-scheme: dark){
-  .sc-pink{background:#3D1224} .sc-mint{background:#123524} .sc-sun{background:#3D3410} .sc-sky{background:#16305C}
-  .shortcut h3{color:#fff} .shortcut p{color:#B9CBE8}
+  .shortcut{box-shadow:0 12px 26px rgba(0,0,0,.45),0 3px 8px rgba(0,0,0,.35)}
 }
 html.hc .shortcut{border:2px solid #000; background:#fff}
-html.hc .shortcut h3{color:#000} html.hc .shortcut p{color:#222}
+html.hc .shortcut::before, html.hc .shortcut::after{display:none}
+html.hc .shortcut h3{color:#000; text-shadow:none} html.hc .shortcut p{color:#222}
+html.hc .shortcut .sc-ic{border:2px solid #000; box-shadow:none}
+html.hc .sc-pill{border:2px solid #000; color:#000; box-shadow:none}
 
 /* --- Khối tiến độ: vòng % thật + thanh + nhãn --- */
 .prog-flex{display:flex; gap:16px; align-items:center; margin-top:6px}
