@@ -3000,6 +3000,95 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
   .bv-rpt small{display:inline;font-size:21px;color:#2563EB;font-weight:900;margin-left:4px}
 }
 </style>
+<style>
+/* ============================================================
+   V70 GIAO DIEN MAY TINH — sidebar navy 260px ben trai + noi dung
+   rong 1240px + bai hoc 3 cot tran man hinh. CHI ap dung o man
+   hinh >=1024px; duoi 1024px trang giu nguyen 100% nhu ban dien
+   thoai (thanh duoi 5 icon + nut Nini). Khong doi DOM/JS hoc.
+   ============================================================ */
+#v70Sidebar{display:none}
+#v70Rail{display:none}
+@media (min-width:1024px){
+  /* --- Khung: chua 260px ben trai cho sidebar; vao bai hoc thi an --- */
+  body{padding-left:260px}
+  body.v70-lesson{padding-left:0}
+  #bottomNav{display:none !important}
+  .wrap{max-width:1240px}
+
+  /* ---------- Sidebar ---------- */
+  #v70Sidebar{display:flex;flex-direction:column;position:fixed;left:0;top:0;bottom:0;width:260px;z-index:50;background:linear-gradient(180deg,#0B2A5B 0%,#0E3470 70%,#123E7E 100%);color:#fff;padding:24px 18px 20px;overflow-y:auto;box-shadow:6px 0 24px rgba(11,42,91,.18)}
+  body.v70-lesson #v70Sidebar{display:none}
+  .v70-brand{display:flex;gap:12px;align-items:center;padding:2px 4px 18px;border-bottom:1px solid rgba(255,255,255,.16)}
+  .v70-brand-mark{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#2563EB,#4F8CFF);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:800;font-size:23px;color:#fff;flex:0 0 auto;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+  .v70-brand-txt b{font-family:var(--font-display);font-size:20px;line-height:1.15;display:block}
+  .v70-brand-txt span{font-size:13px;color:rgba(255,255,255,.72)}
+  .v70-user{display:flex;gap:12px;align-items:center;margin-top:18px;padding:0 4px}
+  .v70-ava{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#FFB800,#FF9E2C);color:#231600;font-family:var(--font-display);font-weight:800;font-size:21px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+  .v70-user-txt{min-width:0}
+  .v70-user-txt b{display:block;font-size:17px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .v70-user-txt span{font-size:13.5px;color:rgba(255,255,255,.75)}
+  .v70-nav{margin-top:20px;display:flex;flex-direction:column;gap:6px}
+  .v70-nav button{display:flex;align-items:center;gap:13px;width:100%;padding:13px 14px;border:0;border-radius:14px;background:transparent;color:rgba(255,255,255,.88);font:inherit;font-size:calc(var(--fs-base,18px)*.94);font-weight:700;text-align:left;cursor:pointer;transition:background .15s,color .15s}
+  .v70-nav button:hover{background:rgba(255,255,255,.10);color:#fff}
+  .v70-nav button.on{background:#fff;color:#0B2A5B;box-shadow:0 8px 20px rgba(0,0,0,.22)}
+  .v70-nav button .ic{width:24px;height:24px;flex:0 0 auto}
+  .v70-prog{margin-top:auto;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:16px}
+  .v70-prog-top{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700;font-size:15.5px}
+  .v70-streak{display:inline-flex;align-items:center;gap:6px}
+  .v70-streak .ic{width:19px;height:19px;color:#FFB800}
+  .v70-pct{font-family:var(--font-display);font-weight:800;font-size:19px;color:#FFC53D}
+  .v70-prog-bar{height:10px;background:rgba(255,255,255,.22);border-radius:99px;overflow:hidden;margin:11px 0 9px}
+  .v70-prog-bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#FF9E2C,#FFB800);border-radius:99px;transition:width .4s ease}
+  .v70-prog-sub{font-size:14.5px;color:rgba(255,255,255,.82);font-weight:600}
+  .v70-cta{width:100%;margin-top:13px;min-height:52px;border:0;border-radius:999px;background:linear-gradient(90deg,#FF9E2C,#FFB800);color:#231600;font:inherit;font-size:calc(var(--fs-base,18px)*.94);font-weight:800;cursor:pointer;box-shadow:0 10px 22px rgba(255,158,44,.30)}
+  .v70-cta:active{transform:scale(.98)}
+  .v70-nini{margin-top:14px;width:100%;min-height:56px;border:0;border-radius:999px;background:linear-gradient(135deg,#7C3AED,#A855F7);color:#fff;font:inherit;font-size:calc(var(--fs-base,18px)*.98);font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;box-shadow:0 10px 24px rgba(124,58,237,.40)}
+  .v70-nini .ic{width:23px;height:23px;color:#FFD166}
+  .v70-nini.on{outline:3px solid #fff;outline-offset:2px}
+  .v70-nini:active{transform:scale(.98)}
+  html.hc #v70Sidebar{background:#fff;color:#000;border-right:3px solid #000;box-shadow:none}
+  html.hc .v70-brand{border-bottom-color:#000}
+  html.hc .v70-brand-txt span,html.hc .v70-user-txt span,html.hc .v70-prog-sub{color:#333}
+  html.hc .v70-nav button{color:#000}
+  html.hc .v70-nav button.on{background:#000;color:#fff;box-shadow:none}
+  html.hc .v70-prog{background:#fff;border:2px solid #000}
+  html.hc .v70-prog-bar{background:#ddd}
+  html.hc .v70-pct{color:#000}
+
+  /* ---------- Trang chu nhieu cot (chuong 2 cot, o bai 2 cot) ---------- */
+  #chapterList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+  #viewHome .ch-body{flex-direction:row;flex-wrap:wrap;column-gap:10px}
+  #viewHome .ch-body .lesson-row{flex:1 1 46%;min-width:0}
+  #viewHome .ch-body .cg-row{flex:1 1 100%}
+
+  /* ---------- Bai hoc 3 cot, tran toan chieu rong ---------- */
+  body.v70-lesson #viewLesson .wrap{max-width:none;padding:26px 30px 60px;display:grid;grid-template-columns:250px minmax(0,1fr) 300px;column-gap:24px;row-gap:20px;align-items:start}
+  body.v70-lesson #viewLesson .lesson-head{grid-column:1/-1;grid-row:1}
+  body.v70-lesson #viewLesson .tabs{grid-column:1;grid-row:2;display:flex;flex-direction:column;flex-wrap:nowrap;gap:8px;margin:0;position:sticky;top:20px}
+  body.v70-lesson #viewLesson .tab-btn{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;justify-content:flex-start;text-align:left;padding:12px 16px;border-radius:14px;white-space:normal}
+  body.v70-lesson #viewLesson .tab-panel{grid-column:2;grid-row:2;min-width:0}
+  body.v70-lesson #v70Rail{display:block;grid-column:3;grid-row:2;position:sticky;top:20px}
+  .v70-rail-card{background:var(--surface);border:2px solid var(--border);border-radius:18px;padding:18px;box-shadow:0 8px 24px rgba(11,42,91,.07);margin-bottom:18px}
+  .v70-rail-card h3{font-family:var(--font-display);color:#0B2A5B;font-size:1.02em;margin:0 0 8px;display:flex;align-items:center;gap:8px}
+  .v70-rail-card h3 .ic{width:21px;height:21px;color:#F59E0B}
+  .v70-rail-count{font-weight:700;color:var(--muted)}
+  .v70-rail-bar{height:10px;background:#E4EDFA;border-radius:99px;overflow:hidden;margin:9px 0 13px}
+  .v70-rail-bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#FF9E2C,#FFB800);transition:width .4s ease}
+  .v70-rail-words{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+  .v70-rail-words li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;background:#F4F8FF;border:1.5px solid #E1ECFC}
+  .v70-rail-words li.is-done{background:#EAFBF1;border-color:#BDE8CC}
+  .v70-rw-en{font-weight:800;min-width:0}
+  .v70-rw-st{font-size:.8em;font-weight:700;color:#5A6B8C;white-space:nowrap}
+  .v70-rail-words li.is-done .v70-rw-st{color:#15803D}
+  .v70-rail-tip{background:#FFF9EC;border-color:#F5D9A8}
+  .v70-rail-tip p{margin:0;color:#7A5A12;line-height:1.55}
+  html.hc .v70-rail-words li{background:#fff;border-color:#000}
+  html.hc .v70-rail-tip{background:#fff;border-color:#000}
+  html.hc .v70-rail-tip p{color:#000}
+}
+</style>
+
 </head>
 <body>
 <!-- V38 ICON PHOSPHOR: sprite Phosphor Duotone (32 symbol, fill=currentColor) -->
@@ -14057,5 +14146,183 @@ else document.addEventListener("DOMContentLoaded", init);
   });
 })();
 </script>
+<script>
+/* ============================================================
+   V70 GIAO DIEN MAY TINH — dung sidebar desktop + cot phai cua
+   bai hoc, dong bo trang thai theo view dang mo. Dieu huong goi
+   DUNG cac nut/ham san co cua trang (bnHome/bnLesson/bnPron/
+   bnReview/bnSettings/bnNini/bvCardBtn) — khong viet lai logic.
+   Giao dien chi HIEN o >=1024px do CSS quyet dinh; duoi 1024px
+   cac khoi nay an het, trang chay nhu cu.
+   ============================================================ */
+(function(){
+  "use strict";
+  var VIEWS = ["viewHome","viewLesson","viewGate","viewTotal","viewChGame","viewPron","viewReview","viewBangVang","viewSettings","viewNini","viewNiniLog"];
+  var LESSON_VIEWS = { viewLesson:1, viewGate:1, viewTotal:1, viewChGame:1 };
+  var NAVMAP = { viewHome:"home", viewLesson:"lesson", viewGate:"lesson", viewTotal:"lesson", viewChGame:"lesson", viewPron:"pron", viewReview:"review", viewBangVang:"board", viewSettings:"settings", viewNini:"nini", viewNiniLog:"nini" };
+  var TIPS = [
+    "Nghe mẫu trước rồi mới đọc lại theo — đọc to, rõ ràng, đừng đọc thầm trong đầu.",
+    "Mới nghe lần đầu thì chọn Nghe chậm; nghe quen tai rồi hãy chuyển sang Nghe thường.",
+    "Đọc lại vào mic xong, bấm nghe lại giọng của bác rồi so với giọng mẫu xem khác chỗ nào.",
+    "Từ nào khó nhớ, cứ để cuối buổi — phần Kiểm tra bài cũ sẽ nhắc bác ôn lại đúng những từ đó.",
+    "Mỗi ngày 1 bài là đủ. Học đều mỗi ngày nhớ lâu hơn học dồn nhiều bài một lúc.",
+    "Học xong 5 phần đầu, qua phần Trò chơi cuối bài để vừa chơi vừa nhớ — chơi xong là hoàn thành bài."
+  ];
+  function $(id){ return document.getElementById(id); }
+  function icon(name){ return '<svg class="ic" aria-hidden="true"><use href="#' + name + '"></use></svg>'; }
+  function navBtn(key, ic, label){
+    return '<button type="button" data-v70="' + key + '">' + icon(ic) + label + '</button>';
+  }
+  function readState(){
+    try{ if(window.state && typeof window.state === "object") return window.state; }catch(e){}
+    try{ var raw = localStorage.getItem("tieng-anh-nguoi-moi-v1"); if(raw){ var s = JSON.parse(raw); if(s && typeof s === "object") return s; } }catch(e){}
+    return null;
+  }
+  function clickBn(id){ var b = $(id); if(b) b.click(); }
+
+  /* ---------- Dung sidebar ---------- */
+  var sb = document.createElement("aside");
+  sb.id = "v70Sidebar";
+  sb.setAttribute("aria-label", "Menu chính");
+  sb.innerHTML =
+    '<div class="v70-brand"><div class="v70-brand-mark">Aa</div>' +
+      '<div class="v70-brand-txt"><b>Học Tiếng Anh</b><span>Cho người mới bắt đầu</span></div></div>' +
+    '<div class="v70-user"><div class="v70-ava" id="v70Ava">A</div>' +
+      '<div class="v70-user-txt"><b id="v70UserName">Bác học viên</b><span id="v70UserUnit">Học viên</span></div></div>' +
+    '<nav class="v70-nav" aria-label="Chuyển màn hình">' +
+      navBtn("home", "ic-house", "Trang chủ") +
+      navBtn("lesson", "ic-book-open", "Bài học") +
+      navBtn("pron", "ic-speaker-high", "Phát âm") +
+      navBtn("review", "ic-clipboard-text", "Kiểm tra bài cũ") +
+      navBtn("board", "ic-trophy", "Bảng Vàng") +
+      navBtn("settings", "ic-gear", "Cài đặt") +
+    '</nav>' +
+    '<div class="v70-prog">' +
+      '<div class="v70-prog-top"><span class="v70-streak">' + icon("ic-fire") + '<b id="v70Streak">0</b>&nbsp;ngày liên tục</span>' +
+      '<span class="v70-pct" id="v70Pct">0%</span></div>' +
+      '<div class="v70-prog-bar"><i id="v70ProgFill"></i></div>' +
+      '<div class="v70-prog-sub" id="v70ProgSub">Đã học 0 / 60 bài</div>' +
+      '<button type="button" class="v70-cta" id="v70Continue">Học tiếp →</button>' +
+    '</div>' +
+    '<button type="button" class="v70-nini" id="v70Nini">' + icon("ic-star") + 'Trợ lý Nini</button>';
+  document.body.appendChild(sb);
+
+  sb.addEventListener("click", function(e){
+    var t = e.target;
+    var btn = (t && t.closest) ? t.closest("[data-v70]") : null;
+    if(btn){
+      var key = btn.getAttribute("data-v70");
+      if(key === "home") clickBn("bnHome");
+      else if(key === "lesson") clickBn("bnLesson");
+      else if(key === "pron") clickBn("bnPron");
+      else if(key === "review") clickBn("bnReview");
+      else if(key === "settings") clickBn("bnSettings");
+      else if(key === "board"){
+        var bv = $("bvCardBtn");
+        if(bv) bv.click();
+        else if(typeof showView === "function") showView("viewBangVang");
+      }
+      return;
+    }
+    if(t && t.closest && t.closest("#v70Continue")){ clickBn("bnLesson"); return; }
+    if(t && t.closest && t.closest("#v70Nini")){ clickBn("bnNini"); return; }
+  });
+
+  /* ---------- Dung cot phai cua bai hoc (tu cua bai + meo) ---------- */
+  var rail = document.createElement("aside");
+  rail.id = "v70Rail";
+  rail.setAttribute("aria-label", "Từ của bài này và mẹo học");
+  rail.innerHTML =
+    '<div class="v70-rail-card" id="v70RailWordsCard"><h3>' + icon("ic-book-open") + 'Từ của bài này</h3>' +
+      '<div class="v70-rail-count" id="v70RailCount"></div>' +
+      '<div class="v70-rail-bar"><i id="v70RailFill"></i></div>' +
+      '<ul class="v70-rail-words" id="v70RailWords"></ul></div>' +
+    '<div class="v70-rail-card v70-rail-tip"><h3>' + icon("ic-lightbulb") + 'Mẹo học nhanh</h3>' +
+      '<p id="v70RailTip"></p></div>';
+  var lessonWrap = document.querySelector("#viewLesson .wrap");
+  if(lessonWrap) lessonWrap.appendChild(rail);
+
+  function syncRail(){
+    var L = null;
+    try{ L = window.currentLesson; }catch(e){}
+    if(!L) return;
+    var st = readState();
+    var learned = (st && st.learned) || {};
+    var words = (L.vocab && L.vocab.length) ? L.vocab : [];
+    var card = $("v70RailWordsCard");
+    if(card) card.style.display = words.length ? "" : "none";
+    var ul = $("v70RailWords");
+    if(ul){
+      ul.innerHTML = "";
+      var n = 0;
+      words.forEach(function(w){
+        var ok = !!learned[w.en];
+        if(ok) n++;
+        var li = document.createElement("li");
+        if(ok) li.className = "is-done";
+        var en = document.createElement("span"); en.className = "v70-rw-en"; en.textContent = w.en;
+        var stt = document.createElement("span"); stt.className = "v70-rw-st"; stt.textContent = ok ? "✓ Đã thuộc" : "Chưa thuộc";
+        li.appendChild(en); li.appendChild(stt);
+        ul.appendChild(li);
+      });
+      var cnt = $("v70RailCount");
+      if(cnt) cnt.textContent = words.length ? ("Đã thuộc " + n + " / " + words.length + " từ của bài này") : "";
+      var fill = $("v70RailFill");
+      if(fill) fill.style.width = words.length ? Math.round(n / words.length * 100) + "%" : "0%";
+    }
+    var tip = $("v70RailTip");
+    if(tip) tip.textContent = TIPS[Math.abs(L.id || 0) % TIPS.length];
+  }
+
+  /* ---------- Dong bo sidebar + che do bai hoc ---------- */
+  function syncInfo(){
+    var st = readState();
+    if(!st) return;
+    var p = (st.profile && typeof st.profile === "object") ? st.profile : {};
+    var name = (p.name || "").trim();
+    var nameEl = $("v70UserName"); if(nameEl) nameEl.textContent = name || "Bác học viên";
+    var unitEl = $("v70UserUnit"); if(unitEl) unitEl.textContent = (p.unit || "").trim() || "Học viên";
+    var ava = $("v70Ava"); if(ava) ava.textContent = (name ? name.charAt(0) : "A").toUpperCase();
+    var done = 0;
+    if(st.completed) Object.keys(st.completed).forEach(function(k){ if(st.completed[k]) done++; });
+    var total = 60;
+    try{ if(window.LESSONS && LESSONS.length) total = LESSONS.length; }catch(e){}
+    var pct = total ? Math.round(done / total * 100) : 0;
+    var sk = $("v70Streak"); if(sk) sk.textContent = st.streak || 0;
+    var pc = $("v70Pct"); if(pc) pc.textContent = pct + "%";
+    var fl = $("v70ProgFill"); if(fl) fl.style.width = pct + "%";
+    var ps = $("v70ProgSub"); if(ps) ps.textContent = "Đã học " + done + " / " + total + " bài";
+  }
+  function sync(){
+    var activeId = null;
+    VIEWS.forEach(function(id){
+      var v = $(id);
+      if(v && v.classList.contains("active")) activeId = id;
+    });
+    document.body.classList.toggle("v70-lesson", !!LESSON_VIEWS[activeId]);
+    var key = NAVMAP[activeId] || "home";
+    var btns = sb.querySelectorAll("[data-v70]");
+    for(var i = 0; i < btns.length; i++){
+      btns[i].classList.toggle("on", btns[i].getAttribute("data-v70") === key);
+    }
+    var nn = $("v70Nini");
+    if(nn) nn.classList.toggle("on", key === "nini");
+    syncInfo();
+    syncRail();
+  }
+  VIEWS.forEach(function(id){
+    var v = $(id);
+    if(v && window.MutationObserver) new MutationObserver(sync).observe(v, { attributes:true, attributeFilter:["class"] });
+  });
+  document.addEventListener("click", function(e){
+    /* Bam trong bai hoc (vd danh dau Da thuoc) hoac luu ten o hop
+       thoai/Cai dat: lam moi lai thong tin sidebar + cot phai. */
+    setTimeout(function(){ syncInfo(); syncRail(); }, 120);
+  });
+  window.addEventListener("load", sync);
+  sync();
+})();
+</script>
+
 </body>
 </html>
