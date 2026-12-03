@@ -2970,6 +2970,10 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
 .bv-rpt{font-size:20px;font-weight:900;color:#2563EB;white-space:nowrap;text-align:right}
 .bv-rpt small{display:block;font-size:12px;color:#5B7BA5;font-weight:700}
 .bv-foot{text-align:center;color:#5B7BA5;font-size:14.5px;font-weight:600;margin-top:14px}
+.bv-tabs{display:flex;gap:10px;margin-top:14px}
+.bv-tab{flex:1;font:inherit;font-size:18px;font-weight:800;padding:13px 10px;border-radius:999px;border:2px solid var(--border);background:var(--surface);color:#5B7BA5;cursor:pointer}
+.bv-tab.active{background:linear-gradient(135deg,#FFE066 0%,#FFB800 55%,#F59E0B 100%);border-color:#FFF3C4;color:#5C3800;box-shadow:0 4px 12px rgba(245,158,11,.35)}
+.bv-guide{font-weight:700;color:#B45309;margin:8px 0 0;font-size:16.5px;line-height:1.45}
 @media (min-width:1024px){
   .bv-card{flex-wrap:nowrap;gap:26px;padding:26px 32px}
   .bv-card-ic{font-size:84px}
@@ -3905,14 +3909,21 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
 <!-- ================= BANG VANG VIEW ================= -->
 <!-- V68 BANG VANG MAU 1: màn Bảng Vàng riêng — bục 1-2-3 + danh sách.
      lbMyScore / lbUnitFilter / lbBoardBody chuyển nguyên từ khối BXH cũ
-     ở Trang chủ sang đây (cùng id, cùng luồng dữ liệu en_leaderboard). -->
+     ở Trang chủ sang đây (cùng id, cùng luồng dữ liệu en_leaderboard).
+     V69 BANG VANG THEO TUAN: đúng 2 chế độ Tuần này / Tháng này. -->
 <div class="view" id="viewBangVang">
   <div class="wrap">
     <div class="lesson-head txt-card">
       <button type="button" class="btn btn-ghost btn-sm" data-backhome><svg class="ic" aria-hidden="true"><use href="#ic-arrow-left"></use></svg> Quay lại trang chính</button>
       <h2>🏆 Bảng Vàng Vinh Danh</h2>
       <div class="lesson-goal">Tuần này · cập nhật mỗi sáng · Vinh danh bác học chăm nhất</div>
+      <!-- V69 BANG VANG THEO TUAN: tab chuyển chế độ Tuần này / Tháng này -->
+      <div class="bv-tabs" role="tablist" aria-label="Chế độ Bảng Vàng">
+        <button type="button" class="bv-tab active" id="bvTabWeek" role="tab" aria-selected="true">🏆 Tuần này</button>
+        <button type="button" class="bv-tab" id="bvTabMonth" role="tab" aria-selected="false">📅 Tháng này</button>
+      </div>
       <p style="font-weight:800;margin:10px 0 0" id="lbMyScore"></p>
+      <p class="bv-guide" id="lbMyGuide" style="display:none"></p>
       <select class="lb-filter" id="lbUnitFilter" aria-label="Lọc bảng vàng theo đơn vị">
         <option value="">Tất cả đơn vị</option>
       </select>
@@ -13511,7 +13522,50 @@ else document.addEventListener("DOMContentLoaded", init);
      Thay hẳn trình bày BXH cũ ở trang chủ: thẻ vàng ở Trang chủ mở màn
      Bảng Vàng riêng (viewBangVang) có bục 1-2-3 + danh sách từ hạng 4.
      Dữ liệu giữ nguyên luồng en_leaderboard (đúng 4 trường như cũ). */
-  var lbRows = null, lbTableOk = null;
+  /* ---------- V69 BANG VANG THEO TUAN ----------
+     Đúng 2 chế độ: "Tuần này" (mặc định) và "Tháng này" — KHÔNG
+     còn tab Tổng điểm. Điểm kỳ = score ở dòng mới nhất TRONG kỳ
+     trừ score ở dòng mới nhất TRƯỚC khi kỳ bắt đầu (không có dòng
+     trước thì trừ 0); người không có dòng nào trong kỳ thì vắng
+     mặt ở bảng kỳ đó. Kỳ tính theo giờ Việt Nam (UTC+7 cố định,
+     VN không có giờ mùa): tuần từ thứ Hai 00:00, tháng từ ngày 1
+     dương lịch. Tính hoàn toàn trong trang từ các dòng
+     en_leaderboard đã tải (tối đa 500 dòng mới nhất, giữ nguyên);
+     không đổi cấu trúc bảng Supabase, không đổi luồng gửi điểm.
+     Thẻ vàng Trang chủ luôn theo người dẫn đầu TUẦN. */
+  var lbRaw = null, lbTableOk = null;
+  var lbWeekRows = null, lbMonthRows = null;
+  var lbMode = "week", lbPtLabel = "điểm tuần";
+  function lbVnNow(){ return new Date(Date.now() + 7 * 3600 * 1000); }
+  function lbWeekStartMs(){
+    var n = lbVnNow();
+    var diff = (n.getUTCDay() + 6) % 7; /* số ngày đã qua kể từ thứ Hai (giờ VN) */
+    return Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate() - diff) - 7 * 3600 * 1000;
+  }
+  function lbMonthStartMs(){
+    var n = lbVnNow();
+    return Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), 1) - 7 * 3600 * 1000;
+  }
+  function lbPeriodRows(startMs){
+    var inP = {}, preP = {};
+    (lbRaw || []).forEach(function(r){
+      var t = Date.parse(r.updated_at);
+      if(isNaN(t)) return;
+      var k = r.name + "|" + r.unit;
+      if(t >= startMs){ if(!inP[k] || t > inP[k].t) inP[k] = { t:t, name:r.name, unit:r.unit, score:r.score }; }
+      else if(!preP[k] || t > preP[k].t){ preP[k] = { t:t, score:r.score }; }
+    });
+    var out = [];
+    Object.keys(inP).forEach(function(k){
+      out.push({ name:inP[k].name, unit:inP[k].unit, score: inP[k].score - (preP[k] ? preP[k].score : 0) });
+    });
+    out.sort(function(a, b){ return b.score - a.score; });
+    return out;
+  }
+  /* Móc kiểm chứng cho harness (không ảnh hưởng người dùng) */
+  window.__lbPeriod = { weekStartMs: lbWeekStartMs, monthStartMs: lbMonthStartMs,
+    rows: function(){ return { week: lbWeekRows, month: lbMonthRows }; },
+    setMode: function(m){ lbSetMode(m); }, mode: function(){ return lbMode; } };
   function bvEsc(t){
     return String(t == null ? "" : t).replace(/[&<>"']/g, function(c){
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
@@ -13530,7 +13584,7 @@ else document.addEventListener("DOMContentLoaded", init);
       html += "<div class=\"bv-ava\" aria-hidden=\"true\">" + bvEsc(bvInitial(r.name)) + "</div>";
       html += "<div class=\"bv-nm\">" + bvEsc(r.name) + "</div>";
       html += "<div class=\"bv-un\">" + bvEsc(r.unit) + "</div>";
-      html += "<div class=\"bv-pt\">" + bvEsc(r.score) + " điểm</div>";
+      html += "<div class=\"bv-pt\">" + bvEsc(r.score) + " " + lbPtLabel + "</div>";
     } else {
       html += "<div class=\"bv-ava bv-ava-empty\" aria-hidden=\"true\">?</div>";
       html += "<div class=\"bv-nm bv-nm-empty\">Đang chờ…</div>";
@@ -13545,9 +13599,12 @@ else document.addEventListener("DOMContentLoaded", init);
   }
   function bvLeader(){
     var el = $("bvLeaderLine"); if(!el) return;
-    if(lbTableOk && lbRows && lbRows.length){
-      var t = lbRows[0];
-      el.textContent = "\uD83E\uDD47 Đang dẫn đầu: " + t.name + " · " + t.unit + " · " + t.score + " điểm";
+    if(lbTableOk && lbWeekRows && lbWeekRows.length){
+      var t = lbWeekRows[0];
+      el.textContent = "\uD83E\uDD47 Đang dẫn đầu tuần này: " + t.name + " · " + t.unit + " · " + t.score + " điểm";
+      el.style.display = "";
+    } else if(lbTableOk){
+      el.textContent = "Tuần mới bắt đầu — bác học chăm là lên bảng đầu tiên nhé!";
       el.style.display = "";
     } else if(lbTableOk === false){
       el.textContent = "Bảng vàng đang được mở — bác học chăm là lên bảng nhé!";
@@ -13559,23 +13616,46 @@ else document.addEventListener("DOMContentLoaded", init);
   function lbRender(){
     var body = $("lbBoardBody"); if(!body) return;
     var mine = $("lbMyScore");
+    var guide = $("lbMyGuide");
     var p = prof();
-    if(mine) mine.textContent = p.joined ? ("Điểm của bác (" + p.name + " · " + p.unit + "): " + lbScore() + " điểm") : "";
+    var isMonth = lbMode === "month";
+    lbPtLabel = isMonth ? "điểm tháng" : "điểm tuần";
+    var modeRows = isMonth ? lbMonthRows : lbWeekRows;
+    if(mine){
+      if(p.joined && lbRaw){
+        var myRow = null;
+        (modeRows || []).forEach(function(r){ if(r.name === p.name && r.unit === p.unit) myRow = r; });
+        var myScore = myRow ? myRow.score : 0;
+        mine.textContent = (isMonth ? "Điểm tháng này của bác (" : "Điểm tuần này của bác (") + p.name + " · " + p.unit + "): " + myScore + " điểm";
+        if(guide){
+          if(!myRow || myScore === 0){
+            guide.textContent = isMonth ? "Học xong Bài 1 là có điểm đầu tiên của tháng nhé!" : "Học xong Bài 1 là có điểm đầu tiên của tuần nhé!";
+            guide.style.display = "";
+          } else guide.style.display = "none";
+        }
+      } else if(p.joined){
+        mine.textContent = "Điểm của bác (" + p.name + " · " + p.unit + "): " + lbScore() + " điểm";
+        if(guide) guide.style.display = "none";
+      } else {
+        mine.textContent = "";
+        if(guide) guide.style.display = "none";
+      }
+    }
     bvLeader();
     if(lbTableOk === false){
       body.innerHTML = bvPodiumEmpty(p)
         + "<p class=\"bv-msg\">Bảng vàng đang được mở — bác học và làm bài kiểm tra để lên bảng nhé!</p>";
       return;
     }
-    if(!lbRows){
+    if(!lbRaw){
       body.innerHTML = "<p style=\"font-weight:600;color:var(--muted)\">Đang tải bảng vàng…</p>"; return;
     }
     var filter = ($("lbUnitFilter") || {}).value || "";
-    var rows = lbRows.filter(function(r){ return !filter || r.unit === filter; }).slice(0, 20);
+    var rows = (modeRows || []).filter(function(r){ return !filter || r.unit === filter; }).slice(0, 20);
     if(!rows.length){
-      if(!filter && !lbRows.length){
+      if(!filter && !(modeRows && modeRows.length)){
         body.innerHTML = bvPodiumEmpty(p)
-          + "<p class=\"bv-msg\">Bảng vàng đang được mở — bác học và làm bài kiểm tra để lên bảng nhé!</p>";
+          + "<p class=\"bv-msg\">" + (isMonth ? "Tháng này chưa có ai ghi điểm — bác học xong Bài 1 là lên bảng đầu tiên nhé!" : "Tuần này chưa có ai ghi điểm — bác học xong Bài 1 là lên bảng đầu tiên nhé!") + "</p>";
       } else {
         body.innerHTML = "<p class=\"bv-msg\">Chưa có ai trong mục này — bác học và tham gia là người đầu tiên nhé!</p>";
       }
@@ -13583,7 +13663,7 @@ else document.addEventListener("DOMContentLoaded", init);
     }
     var html = "<div class=\"bv-pod\">" + bvSlot(rows[1] || null, 2, p) + bvSlot(rows[0] || null, 1, p) + bvSlot(rows[2] || null, 3, p) + "</div>";
     if(rows.length > 3){
-      html += "<div class=\"bv-listhead\" aria-hidden=\"true\"><span>HẠNG</span><span>HỌ TÊN</span><span>ĐƠN VỊ</span><span>TỔNG ĐIỂM</span></div>";
+      html += "<div class=\"bv-listhead\" aria-hidden=\"true\"><span>HẠNG</span><span>HỌ TÊN</span><span>ĐƠN VỊ</span><span>" + (isMonth ? "ĐIỂM THÁNG" : "ĐIỂM TUẦN") + "</span></div>";
       for(var i = 3; i < rows.length; i++){
         var r = rows[i];
         var me = p.joined && r.name === p.name && r.unit === p.unit;
@@ -13591,7 +13671,7 @@ else document.addEventListener("DOMContentLoaded", init);
           + "<span class=\"bv-rk\">" + (i + 1) + "</span>"
           + "<span class=\"bv-who\"><span class=\"bv-rname\">" + bvEsc(r.name) + "</span><span class=\"bv-runit\">" + bvEsc(r.unit) + "</span></span>"
           + "<span class=\"bv-runit2\">" + bvEsc(r.unit) + "</span>"
-          + "<span class=\"bv-rpt\">" + bvEsc(r.score) + "<small>điểm</small></span></div>";
+          + "<span class=\"bv-rpt\">" + bvEsc(r.score) + "<small>" + lbPtLabel + "</small></span></div>";
       }
     }
     body.innerHTML = html;
@@ -13603,17 +13683,14 @@ else document.addEventListener("DOMContentLoaded", init);
       if(!r.ok) throw new Error("http " + r.status);
       return r.json();
     }).then(function(rows){
-      var seen = {}, out = [];
-      (rows || []).forEach(function(r){
-        var k = r.name + "|" + r.unit;
-        if(!seen[k]){ seen[k] = 1; out.push(r); }
-      });
-      out.sort(function(a,b){ return b.score - a.score; });
-      lbRows = out; lbTableOk = true;
+      lbRaw = rows || [];
+      lbWeekRows = lbPeriodRows(lbWeekStartMs());
+      lbMonthRows = lbPeriodRows(lbMonthStartMs());
+      lbTableOk = true;
       var sel = $("lbUnitFilter");
       if(sel){
         var units = [];
-        out.forEach(function(r){ if(units.indexOf(r.unit) < 0) units.push(r.unit); });
+        lbRaw.forEach(function(r){ if(units.indexOf(r.unit) < 0) units.push(r.unit); });
         var cur = sel.value;
         sel.innerHTML = "";
         var o0 = document.createElement("option"); o0.value = ""; o0.textContent = "Tất cả đơn vị"; sel.appendChild(o0);
@@ -13625,6 +13702,16 @@ else document.addEventListener("DOMContentLoaded", init);
   }
   var lbFilter = $("lbUnitFilter");
   if(lbFilter) lbFilter.addEventListener("change", lbRender);
+  /* V69: 2 tab chế độ Tuần này / Tháng này */
+  function lbSetMode(m){
+    lbMode = m === "month" ? "month" : "week";
+    var tw = $("bvTabWeek"), tm = $("bvTabMonth");
+    if(tw){ tw.classList.toggle("active", lbMode === "week"); tw.setAttribute("aria-selected", lbMode === "week" ? "true" : "false"); }
+    if(tm){ tm.classList.toggle("active", lbMode === "month"); tm.setAttribute("aria-selected", lbMode === "month" ? "true" : "false"); }
+    lbRender();
+  }
+  var bvTw = $("bvTabWeek"); if(bvTw) bvTw.addEventListener("click", function(){ lbSetMode("week"); });
+  var bvTm = $("bvTabMonth"); if(bvTm) bvTm.addEventListener("click", function(){ lbSetMode("month"); });
   /* V68: thẻ vàng ở Trang chủ mở màn Bảng Vàng và nạp lại dữ liệu */
   var bvBtn = $("bvCardBtn");
   if(bvBtn) bvBtn.addEventListener("click", function(){
