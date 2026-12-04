@@ -3211,6 +3211,27 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
   .v727-bannerm img{width:100%;height:auto;display:block}
 }
 </style>
+<style>
+/* ================= V72.8 BO HERO MOBILE =================
+   Bo khoi HERO XANH CU (.hero goc cua viewHome) o DIEN THOAI
+   (<1024px): banner Bang Vang V72.7 da lam dau trang. Chi AN
+   bang CSS — DOM giu nguyen vi nhieu script tham chieu phan tu
+   trong hero (#ctaStart, #ctaGuide, #wotdListen...) va script
+   V23 da tach the Tu cua ngay (.hero-card) ra thanh section
+   #v23Votd rieng tu truoc. Desktop da an .hero tu V72 nen
+   khong bi anh huong. Nut "Bat dau hoc ngay" (von nam trong
+   hero) duoc thay bang nut CTA mobile #ctaStartMobile do
+   script V72.8 o cuoi body chen ngay duoi dai Huy chuong vang;
+   bam nut nay kich hoat dung #ctaStart goc. */
+.v728-ctawrap{display:none}
+@media (max-width:1023.98px){
+  #viewHome .hero{display:none}
+  .v728-ctawrap{display:block;padding-top:12px}
+  .v728-cta{display:flex;width:100%;min-height:60px;align-items:center;justify-content:center;gap:10px;font-size:1.12em}
+  .v728-cta .ic{width:24px;height:24px;flex:none}
+  .v728-cta:active{transform:scale(.99)}
+}
+</style>
 
 </head>
 <body>
@@ -14671,6 +14692,40 @@ else document.addEventListener("DOMContentLoaded", init);
   window.addEventListener("load", function(){ syncStats(); syncNav(); });
   setTimeout(syncStats, 800);
   setInterval(syncStats, 5000);
+})();
+</script>
+
+<script>
+/* ================= V72.8 BO HERO MOBILE =================
+   Khoi hero xanh cu bi an o dien thoai bang CSS (khoi style
+   V72.8 trong head). Nut "Bat dau hoc ngay" #ctaStart von nam
+   trong hero nen duoc thay bang nut CTA mobile #ctaStartMobile
+   chen NGAY DUOI dai Huy chuong vang (.v726-stripwrap), cung
+   thu tu dau trang: banner -> dai vang -> nut hoc ngay -> the
+   vang. Bam nut nay kich hoat dung #ctaStart goc (phan tu van
+   con trong DOM, chi bi an o <1024px) nen hanh vi vao bai hoc
+   tiep theo giong het nut cu. Nut chi hien o <1024px nho CSS
+   .v728-ctawrap; desktop da co dai .v72-start rieng. */
+(function(){
+  "use strict";
+  try{
+    var home = document.getElementById("viewHome");
+    var stripWrap = home ? home.querySelector(".v726-stripwrap") : null;
+    if(!home || !stripWrap || document.getElementById("ctaStartMobile")) return;
+    var wrap = document.createElement("div");
+    wrap.className = "wrap v728-ctawrap";
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn btn-primary v728-cta";
+    btn.id = "ctaStartMobile";
+    btn.innerHTML = '<svg class="ic" aria-hidden="true"><use href="#ic-play"></use></svg> Bắt đầu học ngay';
+    wrap.appendChild(btn);
+    stripWrap.parentNode.insertBefore(wrap, stripWrap.nextSibling);
+    btn.addEventListener("click", function(){
+      var c = document.getElementById("ctaStart");
+      if(c) c.click();
+    });
+  }catch(e){}
 })();
 </script>
 
