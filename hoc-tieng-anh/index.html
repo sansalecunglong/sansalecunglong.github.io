@@ -13153,6 +13153,12 @@ function buildLights(host, small){
     new IntersectionObserver(function(es){ if(es[0].isIntersecting) draw(); }, { threshold: 0.01 }).observe(box);
     new IntersectionObserver(function(es){ if(es[0].isIntersecting) draw(); }, { threshold: 0.01 }).observe(host);
   }
+  /* V73 KD-0512-001-A: host trong view an (lesson-head) — ve lai ngay khi view doi class active,
+     vi luc mo bai head co the da cuon khoi viewport truoc khi IntersectionObserver kip chay. */
+  var viewEl = host.closest ? host.closest(".view") : null;
+  if(viewEl && "MutationObserver" in window){
+    new MutationObserver(function(){ draw(); }).observe(viewEl, { attributes: true, attributeFilter: ["class"] });
+  }
 }
 function buildSnow(){
   var box = document.createElement("div");
