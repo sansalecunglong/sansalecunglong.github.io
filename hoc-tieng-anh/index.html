@@ -3167,7 +3167,7 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
   .v72-bvstrip{position:absolute;left:21%;top:79%;width:46%;height:13%;display:flex;align-items:center;gap:10px;padding:0 16px 0 12px;border:0;cursor:pointer;border-radius:999px;background:linear-gradient(180deg,#fff3a0 0%,#ffe873 48%,#ffd83d 100%);box-shadow:0 5px 14px rgba(146,110,0,.38),inset 0 2px 0 rgba(255,255,255,.8),inset 0 -3px 0 rgba(214,144,0,.35);font:inherit;text-align:left;z-index:3}
   .v72-bvstrip:active{transform:scale(.99)}
   .v72-bvstrip .ic{width:30px;height:30px;flex:none;filter:drop-shadow(0 2px 3px rgba(146,110,0,.4))}
-  .v72-bvstrip-tx{font-weight:800;color:#12283f;font-size:clamp(12px,1.15vw,17px);line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .v72-bvstrip-tx{font-weight:800;color:#12283f;font-size:clamp(12px,1.15vw,17px);line-height:1.15;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   html.hc .v72-bvstrip{background:#fff;box-shadow:inset 0 0 0 3px #000}
   html.hc .v72-bvstrip-tx{color:#000}
 }
@@ -13896,15 +13896,17 @@ else document.addEventListener("DOMContentLoaded", init);
      CHUNG ket qua dan dau tuan t vua tinh o bvLeader() (khong tinh
      lai, khong lech voi the vang). Khac the vang o quy tac vinh
      danh: phai co diem tuan > 0 moi ghi ten nguoi dan dau; chua
-     ai co diem thi moi hoc de duoc vinh danh dau tien. */
+     ai co diem thi moi hoc de duoc vinh danh dau tien.
+     V72.5 CHU HUY CHUONG VANG: chu tren dai rut ngan 1 dong theo
+     mau "Huy chuong vang: ..." (chi dai banner; the vang giu nguyen). */
   function bvStripUpdate(t){
     var tx = $("bvBannerStripTx"); if(!tx) return;
     if(lbTableOk && t && t.score > 0){
-      tx.textContent = "Đang dẫn đầu tuần này: " + t.name + " · " + t.unit + " · " + t.score + " điểm";
+      tx.textContent = "Huy chương vàng: " + t.name + " · " + t.unit + " · " + t.score + " điểm";
     } else if(lbTableOk === false){
-      tx.textContent = "Bảng vàng đang được mở — bác học chăm là lên bảng nhé!";
+      tx.textContent = "Huy chương vàng: đang mở…";
     } else if(lbTableOk){
-      tx.textContent = "Tuần mới bắt đầu — bác học chăm là được vinh danh đầu tiên nhé!";
+      tx.textContent = "Huy chương vàng: đang chờ bác đầu tiên!";
     }
   }
   function lbRender(){
@@ -14483,7 +14485,7 @@ else document.addEventListener("DOMContentLoaded", init);
     bvStrip.id = "bvBannerStrip";
     bvStrip.setAttribute("aria-label", "Mở bảng vàng vinh danh");
     bvStrip.innerHTML = svgUse("ic-medal") +
-      '<span class="v72-bvstrip-tx" id="bvBannerStripTx">Tuần mới bắt đầu — bác học chăm là được vinh danh đầu tiên nhé!</span>';
+      '<span class="v72-bvstrip-tx" id="bvBannerStripTx">Huy chương vàng: đang mở…</span>';
     art.appendChild(bvStrip);
     bvStrip.addEventListener("click", function(){
       if(typeof showView === "function") showView("viewBangVang");
