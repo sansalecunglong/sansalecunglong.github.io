@@ -3181,6 +3181,22 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
   .v72-bvstrip{display:flex}
 }
 </style>
+<style>
+/* ================= V72.6 HUY CHUONG MOBILE =================
+   Dai vang dong tren DIEN THOAI (<1024px): ban sao cua dai
+   #bvBannerStrip desktop, dat ngay duoi hero Trang chu, tren
+   the vang. Desktop an han (dai desktop giu nguyen). */
+.v726-stripwrap{display:none}
+@media (max-width:1023.98px){
+  .v726-stripwrap{display:block;padding-top:12px}
+  .v726-bvstrip-m{display:flex;align-items:center;gap:9px;width:100%;padding:10px 16px 10px 12px;border:0;cursor:pointer;border-radius:999px;background:linear-gradient(180deg,#fff3a0 0%,#ffe873 48%,#ffd83d 100%);box-shadow:0 5px 14px rgba(146,110,0,.38),inset 0 2px 0 rgba(255,255,255,.8),inset 0 -3px 0 rgba(214,144,0,.35);font:inherit;text-align:left}
+  .v726-bvstrip-m:active{transform:scale(.99)}
+  .v726-bvstrip-m .ic{width:28px;height:28px;flex:none;filter:drop-shadow(0 2px 3px rgba(146,110,0,.4))}
+  .v726-bvstrip-m-tx{font-weight:800;color:#12283f;font-size:16px;line-height:1.15;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  html.hc .v726-bvstrip-m{background:#fff;box-shadow:inset 0 0 0 3px #000}
+  html.hc .v726-bvstrip-m-tx{color:#000}
+}
+</style>
 
 </head>
 <body>
@@ -12677,6 +12693,27 @@ try{
   var statsTop = document.querySelector(".progress-card .progress-top");
   var lastAnchor = hero;
 
+  /* --- V72.6 HUY CHUONG MOBILE: dai vang dong cua dien thoai chen
+         VAO DAU chuoi sap xep nay (ngay sau hero, TRUOC the vang o
+         buoc 0 ben duoi) — cung bai hoc KD-0212-001: khoi moi phai
+         nam trong chuoi insertBefore nay, neu khong se bi don
+         xuong cuoi trang. Noi dung do bvStripUpdate() (khoi V69)
+         ghi chung nguon voi dai desktop, khong bao gio lech nhau. --- */
+  var bvStripMWrap = el("div", "wrap v726-stripwrap");
+  var bvStripM = el("button", "v726-bvstrip-m");
+  bvStripM.type = "button";
+  bvStripM.id = "bvStripMobile";
+  bvStripM.setAttribute("aria-label", "Mở bảng vàng vinh danh");
+  bvStripM.innerHTML = '<svg class="ic" aria-hidden="true"><use href="#ic-medal"></use></svg>' +
+    '<span class="v726-bvstrip-m-tx" id="bvStripMobileTx">Huy chương vàng: đang mở\u2026</span>';
+  bvStripMWrap.appendChild(bvStripM);
+  home.insertBefore(bvStripMWrap, lastAnchor.nextSibling);
+  lastAnchor = bvStripMWrap;
+  bvStripM.addEventListener("click", function(){
+    if(typeof showView === "function") showView("viewBangVang");
+    if(typeof window.__lbReload === "function") window.__lbReload();
+  });
+
   /* --- 0) V68.1 (KD-0212-001): thẻ vàng Bảng Vàng phải đứng NGAY SAU hero.
          Trong HTML tĩnh thẻ đã nằm sau hero, nhưng chuỗi insertBefore ở các
          bước 1–5 dưới đây dồn thẻ xuống sau lessonsSection (bản V68 đo thực
@@ -13900,14 +13937,20 @@ else document.addEventListener("DOMContentLoaded", init);
      V72.5 CHU HUY CHUONG VANG: chu tren dai rut ngan 1 dong theo
      mau "Huy chuong vang: ..." (chi dai banner; the vang giu nguyen). */
   function bvStripUpdate(t){
-    var tx = $("bvBannerStripTx"); if(!tx) return;
+    /* V72.6 HUY CHUONG MOBILE: tinh chu mot lan, ghi cho CA dai
+       desktop (#bvBannerStripTx) lan dai dien thoai
+       (#bvStripMobileTx) — hai dai khong bao gio lech nhau. */
+    var s = null;
     if(lbTableOk && t && t.score > 0){
-      tx.textContent = "Huy chương vàng: " + t.name + " · " + t.unit + " · " + t.score + " điểm";
+      s = "Huy chương vàng: " + t.name + " · " + t.unit + " · " + t.score + " điểm";
     } else if(lbTableOk === false){
-      tx.textContent = "Huy chương vàng: đang mở…";
+      s = "Huy chương vàng: đang mở…";
     } else if(lbTableOk){
-      tx.textContent = "Huy chương vàng: đang chờ bác đầu tiên!";
+      s = "Huy chương vàng: đang chờ bác đầu tiên!";
     }
+    if(s === null) return;
+    var tx = $("bvBannerStripTx"); if(tx) tx.textContent = s;
+    var txm = $("bvStripMobileTx"); if(txm) txm.textContent = s;
   }
   function lbRender(){
     var body = $("lbBoardBody"); if(!body) return;
