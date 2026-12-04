@@ -12695,7 +12695,7 @@ try{ renderLessonGrid(); }catch(e){}
 
 
 /* ---------- KD-2411-003 — banner báo bản mới (V58): kiểm tra version.json nền, không tự tải lại, không hiện khi đang ghi âm/chấm ---------- */
-var APP_VERSION = "V72";
+var APP_VERSION = "V73"; /* V73 KD-0512-001: khoi phuc day den Noel */
 var updDismissed = false, updPending = false;
 function updIsBusy(){
   try{
@@ -13089,15 +13089,18 @@ var reduced = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduc
 var seed = 1234567;
 function rnd(){ seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
 function init(){
-  var heroPanel = document.querySelector(".hero-panel");
-  if(heroPanel){
-    buildLights(heroPanel, false);
-    if(CFG.cornerSVG){
-      var d = document.createElement("div");
-      d.className = "noel-corner"; d.setAttribute("aria-hidden","true");
-      d.innerHTML = CFG.cornerSVG;
-      heroPanel.appendChild(d);
-    }
+  /* V73 KD-0512-001: .hero cu da an (DIV.hero display:none tu V72.7) nen
+     day den khong con host hien — gan vao banner dang hien thay vi .hero-panel.
+     Goc ong gia Noel KHONG gan vao banner (anh 98px che co gai/Trau/Big Ben) — cho KD-0512-002. */
+  var homeHost = null;
+  [".v72-heroart", ".v727-bannerwrap", ".hero-panel"].forEach(function(sel){
+    if(homeHost) return;
+    var el = document.querySelector(sel);
+    if(el && el.clientWidth > 0) homeHost = el;
+  });
+  if(homeHost){
+    if(window.getComputedStyle(homeHost).position === "static") homeHost.style.position = "relative";
+    buildLights(homeHost, false);
   }
   var lh = document.querySelector("#viewLesson .lesson-head");
   if(lh){ lh.classList.add("noel-host"); buildLights(lh, true); }
@@ -13139,10 +13142,16 @@ function buildLights(host, small){
     box.innerHTML = '<svg width="' + w + '" height="' + H + '" aria-hidden="true"><path d="' + path +
       '" fill="none" stroke="rgba(23,43,30,.55)" stroke-width="2"/></svg>' + html;
   }
+  /* V73 KD-0512-001: ve lai khi host chua co rong (view an luc init, mo bai moi hien):
+     thu lai 400ms x toi da 10 lan + quan sat ca HOST chu khong chi box. */
+  var tries = 0;
+  function drawSoon(){ if(box.children.length) return; if(tries++ < 10) setTimeout(function(){ draw(); drawSoon(); }, 400); }
   draw();
+  drawSoon();
   window.addEventListener("resize", function(){ clearTimeout(timer); timer = setTimeout(draw, 180); });
   if("IntersectionObserver" in window){
     new IntersectionObserver(function(es){ if(es[0].isIntersecting) draw(); }, { threshold: 0.01 }).observe(box);
+    new IntersectionObserver(function(es){ if(es[0].isIntersecting) draw(); }, { threshold: 0.01 }).observe(host);
   }
 }
 function buildSnow(){
