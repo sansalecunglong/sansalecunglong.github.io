@@ -3157,12 +3157,17 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
   /* ---------- Cac view khac: rong thoang duoi header ---------- */
   .view .wrap{padding-left:16px;padding-right:16px}
 
-  /* ---------- V72.3 DAI VINH DANH DONG tren banner ---------- */
+  /* ---------- V72.3 DAI VINH DANH DONG tren banner ----------
+     V72.4 DAI HA XUONG: banner moi co dong phu "Vinh danh bac hoc
+     cham nhat tuan nay" ket thuc o ~77% chieu cao anh (do truc tiep
+     tren file banner 2140x656); dai ha xuong duoi dong phu (top 79%,
+     cao 13% -> day 92%), thu gon ngang 46% o vung hoa co giua banner
+     (trai 21% -> phai 67%), chu nho lai cho gon gang. */
   .v72-heroart{position:relative}
-  .v72-bvstrip{position:absolute;left:1.9%;top:68%;width:54.9%;height:21%;display:flex;align-items:center;gap:12px;padding:0 20px 0 14px;border:0;cursor:pointer;border-radius:999px;background:linear-gradient(180deg,#fff3a0 0%,#ffe873 48%,#ffd83d 100%);box-shadow:0 5px 14px rgba(146,110,0,.38),inset 0 2px 0 rgba(255,255,255,.8),inset 0 -3px 0 rgba(214,144,0,.35);font:inherit;text-align:left;z-index:3}
+  .v72-bvstrip{position:absolute;left:21%;top:79%;width:46%;height:13%;display:flex;align-items:center;gap:10px;padding:0 16px 0 12px;border:0;cursor:pointer;border-radius:999px;background:linear-gradient(180deg,#fff3a0 0%,#ffe873 48%,#ffd83d 100%);box-shadow:0 5px 14px rgba(146,110,0,.38),inset 0 2px 0 rgba(255,255,255,.8),inset 0 -3px 0 rgba(214,144,0,.35);font:inherit;text-align:left;z-index:3}
   .v72-bvstrip:active{transform:scale(.99)}
-  .v72-bvstrip .ic{width:36px;height:36px;flex:none;filter:drop-shadow(0 2px 3px rgba(146,110,0,.4))}
-  .v72-bvstrip-tx{font-weight:800;color:#12283f;font-size:clamp(13px,1.42vw,20px);line-height:1.18;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .v72-bvstrip .ic{width:30px;height:30px;flex:none;filter:drop-shadow(0 2px 3px rgba(146,110,0,.4))}
+  .v72-bvstrip-tx{font-weight:800;color:#12283f;font-size:clamp(12px,1.15vw,17px);line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   html.hc .v72-bvstrip{background:#fff;box-shadow:inset 0 0 0 3px #000}
   html.hc .v72-bvstrip-tx{color:#000}
 }
