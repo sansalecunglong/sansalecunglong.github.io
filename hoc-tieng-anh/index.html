@@ -3197,6 +3197,20 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
   html.hc .v726-bvstrip-m-tx{color:#000}
 }
 </style>
+<style>
+/* ================= V72.7 BANNER MOBILE =================
+   Anh banner "Bang Vang Vinh Danh" (assets-mau/banner.jpg) tren
+   DIEN THOAI (<1024px): ban sao cua .v72-heroart desktop, dung o
+   tren cung Trang chu dien thoai, giu nguyen ti le 2140x656,
+   bo goc + bong do nhu the; dai Huy chuong vang V72.6 nam ngay
+   duoi anh (JS chen lien sau khoi nay). Desktop an han. */
+.v727-bannerwrap{display:none}
+@media (max-width:1023.98px){
+  .v727-bannerwrap{display:block;padding-top:14px}
+  .v727-bannerm{border-radius:22px;overflow:hidden;line-height:0;box-shadow:0 10px 24px rgba(11,78,162,.28)}
+  .v727-bannerm img{width:100%;height:auto;display:block}
+}
+</style>
 
 </head>
 <body>
@@ -12693,12 +12707,28 @@ try{
   var statsTop = document.querySelector(".progress-card .progress-top");
   var lastAnchor = hero;
 
-  /* --- V72.6 HUY CHUONG MOBILE: dai vang dong cua dien thoai chen
-         VAO DAU chuoi sap xep nay (ngay sau hero, TRUOC the vang o
-         buoc 0 ben duoi) — cung bai hoc KD-0212-001: khoi moi phai
-         nam trong chuoi insertBefore nay, neu khong se bi don
-         xuong cuoi trang. Noi dung do bvStripUpdate() (khoi V69)
-         ghi chung nguon voi dai desktop, khong bao gio lech nhau. --- */
+  /* --- V72.7 BANNER MOBILE: anh banner "Bang Vang Vinh Danh"
+         (assets-mau/banner.jpg — cung anh voi .v72-heroart desktop)
+         len TREN CUNG Trang chu dien thoai: chen TRUOC hero trong
+         chuoi sap xep nay (dung bai hoc KD-0212-001: khoi moi phai
+         nam trong chuoi insertBefore nay). Chi hien o <1024px nho
+         CSS .v727-bannerwrap; desktop giu nguyen 100%. --- */
+  var bvBannerMWrap = el("div", "wrap v727-bannerwrap");
+  var bvBannerM = el("div", "v727-bannerm");
+  var bvBannerMImg = document.createElement("img");
+  bvBannerMImg.src = "assets-mau/banner.jpg";
+  bvBannerMImg.alt = "Bảng Vàng Vinh Danh — học tiếng Anh mỗi ngày";
+  bvBannerM.appendChild(bvBannerMImg);
+  bvBannerMWrap.appendChild(bvBannerM);
+  home.insertBefore(bvBannerMWrap, hero);
+
+  /* --- V72.6 HUY CHUONG MOBILE: dai vang dong cua dien thoai.
+         V72.7: dai chuyen len gan lien NGAY DUOI anh banner mobile
+         (ca khoi banner + dai nam truoc hero); lastAnchor GIU
+         NGUYEN la hero de cac buoc sau (the vang o buoc 0 ben
+         duoi...) van chen sau hero dung nhu truoc. Noi dung do
+         bvStripUpdate() (khoi V69) ghi chung nguon voi dai
+         desktop, khong bao gio lech nhau. --- */
   var bvStripMWrap = el("div", "wrap v726-stripwrap");
   var bvStripM = el("button", "v726-bvstrip-m");
   bvStripM.type = "button";
@@ -12707,8 +12737,7 @@ try{
   bvStripM.innerHTML = '<svg class="ic" aria-hidden="true"><use href="#ic-medal"></use></svg>' +
     '<span class="v726-bvstrip-m-tx" id="bvStripMobileTx">Huy chương vàng: đang mở\u2026</span>';
   bvStripMWrap.appendChild(bvStripM);
-  home.insertBefore(bvStripMWrap, lastAnchor.nextSibling);
-  lastAnchor = bvStripMWrap;
+  home.insertBefore(bvStripMWrap, bvBannerMWrap.nextSibling);
   bvStripM.addEventListener("click", function(){
     if(typeof showView === "function") showView("viewBangVang");
     if(typeof window.__lbReload === "function") window.__lbReload();
