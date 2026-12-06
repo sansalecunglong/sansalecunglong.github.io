@@ -12695,7 +12695,7 @@ try{ renderLessonGrid(); }catch(e){}
 
 
 /* ---------- KD-2411-003 — banner báo bản mới (V58): kiểm tra version.json nền, không tự tải lại, không hiện khi đang ghi âm/chấm ---------- */
-var APP_VERSION = "V73"; /* V73 KD-0512-001: khoi phuc day den Noel */
+var APP_VERSION = "V74"; /* V74 KD-0712-001: the vang chi vinh danh dan dau tuan co diem > 0 */
 var updDismissed = false, updPending = false;
 function updIsBusy(){
   try{
@@ -14024,10 +14024,12 @@ else document.addEventListener("DOMContentLoaded", init);
     return "<div class=\"bv-pod\" aria-hidden=\"true\">" + bvSlot(null, 2, p) + bvSlot(null, 1, p) + bvSlot(null, 3, p) + "</div>";
   }
   function bvLeader(){
+    /* V74 KD-0712-001: chi vinh danh khi dan dau tuan co diem > 0 (cung quy tac V72.3 cua dai vinh danh);
+       dau tuan chua ai co diem thi roi xuong nhanh "Tuan moi bat dau…" ben duoi, khong ghi ten nguoi 0 diem. */
     var el = $("bvLeaderLine");
     var t = (lbWeekRows && lbWeekRows.length) ? lbWeekRows[0] : null;
     if(el){
-      if(lbTableOk && t){
+      if(lbTableOk && t && t.score > 0){
         el.textContent = "\uD83E\uDD47 Đang dẫn đầu tuần này: " + t.name + " · " + t.unit + " · " + t.score + " điểm";
         el.style.display = "";
       } else if(lbTableOk){
