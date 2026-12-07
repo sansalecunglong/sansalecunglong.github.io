@@ -3280,6 +3280,32 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
   html.hc #bottomNav #bnNini{background:#0B2A5B;box-shadow:none;transform:none;border:2px solid #000000}
 }
 </style>
+<style>
+/* ================= V75 ANH DAI DIEN =================
+   Cho cai anh dai dien cua nguoi hoc: o Cai dat (khu Ten, don vi
+   & Bang xep hang) co o xem truoc + nut "Tai anh len" / "Xoa anh".
+   Anh duoc thu ve 256x256 JPEG ngay trong trang, luu data URL o
+   localStorage khoa rieng "tieng-anh-avatar-v1" — CHI tren may cua
+   nguoi hoc, khong gui len Supabase (bang giu nguyen 4 truong).
+   Hien thi: o Cai dat, avatar header desktop (#v72Avatar), dong
+   cua chinh nguoi hoc tren Bang Vang (.bv-slot.me / .bv-row.me)
+   va canh dong dan dau tren the vang Trang chu khi nguoi dan dau
+   chinh la minh. Chua co anh thi moi cho giu nguyen nhu cu. */
+.avt-box{display:flex;gap:14px;align-items:flex-start;margin:2px 0 16px}
+.avt-preview{width:78px;height:78px;border-radius:50%;background:linear-gradient(145deg,#4F9CF9,#2563EB);color:#fff;font-size:33px;font-weight:900;display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none;border:3px solid #fff;box-shadow:0 4px 12px rgba(11,42,91,.28)}
+.avt-preview img{width:100%;height:100%;object-fit:cover;display:block}
+.avt-actions{flex:1;min-width:0}
+.avt-title{font-weight:800;font-size:17px;margin:2px 0 2px}
+.avt-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:9px;align-items:center}
+.avt-btns .btn{min-height:48px}
+.avt-up-label{cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+#v72Avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.bv-ava img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.avt-mini{display:inline-flex;width:30px;height:30px;border-radius:50%;overflow:hidden;vertical-align:-9px;margin-right:8px;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.22);flex:none;background:#2563EB}
+.avt-mini img{width:100%;height:100%;object-fit:cover;display:block}
+.avt-leader-img{width:27px;height:27px;border-radius:50%;object-fit:cover;vertical-align:-8px;margin-right:7px;border:2px solid #fff;box-shadow:0 2px 5px rgba(0,0,0,.25)}
+html.hc .avt-preview{background:#0B2A5B;box-shadow:none;border-color:#000}
+</style>
 
 </head>
 <body>
@@ -4297,6 +4323,20 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
         <div class="dm-section">
           <div class="dm-label">Tên, đơn vị &amp; Bảng xếp hạng</div>
           <p class="dm-note">Tên và đơn vị chỉ dùng để hiện trên Bảng xếp hạng (cùng với điểm học). Tắt tham gia là trang ngừng gửi điểm ngay.</p>
+          <!-- V75 ANH DAI DIEN: o cai anh dai dien cua nguoi hoc (luu chi tren may nay) -->
+          <div class="avt-box">
+            <div class="avt-preview" id="avtPreview" aria-hidden="true">?</div>
+            <div class="avt-actions">
+              <div class="avt-title">Ảnh đại diện</div>
+              <p class="dm-note" style="margin:0">Bác tải một tấm ảnh của mình lên — ảnh hiện cạnh tên của bác ở đây, trên Bảng Vàng và ở nút tài khoản. Ảnh chỉ lưu trên máy này, không gửi đi đâu cả.</p>
+              <div class="avt-btns">
+                <label class="btn btn-primary avt-up-label" for="avtFile">Tải ảnh lên</label>
+                <input type="file" id="avtFile" accept="image/*" hidden>
+                <button type="button" class="btn btn-ghost" id="avtRemove" hidden>Xóa ảnh</button>
+              </div>
+              <p class="dm-note" id="avtStatus" role="status" style="margin:7px 0 0"></p>
+            </div>
+          </div>
           <label for="lbSetName" style="font-weight:700">Tên của bác</label>
           <input type="text" class="lb-set-input" id="lbSetName" maxlength="60" placeholder="Ví dụ: Nguyễn Văn A">
           <label for="lbSetUnit" style="font-weight:700">Đơn vị của bác</label>
@@ -14791,6 +14831,204 @@ else document.addEventListener("DOMContentLoaded", init);
       if(c) c.click();
     });
   }catch(e){}
+})();
+</script>
+
+<script>
+/* ================= V75 ANH DAI DIEN =================
+   Cho cai anh dai dien cua nguoi hoc (muc "Anh dai dien" trong
+   man Cai dat, khu Ten, don vi & Bang xep hang):
+   - Tai anh tu may -> ve len canvas cat vuong giua, thu ve
+     256x256, JPEG 0.85 -> luu data URL vao localStorage khoa
+     rieng "tieng-anh-avatar-v1". Anh CHI o tren may cua nguoi
+     hoc; bang Supabase giu nguyen hop dong 4 truong, khong gui
+     anh di dau.
+   - Hien thi: o xem truoc o Cai dat; avatar header desktop
+     (#v72Avatar, thay icon nguoi mac dinh); buc vinh danh va
+     dong hang cua chinh minh tren Bang Vang (.bv-slot.me /
+     .bv-row.me — trang tu danh dau "me" khi ten + don vi khop
+     ho so); canh dong dan dau tren the vang Trang chu khi nguoi
+     dan dau tuan chinh la minh.
+   - Chua co anh: moi cho giu nguyen nhu cu (chu cai dau ten /
+     icon nguoi mac dinh), khong vo bo cuc. */
+(function(){
+  "use strict";
+  var KEY = "tieng-anh-avatar-v1";
+  var STORE_KEY = "tieng-anh-nguoi-moi-v1";
+  var PERSON_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12.2c2.9 0 5-2.2 5-5s-2.1-5-5-5-5 2.2-5 5 2.1 5 5 5zm0 2.3c-3.6 0-10.8 1.8-10.8 5.4V22h21.6v-2.1c0-3.6-7.2-5.4-10.8-5.4z"/></svg>';
+  function $(id){ return document.getElementById(id); }
+  function get(){ try{ return localStorage.getItem(KEY) || ""; }catch(e){ return ""; } }
+  function myProfile(){
+    try{
+      var s = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
+      if(s && s.profile) return { name: s.profile.name || "", unit: s.profile.unit || "" };
+    }catch(e){}
+    return { name: "", unit: "" };
+  }
+  function initial(name){
+    var parts = String(name || "").trim().split(/\s+/);
+    var w = parts.length ? parts[parts.length - 1] : "";
+    return w ? w.charAt(0).toUpperCase() : "?";
+  }
+  function say(msg){ var st = $("avtStatus"); if(st) st.textContent = msg || ""; }
+  function mkImg(d){
+    var im = document.createElement("img");
+    im.src = d; im.alt = ""; im.setAttribute("aria-hidden", "true");
+    return im;
+  }
+
+  function applySettings(){
+    var pv = $("avtPreview"); if(!pv) return;
+    var d = get();
+    var img = pv.querySelector("img");
+    if(d){
+      if(!img){ pv.innerHTML = ""; pv.appendChild(mkImg(d)); }
+      else if(img.getAttribute("src") !== d) img.src = d;
+    } else {
+      var ini = initial(myProfile().name);
+      if(img || pv.textContent !== ini) pv.textContent = ini;
+    }
+    var rm = $("avtRemove"); if(rm) rm.hidden = !d;
+  }
+  function applyHeader(){
+    var hv = $("v72Avatar"); if(!hv) return;
+    var d = get();
+    var img = hv.querySelector("img");
+    if(d){
+      if(!img){ hv.innerHTML = ""; hv.appendChild(mkImg(d)); }
+      else if(img.getAttribute("src") !== d) img.src = d;
+    } else if(img){
+      hv.innerHTML = PERSON_SVG;
+    }
+  }
+  function applyBoard(){
+    var body = $("lbBoardBody"); if(!body) return;
+    var d = get();
+    var ava = body.querySelector(".bv-slot.me .bv-ava");
+    if(ava){
+      var img = ava.querySelector("img");
+      if(d){
+        if(!img){ ava.innerHTML = ""; ava.appendChild(mkImg(d)); }
+        else if(img.getAttribute("src") !== d) img.src = d;
+      } else if(img){
+        var nm = body.querySelector(".bv-slot.me .bv-nm");
+        ava.textContent = initial(nm ? nm.textContent : "");
+      }
+    }
+    var who = body.querySelector(".bv-row.me .bv-who");
+    if(who){
+      var mini = who.querySelector(".avt-mini");
+      if(d){
+        if(!mini){
+          var sp = document.createElement("span");
+          sp.className = "avt-mini"; sp.setAttribute("aria-hidden", "true");
+          sp.appendChild(mkImg(d));
+          who.insertBefore(sp, who.firstChild);
+        } else {
+          var mi = mini.querySelector("img");
+          if(mi && mi.getAttribute("src") !== d) mi.src = d;
+        }
+      } else if(mini){
+        mini.parentNode.removeChild(mini);
+      }
+    }
+  }
+  function applyLeader(){
+    var el = $("bvLeaderLine"); if(!el) return;
+    if(el.style.display === "none") return;
+    var d = get();
+    var top = null;
+    try{
+      var rows = (window.__lbPeriod && window.__lbPeriod.rows) ? window.__lbPeriod.rows().week : null;
+      top = (rows && rows.length) ? rows[0] : null;
+    }catch(e){}
+    var p = myProfile();
+    var isMe = !!(d && top && top.score > 0 && p.name && top.name === p.name && top.unit === p.unit);
+    var img = el.querySelector("img.avt-leader-img");
+    if(isMe){
+      if(img && img.getAttribute("src") === d) return;
+      var txt = el.textContent || "";
+      el.innerHTML = "";
+      var im = mkImg(d); im.className = "avt-leader-img";
+      el.appendChild(im);
+      el.appendChild(document.createTextNode(txt));
+    } else if(img){
+      el.textContent = el.textContent || "";
+    }
+  }
+  function apply(){ applySettings(); applyHeader(); applyBoard(); applyLeader(); }
+
+  /* ---------- Tai anh len ---------- */
+  var file = $("avtFile");
+  if(file) file.addEventListener("change", function(){
+    var f = file.files && file.files[0];
+    file.value = "";
+    if(!f) return;
+    if(!/^image\//.test(f.type || "")){
+      say("File bác vừa chọn không phải là ảnh — bác chọn một file ảnh (JPG, PNG…) nhé.");
+      return;
+    }
+    var url = URL.createObjectURL(f);
+    var img = new Image();
+    img.onload = function(){
+      try{
+        var S = 256;
+        var w = img.naturalWidth || 0, h = img.naturalHeight || 0;
+        if(!w || !h) throw new Error("bad image");
+        var side = Math.min(w, h);
+        var c = document.createElement("canvas");
+        c.width = S; c.height = S;
+        var cx = c.getContext("2d");
+        cx.drawImage(img, (w - side) / 2, (h - side) / 2, side, side, 0, 0, S, S);
+        URL.revokeObjectURL(url);
+        var data = c.toDataURL("image/jpeg", 0.85);
+        try{ localStorage.setItem(KEY, data); }
+        catch(e){
+          say("Máy đã gần đầy bộ nhớ nên chưa lưu được ảnh — bác thử chọn một tấm ảnh nhẹ hơn nhé.");
+          return;
+        }
+        say("Đã lưu ảnh đại diện rồi bác nhé!");
+        apply();
+      }catch(e){
+        say("Tấm ảnh này chưa xử lý được — bác thử chọn ảnh khác nhé.");
+      }
+    };
+    img.onerror = function(){
+      URL.revokeObjectURL(url);
+      say("Chưa mở được tấm ảnh này — bác thử chọn ảnh khác nhé.");
+    };
+    img.src = url;
+  });
+
+  /* ---------- Xoa anh ---------- */
+  var rm = $("avtRemove");
+  if(rm) rm.addEventListener("click", function(){
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    say("Đã xóa ảnh đại diện — trang dùng lại hình mặc định.");
+    apply();
+  });
+
+  /* Ten vua luu xong thi cap nhat chu cai dau / cac cho hien thi */
+  document.addEventListener("click", function(ev){
+    var id = ev.target && ev.target.id;
+    if(id === "lbSetSave" || id === "lbDialogSave") setTimeout(apply, 80);
+  });
+  var nmInp = $("lbSetName");
+  if(nmInp) nmInp.addEventListener("input", function(){ if(!get()) applySettings(); });
+
+  /* Bang Vang ve lai (doi tab, loc, tai xong du lieu) thi gan lai anh */
+  var board = $("lbBoardBody");
+  if(board && window.MutationObserver){
+    new MutationObserver(function(){ applyBoard(); }).observe(board, { childList: true, subtree: true });
+  }
+  var ll = $("bvLeaderLine");
+  if(ll && window.MutationObserver){
+    new MutationObserver(function(){ applyLeader(); }).observe(ll, { childList: true, characterData: true, subtree: true });
+  }
+
+  apply();
+  window.addEventListener("load", apply);
+  setTimeout(apply, 2000);
 })();
 </script>
 
