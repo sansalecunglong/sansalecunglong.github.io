@@ -3079,7 +3079,7 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
 
   /* ---------- HERO: banner artwork nguyen tam ---------- */
   #viewHome .hero{display:none}
-  .v72-heroart{display:block;margin-top:16px;border-radius:26px;overflow:hidden;box-shadow:0 12px 30px rgba(11,78,162,.30);line-height:0}
+  .v72-heroart{display:block;margin-top:16px;border-radius:26px;overflow:hidden;box-shadow:0 12px 30px rgba(11,78,162,.30);line-height:0;aspect-ratio:2140/656} /* KD-1012-001: giu cho cao banner 2140x656, het nhay CLS */
   .v72-heroart img{width:100%;height:auto;display:block}
 
   /* ---------- Hang the vang + panel thong ke ---------- */
@@ -3207,7 +3207,7 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
 .v727-bannerwrap{display:none}
 @media (max-width:1023.98px){
   .v727-bannerwrap{display:block;padding-top:14px}
-  .v727-bannerm{border-radius:22px;overflow:hidden;line-height:0;box-shadow:0 10px 24px rgba(11,78,162,.28)}
+  .v727-bannerm{border-radius:22px;overflow:hidden;line-height:0;box-shadow:0 10px 24px rgba(11,78,162,.28);aspect-ratio:2140/656} /* KD-1012-001: giu cho cao banner 2140x656, het nhay CLS */
   .v727-bannerm img{width:100%;height:auto;display:block}
 }
 </style>
@@ -12736,7 +12736,7 @@ try{ renderLessonGrid(); }catch(e){}
 
 
 /* ---------- KD-2411-003 — banner báo bản mới (V58): kiểm tra version.json nền, không tự tải lại, không hiện khi đang ghi âm/chấm ---------- */
-var APP_VERSION = "V75"; /* V75 KD-0812-001: nhan khop noi dung V75 ANH DAI DIEN (truoc la V74) */
+var APP_VERSION = "V76"; /* V76 KD-1012-001: giu cho cao banner, het nhay CLS (truoc la V75) */
 var updDismissed = false, updPending = false;
 function updIsBusy(){
   try{
