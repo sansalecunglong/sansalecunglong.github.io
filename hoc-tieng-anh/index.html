@@ -3045,6 +3045,7 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
 /* --- Mac dinh (dien thoai): an toan bo khoi desktop V72 --- */
 #v72Header{display:none}
 .v72-heroart,.v72-stats,.v72-start,.v72-tiles,.v72-explore,.v72-footart{display:none}
+.v72-heroart-ph{display:none} /* KD-1012-001-A: placeholder tinh giu cho banner desktop (class rieng) */
 .v72-row{display:contents}
 .v72-wrap{display:contents}
 
@@ -3056,7 +3057,7 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
   .v72-wrap{display:block;max-width:1240px;margin:0 auto;padding:0 16px}
 
   /* ---------- HEADER NGANG ---------- */
-  #v72Header{display:block;position:sticky;top:0;z-index:90;background:linear-gradient(180deg,#37a6ff 0%,#1a7ef0 55%,#0d63dd 100%);box-shadow:0 3px 14px rgba(11,78,162,.35),inset 0 1px 0 rgba(255,255,255,.45)}
+  #v72Header{display:block;position:sticky;top:0;z-index:90;min-height:70px; /* KD-1012-001-A: giu cho header 70px */background:linear-gradient(180deg,#37a6ff 0%,#1a7ef0 55%,#0d63dd 100%);box-shadow:0 3px 14px rgba(11,78,162,.35),inset 0 1px 0 rgba(255,255,255,.45)}
   .v72-header-in{max-width:1240px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:26px}
   .v72-brand{display:flex;align-items:center;gap:12px;border:0;background:none;cursor:pointer;padding:0;text-align:left;font:inherit}
   .v72-brand .logo{width:60px;height:48px;flex:none;filter:drop-shadow(0 2px 3px rgba(0,40,90,.35))}
@@ -3164,6 +3165,7 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
      cao 13% -> day 92%), thu gon ngang 46% o vung hoa co giua banner
      (trai 21% -> phai 67%), chu nho lai cho gon gang. */
   .v72-heroart{position:relative}
+  .v72-heroart-ph{display:block;margin-top:16px;border-radius:26px;aspect-ratio:2140/656} /* KD-1012-001-A */
   .v72-bvstrip{position:absolute;left:21%;top:79%;width:46%;height:13%;display:flex;align-items:center;gap:10px;padding:0 16px 0 12px;border:0;cursor:pointer;border-radius:999px;background:linear-gradient(180deg,#fff3a0 0%,#ffe873 48%,#ffd83d 100%);box-shadow:0 5px 14px rgba(146,110,0,.38),inset 0 2px 0 rgba(255,255,255,.8),inset 0 -3px 0 rgba(214,144,0,.35);font:inherit;text-align:left;z-index:3}
   .v72-bvstrip:active{transform:scale(.99)}
   .v72-bvstrip .ic{width:30px;height:30px;flex:none;filter:drop-shadow(0 2px 3px rgba(146,110,0,.4))}
@@ -3205,9 +3207,13 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
    bo goc + bong do nhu the; dai Huy chuong vang V72.6 nam ngay
    duoi anh (JS chen lien sau khoi nay). Desktop an han. */
 .v727-bannerwrap{display:none}
+.v727-bannerwrap-ph{display:none}
+.v727-bannerm-ph{display:none} /* KD-1012-001-A: placeholder tinh giu cho banner mobile (class rieng) */
 @media (max-width:1023.98px){
   .v727-bannerwrap{display:block;padding-top:14px}
   .v727-bannerm{border-radius:22px;overflow:hidden;line-height:0;box-shadow:0 10px 24px rgba(11,78,162,.28);aspect-ratio:2140/656} /* KD-1012-001: giu cho cao banner 2140x656, het nhay CLS */
+  .v727-bannerwrap-ph{display:block;padding-top:14px}
+  .v727-bannerm-ph{display:block;border-radius:22px;aspect-ratio:2140/656} /* KD-1012-001-A */
   .v727-bannerm img{width:100%;height:auto;display:block}
 }
 </style>
@@ -3315,6 +3321,7 @@ html.hc .avt-preview{background:#0B2A5B;box-shadow:none;border-color:#000}
 
 </head>
 <body>
+<header id="v72Header"></header> <!-- KD-1012-001-A: placeholder tinh giu cho header 70px desktop; JS dung lai, khong tao moi -->
 <!-- V38 ICON PHOSPHOR: sprite Phosphor Duotone (32 symbol, fill=currentColor) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe873"/><stop offset=".55" stop-color="#ffc400"/><stop offset="1" stop-color="#f59e0b"/></linearGradient>
@@ -3393,6 +3400,9 @@ html.hc .avt-preview{background:#0B2A5B;box-shadow:none;border-color:#000}
 <!-- ================= HOME VIEW ================= -->
 <div class="view active" id="viewHome">
 
+  <!-- KD-1012-001-A: placeholder tinh giu cho banner (class rieng, khong trung selector den Noel); JS go khi chen banner that -->
+  <div class="v72-wrap"><div class="v72-heroart-ph" aria-hidden="true"></div></div>
+  <div class="wrap v727-bannerwrap-ph"><div class="v727-bannerm-ph" aria-hidden="true"></div></div>
   <div class="hero">
     <div class="wrap hero-grid">
       <div class="hero-panel">
@@ -12736,7 +12746,7 @@ try{ renderLessonGrid(); }catch(e){}
 
 
 /* ---------- KD-2411-003 — banner báo bản mới (V58): kiểm tra version.json nền, không tự tải lại, không hiện khi đang ghi âm/chấm ---------- */
-var APP_VERSION = "V76"; /* V76 KD-1012-001: giu cho cao banner, het nhay CLS (truoc la V75) */
+var APP_VERSION = "V77"; /* V77 KD-1012-001-A: giu cho tinh header + banner, het nhay CLS (truoc la V76) */
 var updDismissed = false, updPending = false;
 function updIsBusy(){
   try{
@@ -12831,6 +12841,7 @@ try{
   bvBannerM.appendChild(bvBannerMImg);
   bvBannerMWrap.appendChild(bvBannerM);
   home.insertBefore(bvBannerMWrap, hero);
+  var phM = home.querySelector(".v727-bannerm-ph"); if(phM){ var pmw = phM.parentNode; if(pmw) pmw.remove(); } /* KD-1012-001-A: go placeholder cung khoi lenh, khong paint giua */
 
   /* --- V72.6 HUY CHUONG MOBILE: dai vang dong cua dien thoai.
          V72.7: dai chuyen len gan lien NGAY DUOI anh banner mobile
@@ -14598,7 +14609,7 @@ else document.addEventListener("DOMContentLoaded", init);
   var LOGO_SVG = '<svg class="logo" viewBox="0 0 64 50" aria-hidden="true"><path d="M32 10 C26 4 16 2 6 4 L6 40 C16 38 26 40 32 46 C38 40 48 38 58 40 L58 4 C48 2 38 4 32 10 Z" fill="#fff7d6" stroke="#f5a623" stroke-width="3"/><path d="M32 10 L32 46" stroke="#f5a623" stroke-width="3"/><path d="M10 12 C16 10.5 23 11 28 14 M10 20 C16 18.5 23 19 28 22 M54 12 C48 10.5 41 11 36 14 M54 20 C48 18.5 41 19 36 22" stroke="#f8c95c" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M32 0 L34.2 6.2 L40.8 6.6 L35.7 10.7 L37.3 17.1 L32 13.6 L26.7 17.1 L28.3 10.7 L23.2 6.6 L29.8 6.2 Z" fill="#ffc400" stroke="#f59e0b" stroke-width="1.4"/></svg>';
   var PERSON_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12.2c2.9 0 5-2.2 5-5s-2.1-5-5-5-5 2.2-5 5 2.1 5 5 5zm0 2.3c-3.6 0-10.8 1.8-10.8 5.4V22h21.6v-2.1c0-3.6-7.2-5.4-10.8-5.4z"/></svg>';
 
-  var header = el("header");
+  var header = document.getElementById("v72Header") || el("header"); /* KD-1012-001-A: dung lai header tinh */
   header.id = "v72Header";
   header.innerHTML =
     '<div class="v72-header-in">' +
@@ -14615,7 +14626,7 @@ else document.addEventListener("DOMContentLoaded", init);
       '</nav>' +
       '<button type="button" class="v72-avatar" id="v72Avatar" aria-label="Mở màn cài đặt">' + PERSON_SVG + '</button>' +
     '</div>';
-  document.body.insertBefore(header, document.body.firstChild);
+  if(!header.parentNode) document.body.insertBefore(header, document.body.firstChild); /* KD-1012-001-A: header tinh da co san thi khong chen lai */
 
   function goVocab(){
     clickId("bnHome");
@@ -14674,6 +14685,7 @@ else document.addEventListener("DOMContentLoaded", init);
     var art = el("div", "v72-heroart",
       '<img src="assets-mau/banner.jpg" alt="Bảng Vàng Vinh Danh — học tiếng Anh mỗi ngày">');
     home.insertBefore(wrap72(art), hero);
+    var phArt = home.querySelector(".v72-heroart-ph"); if(phArt){ var pw = phArt.parentNode; if(pw) pw.remove(); } /* KD-1012-001-A: go placeholder cung khoi lenh, khong paint giua */
 
     /* V72.3 DAI VINH DANH DONG: dai vang phu dung vi tri dai nau
        cung trong anh banner — noi dung do bvLeader() (khoi V69)
