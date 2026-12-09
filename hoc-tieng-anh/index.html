@@ -3048,6 +3048,7 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
 .v72-heroart-ph{display:none} /* KD-1012-001-A: placeholder tinh giu cho banner desktop (class rieng) */
 .v72-row{display:contents}
 .v72-wrap{display:contents}
+.v72-ph-row,.v72-ph-start,.v72-ph-tiles,.v72-ph-explore{display:none} /* KD-1012-001-B: placeholder tinh giu cho 4 khoi V72 desktop */
 
 @media (min-width:1024px){
   /* ---------- Khung chung ---------- */
@@ -3166,6 +3167,10 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
      (trai 21% -> phai 67%), chu nho lai cho gon gang. */
   .v72-heroart{position:relative}
   .v72-heroart-ph{display:block;margin-top:16px;border-radius:26px;aspect-ratio:2140/656} /* KD-1012-001-A */
+  .v72-ph-row{display:block;min-height:362px;margin-top:22px} /* KD-1012-001-B: giu cho khoi vang + thong ke */
+  .v72-ph-start{display:block;min-height:103px;margin-top:22px}
+  .v72-ph-tiles{display:block;min-height:153px;margin-top:18px}
+  .v72-ph-explore{display:block;min-height:284px;margin-top:28px}
   .v72-bvstrip{position:absolute;left:21%;top:79%;width:46%;height:13%;display:flex;align-items:center;gap:10px;padding:0 16px 0 12px;border:0;cursor:pointer;border-radius:999px;background:linear-gradient(180deg,#fff3a0 0%,#ffe873 48%,#ffd83d 100%);box-shadow:0 5px 14px rgba(146,110,0,.38),inset 0 2px 0 rgba(255,255,255,.8),inset 0 -3px 0 rgba(214,144,0,.35);font:inherit;text-align:left;z-index:3}
   .v72-bvstrip:active{transform:scale(.99)}
   .v72-bvstrip .ic{width:30px;height:30px;flex:none;filter:drop-shadow(0 2px 3px rgba(146,110,0,.4))}
@@ -3445,6 +3450,11 @@ html.hc .avt-preview{background:#0B2A5B;box-shadow:none;border-color:#000}
     </div>
   </div>
 
+  <!-- KD-1012-001-B: placeholder tinh giu cho 4 khoi V72 desktop (class rieng); JS go khi chen khoi that -->
+  <div class="v72-wrap v72-ph-row" aria-hidden="true"></div>
+  <div class="v72-wrap v72-ph-start" aria-hidden="true"></div>
+  <div class="v72-wrap v72-ph-tiles" aria-hidden="true"></div>
+  <div class="v72-wrap v72-ph-explore" aria-hidden="true"></div>
   <!-- V68 BANG VANG MAU 1: thẻ vàng vinh danh ngay dưới lời chào | V68.1 KD-0212-001: vị trí hiển thị thật do script V23 quyết định — thẻ được chèn vào đầu chuỗi sắp xếp ngay sau hero (bước 0 trong khối V23) -->
   <section class="block" id="bvHomeSection" aria-labelledby="bvCardTitle" style="padding-top:14px">
     <div class="wrap">
@@ -12746,7 +12756,7 @@ try{ renderLessonGrid(); }catch(e){}
 
 
 /* ---------- KD-2411-003 — banner báo bản mới (V58): kiểm tra version.json nền, không tự tải lại, không hiện khi đang ghi âm/chấm ---------- */
-var APP_VERSION = "V77"; /* V77 KD-1012-001-A: giu cho tinh header + banner, het nhay CLS (truoc la V76) */
+var APP_VERSION = "V78"; /* V78 KD-1012-001-B: giu cho tinh 4 khoi V72 desktop, het nhay CLS (truoc la V77) */
 var updDismissed = false, updPending = false;
 function updIsBusy(){
   try{
@@ -14748,6 +14758,8 @@ else document.addEventListener("DOMContentLoaded", init);
           '<div class="v72-card c-blu">' + svgUse("ic-list") + '<b>Theo dõi tiến độ học tập</b><button type="button" class="v72-card-btn" data-go="progress">Xem ngay →</button></div>' +
         '</div>');
       home.insertBefore(wrap72(explore), tilesWrap.nextSibling);
+      /* KD-1012-001-B: go 4 placeholder cung khoi lenh, khong paint giua */
+      [".v72-ph-row",".v72-ph-start",".v72-ph-tiles",".v72-ph-explore"].forEach(function(sel){ var n = home.querySelector(sel); if(n) n.remove(); });
       explore.addEventListener("click", function(ev){
         var b = ev.target.closest("[data-go]");
         if(!b) return;
