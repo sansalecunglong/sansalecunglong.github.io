@@ -3167,7 +3167,7 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
      (trai 21% -> phai 67%), chu nho lai cho gon gang. */
   .v72-heroart{position:relative}
   .v72-heroart-ph{display:block;margin-top:16px;border-radius:26px;aspect-ratio:2140/656} /* KD-1012-001-A */
-  .v72-ph-row{display:block;min-height:362px;margin-top:22px} /* KD-1012-001-B: giu cho khoi vang + thong ke */
+  .v72-ph-row{display:block;min-height:155px;margin-top:22px} /* KD-1012-001-B: 155 = 362 - 207 (#bvHomeSection dung rieng, bi hut vao row) */
   .v72-ph-start{display:block;min-height:103px;margin-top:22px}
   .v72-ph-tiles{display:block;min-height:153px;margin-top:18px}
   .v72-ph-explore{display:block;min-height:284px;margin-top:28px}
@@ -3408,6 +3408,11 @@ html.hc .avt-preview{background:#0B2A5B;box-shadow:none;border-color:#000}
   <!-- KD-1012-001-A: placeholder tinh giu cho banner (class rieng, khong trung selector den Noel); JS go khi chen banner that -->
   <div class="v72-wrap"><div class="v72-heroart-ph" aria-hidden="true"></div></div>
   <div class="wrap v727-bannerwrap-ph"><div class="v727-bannerm-ph" aria-hidden="true"></div></div>
+  <!-- KD-1012-001-B (sua vi tri): placeholder tinh giu cho 4 khoi V72 desktop, dat TRUOC .hero de chuoi IIFE V23 khong don xuong duoi; JS go khi chen khoi that -->
+  <div class="v72-wrap v72-ph-row" aria-hidden="true"></div>
+  <div class="v72-wrap v72-ph-start" aria-hidden="true"></div>
+  <div class="v72-wrap v72-ph-tiles" aria-hidden="true"></div>
+  <div class="v72-wrap v72-ph-explore" aria-hidden="true"></div>
   <div class="hero">
     <div class="wrap hero-grid">
       <div class="hero-panel">
@@ -3450,11 +3455,6 @@ html.hc .avt-preview{background:#0B2A5B;box-shadow:none;border-color:#000}
     </div>
   </div>
 
-  <!-- KD-1012-001-B: placeholder tinh giu cho 4 khoi V72 desktop (class rieng); JS go khi chen khoi that -->
-  <div class="v72-wrap v72-ph-row" aria-hidden="true"></div>
-  <div class="v72-wrap v72-ph-start" aria-hidden="true"></div>
-  <div class="v72-wrap v72-ph-tiles" aria-hidden="true"></div>
-  <div class="v72-wrap v72-ph-explore" aria-hidden="true"></div>
   <!-- V68 BANG VANG MAU 1: thẻ vàng vinh danh ngay dưới lời chào | V68.1 KD-0212-001: vị trí hiển thị thật do script V23 quyết định — thẻ được chèn vào đầu chuỗi sắp xếp ngay sau hero (bước 0 trong khối V23) -->
   <section class="block" id="bvHomeSection" aria-labelledby="bvCardTitle" style="padding-top:14px">
     <div class="wrap">
