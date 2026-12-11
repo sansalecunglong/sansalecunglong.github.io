@@ -862,7 +862,7 @@ const CONFIG = {
 };
 
 /* === AUTO-DATA-START: khu vực Muse tự cập nhật định kỳ — chỉ sửa trong 2 mốc này === */
-const PAGE_UPDATED = "11/12/2026";   // ← ngày cập nhật dữ liệu gần nhất
+const PAGE_UPDATED = "12/12/2026";   // ← ngày cập nhật dữ liệu gần nhất
 /* API dữ liệu sản phẩm Shopee qua RapidAPI (Long duyệt tối 26/10/2026):
    khóa do Long đăng ký gói miễn phí rồi gắn vào đây; để trống = tính năng tự tra tắt. */
 const RAPIDAPI_KEY = ""; /* TAM TAT 26/10/2026: goi free API v2 chi 5 luot/thang da het; cho Long quyet dinh nang goi hay doi nguon khac */
@@ -873,7 +873,8 @@ const RAPIDAPI_HOST = "shopee-product-scraper2.p.rapidapi.com";
    TUYỆT ĐỐI không ghi mã chữ cụ thể chưa lên sóng. */
 const UPCOMING = [
   { icon: "👑", when: "Mỗi ngày", title: "Shopee VIP & Voucher Xtra back lượt", desc: "Nhả lại theo các khung 0H • 9H • 12H • 15H • 18H • 20H — canh đúng khung giờ, vào app Shopee bấm Lưu ở banner tương ứng." },
-  { icon: "🎄", when: "12/12", title: "Siêu sale 12/12 — sale đôi cuối năm", desc: "Đợt sale đôi cuối năm của Shopee ngày 12/12: mã toàn sàn và deal ngành hàng mở theo khung 0H • 9H • 12H • 15H • 18H • 20H — canh vào app Shopee lưu mã từ đầu ngày." },
+  { icon: "🎄", when: "Hôm nay 12/12", title: "Siêu sale 12/12 — sale đôi cuối năm đang diễn ra", desc: "Hôm nay 12/12 là đợt sale đôi cuối năm của Shopee: mã toàn sàn và deal ngành hàng mở theo khung 0H • 9H • 12H • 15H • 18H • 20H — vào app Shopee lưu mã ngay trong ngày." },
+  { icon: "🛍️", when: "15/12", title: "Sale giữa tháng 15/12", desc: "Đợt sale giữa tháng của Shopee ngày 15/12: mã toàn sàn và deal ngành hàng mở theo khung 0H • 9H • 12H • 15H • 18H • 20H — canh vào app Shopee lưu mã từ đầu ngày." },
   { icon: "💰", when: "25/12", title: "Sale ngày lương 25/12", desc: "Đợt sale ngày lương cuối năm của Shopee ngày 25/12: mã toàn sàn và deal ngành hàng mở theo khung 0H • 9H • 12H • 15H • 18H • 20H — canh vào app Shopee lưu mã từ đầu ngày." },
 ];
 
@@ -884,20 +885,20 @@ const UPCOMING = [
    mỗi mã phải có mặt trên nguồn tổng hợp (ANM tra mã / noti.sale) trong cửa sổ
    còn hiệu lực; TUYỆT ĐỐI không bịa mã, không bịa số lượt còn. Job nền mỗi giờ
    rà lại: mã nào nguồn không còn liệt kê hoặc đã hết hạn thì gỡ. */
-const VOUCHER_UPDATED = "04:46 11/12/2026";
+const VOUCHER_UPDATED = "04:45 12/12/2026";
 const VOUCHERS = [
-  { code: "SVIPDDVKH112M1C1200A", off: "Giảm 30% tối đa 12000K", cond: "Đơn từ 1000K", fam: "Toàn sàn Shopee", exp: "Hết hạn 15/12/2026", chk: "ANM, 04:46 11/12" },
-  { code: "SVIPDDVKH112M1C12000", off: "Giảm 25% tối đa 12000K", cond: "Đơn từ 1000K", fam: "Toàn sàn Shopee", exp: "Hết hạn 15/12/2026", chk: "ANM, 04:46 11/12" },
-  { code: "212GIAM350K3", off: "Giảm 22% tối đa 3800K", cond: "Đơn từ 3000K", fam: "Toàn sàn Shopee", exp: "Hết hạn 31/12/2026", chk: "ANM, 04:46 11/12" },
-  { code: "212VCX3500K", off: "Giảm 18% tối đa 3500K", cond: "Đơn từ 3000K", fam: "Toàn sàn Shopee", exp: "Hết hạn 31/12/2026", chk: "ANM, 04:46 11/12" },
-  { code: "ELPN2TC", off: "Giảm 30% tối đa 2000K", cond: "Đơn từ 0K", fam: "Toàn sàn Shopee", exp: "Hết hạn 31/12/2026", chk: "ANM, 04:46 11/12" },
-  { code: "HBKM3000C1200DEC", off: "Giảm 24% tối đa 1200K", cond: "Đơn từ 3000K", fam: "Toàn sàn Shopee", exp: "Hết hạn 11/12/2026", chk: "ANM, 04:46 11/12" },
-  { code: "NSKUDEC2", off: "Giảm 25% tối đa 1000K", cond: "Đơn từ 250K", fam: "Toàn sàn Shopee", exp: "Hết hạn 31/12/2026", chk: "ANM, 04:46 11/12" },
-  { code: "SVIPDDV112M900C1000A", off: "Giảm 20% tối đa 1000K", cond: "Đơn từ 900K", fam: "Toàn sàn Shopee", exp: "Hết hạn 31/12/2026", chk: "ANM, 04:46 11/12" },
-  { code: "HBKM1000C600DEC", off: "Giảm 25% tối đa 600K", cond: "Đơn từ 1000K", fam: "Toàn sàn Shopee", exp: "Hết hạn 11/12/2026", chk: "ANM, 04:46 11/12" },
-  { code: "ELPN500C", off: "Giảm 30% tối đa 500K", cond: "Đơn từ 0K", fam: "Toàn sàn Shopee", exp: "Hết hạn 31/12/2026", chk: "ANM, 04:46 11/12" },
-  { code: "VIDEO-1562928673099776", off: "Giảm 20% tối đa 1200K", cond: "Đơn từ 1200K", fam: "Shopee Video — Hàng Quốc Tế", exp: "Hết hạn 31/12/2026", chk: "ANM, 04:46 11/12" },
-  { code: "VIDEO-1562928664186880", off: "Giảm 20% tối đa 700K", cond: "Đơn từ 850K", fam: "Shopee Video — Hàng Quốc Tế", exp: "Hết hạn 31/12/2026", chk: "ANM, 04:46 11/12" }
+  { code: "SVIPDDVKH112M1C1200A", off: "Giảm 30% tối đa 12000K", cond: "Đơn từ 1000K", fam: "Toàn sàn Shopee", exp: "Hết hạn 12/12/2026", chk: "ANM, 04:45 12/12" },
+  { code: "SVIPDDVKH112M1C12000", off: "Giảm 25% tối đa 12000K", cond: "Đơn từ 1000K", fam: "Toàn sàn Shopee", exp: "Hết hạn 12/12/2026", chk: "ANM, 04:45 12/12" },
+  { code: "1212VCX4500K2", off: "Giảm 24% tối đa 4500K", cond: "Đơn từ 10000K", fam: "Toàn sàn Shopee", exp: "Hết hạn 12/12/2026", chk: "ANM, 04:45 12/12" },
+  { code: "1212GIAM3800K", off: "Giảm 23% tối đa 3800K", cond: "Đơn từ 3000K", fam: "Toàn sàn Shopee", exp: "Hết hạn 12/12/2026", chk: "ANM, 04:45 12/12" },
+  { code: "212VCX3500K", off: "Giảm 18% tối đa 3000K", cond: "Đơn từ 10000K", fam: "Toàn sàn Shopee", exp: "Hết hạn 31/12/2026", chk: "ANM, 04:45 12/12" },
+  { code: "ELPN2TC", off: "Giảm 30% tối đa 2000K", cond: "Đơn từ 0K", fam: "Toàn sàn Shopee", exp: "Hết hạn 31/12/2026", chk: "ANM, 04:45 12/12" },
+  { code: "SVIPD1212M2000C2000A", off: "Giảm 25% tối đa 2000K", cond: "Đơn từ 1000K", fam: "Toàn sàn Shopee", exp: "Hết hạn 12/12/2026", chk: "ANM, 04:45 12/12" },
+  { code: "NSKUDEC2", off: "Giảm 25% tối đa 1000K", cond: "Đơn từ 250K", fam: "Toàn sàn Shopee", exp: "Hết hạn 31/12/2026", chk: "ANM, 04:45 12/12" },
+  { code: "SVIPDDV112M900C1000A", off: "Giảm 16% tối đa 1000K", cond: "Đơn từ 900K", fam: "Toàn sàn Shopee", exp: "Hết hạn 31/12/2026", chk: "ANM, 04:45 12/12" },
+  { code: "ELPN500C", off: "Giảm 30% tối đa 500K", cond: "Đơn từ 0K", fam: "Toàn sàn Shopee", exp: "Hết hạn 31/12/2026", chk: "ANM, 04:45 12/12" },
+  { code: "VIDEO-1562928673099776", off: "Giảm 20% tối đa 1200K", cond: "Đơn từ 1200K", fam: "Shopee Video — Hàng Quốc Tế", exp: "Hết hạn 31/12/2026", chk: "ANM, 04:45 12/12" },
+  { code: "VIDEO-1562928664186880", off: "Giảm 20% tối đa 700K", cond: "Đơn từ 850K", fam: "Shopee Video — Hàng Quốc Tế", exp: "Hết hạn 31/12/2026", chk: "ANM, 04:45 12/12" }
 ];
 
 const PRODUCTS = [
@@ -909,10 +910,10 @@ const PRODUCTS = [
   { icon: "📱", name: "Kính Cường Lực iPhone KK 4D Cao Cấp", keyword: "kính cường lực iphone kk 4d cao cấp", price: "Từ ~26K", img: "https://down-vn.img.susercontent.com/file/vn-11134207-7ra0g-m9zmtw4ti8ucfa", cat: "tech", pick: "rated" },
   { icon: "👚", name: "Tất Vớ Nam Nữ Vải Hàn Co Giãn 4 Chiều", keyword: "tất vớ nam nữ vải hàn co giãn 4 chiều", price: "Từ ~39K", img: "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mo97hbkcm3nqaf", cat: "fashion", pick: "best" },
   { icon: "😷", name: "Combo 100 Cái Khẩu Trang 5D Tấn Phát", keyword: "combo 100 cái khẩu trang 5d tấn phát", price: "Từ ~24K", img: "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mn9irf1ka0arda", cat: "health", pick: "rated" },
-  { icon: "🧴", name: "Nước Tẩy Trang L'Oreal Paris Micellar Water 400ml", keyword: "nước tẩy trang l'oreal paris micellar water 400ml", price: "Từ ~156K", img: "https://down-vn.img.susercontent.com/file/sg-11134201-825ak-mwk7whiyiakx12", cat: "beauty", pick: "rated" },
+  { icon: "🧴", name: "Nước Tẩy Trang L'Oreal Paris Micellar Water 400ml", keyword: "nước tẩy trang l'oreal paris micellar water 400ml", price: "Từ ~142K", img: "https://down-vn.img.susercontent.com/file/sg-11134201-8257u-mwlpf1ubny878f", cat: "beauty", pick: "rated" },
   { icon: "👚", name: "Len Milk Cotton 50g Mác Đen", keyword: "len milk cotton 50g mác đen", price: "Từ ~13K", img: "https://down-vn.img.susercontent.com/file/vn-11134201-81ztc-mse1s96ippmo1b", cat: "fashion", pick: "rated" },
   { icon: "🏠", name: "Thảm Xốp Ghép Lót Sàn 31x31cm", keyword: "thảm xốp ghép lót sàn 31x31cm", price: "Từ ~6K", img: "https://down-vn.img.susercontent.com/file/vn-11134207-7ra0g-m8kmvf68ojt0e3", cat: "home", pick: "cheap" },
-  { icon: "🧴", name: "Set 24 Móng Tay Giả Trang Trí DIY", keyword: "set 24 móng tay giả trang trí diy", price: "Từ ~10K", img: "https://down-vn.img.susercontent.com/file/cn-11134207-820l4-mizjqrvr9u686f", cat: "beauty", pick: "cheap" },
+  { icon: "🧴", name: "Mặt Nạ Giấy Dưỡng Ẩm Foodaholic Hàn Quốc", keyword: "mặt nạ giấy dưỡng ẩm foodaholic hàn quốc", price: "Từ ~10K", img: "https://down-vn.img.susercontent.com/file/sg-11134201-825aa-mwkxoe0uk10042", cat: "beauty", pick: "cheap" },
   { icon: "👚", name: "Len Sợi MILK BABY Cotton 50g", keyword: "len sợi milk baby cotton 50g", price: "Từ ~12K", img: "https://down-vn.img.susercontent.com/file/438478b5b54912b88af73f5bb8357c48", cat: "fashion", pick: "cheap" },
   { icon: "📱", name: "Kính Cường Lực iPhone Chống Nhìn Trộm Baikô", keyword: "kính cường lực iphone chống nhìn trộm baikô", price: "Từ ~11K", img: "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mp7o4n53py4t24", cat: "tech", pick: "cheap" },
   { icon: "🧼", name: "Combo 10 Tăm Bông Ngoáy Tai Thân Gỗ", keyword: "combo 10 tăm bông ngoáy tai thân gỗ", price: "Từ ~11K", img: "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-msjkfxzmjlzbb8", cat: "health", pick: "cheap" }
@@ -929,7 +930,7 @@ const RANK_NOTES = [
   "Bán chạy thứ hai ngành Điện thoại & Phụ kiện hôm nay — kính cường lực iPhone KK 4D cao cấp full màn, giá từ ~26K.",
   "Dẫn đầu ngành Thời trang nữ hôm nay — tất vớ nam nữ vải Hàn co giãn bốn chiều, kiểu trơn hiện đại, giá từ ~39K.",
   "Bán chạy thứ hai ngành Sức khỏe hôm nay — combo 100 cái khẩu trang 5D Tấn Phát 3 lớp chống bụi mịn, giá từ ~24K.",
-  "Bán chạy thứ hai ngành Sắc đẹp hôm nay — nước tẩy trang L'Oreal Paris Micellar Water 400ml làm sạch sâu 3-in-1, giá từ ~156K.",
+  "Bán chạy thứ hai ngành Sắc đẹp hôm nay — nước tẩy trang L'Oreal Paris Micellar Water 400ml làm sạch sâu 3-in-1, giá từ ~142K.",
   "Bán chạy thứ hai ngành Thời trang nữ hôm nay — len Milk Cotton 50g mác đen, đan móc khăn áo thú bông, giá từ ~13K."
 ];
 
