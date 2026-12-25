@@ -862,7 +862,7 @@ const CONFIG = {
 };
 
 /* === AUTO-DATA-START: khu vực Muse tự cập nhật định kỳ — chỉ sửa trong 2 mốc này === */
-const PAGE_UPDATED = "25/12/2026";   // ← ngày cập nhật dữ liệu gần nhất
+const PAGE_UPDATED = "26/12/2026";   // ← ngày cập nhật dữ liệu gần nhất
 /* API dữ liệu sản phẩm Shopee qua RapidAPI (Long duyệt tối 26/10/2026):
    khóa do Long đăng ký gói miễn phí rồi gắn vào đây; để trống = tính năng tự tra tắt. */
 const RAPIDAPI_KEY = ""; /* TAM TAT 26/10/2026: goi free API v2 chi 5 luot/thang da het; cho Long quyet dinh nang goi hay doi nguon khac */
@@ -873,8 +873,8 @@ const RAPIDAPI_HOST = "shopee-product-scraper2.p.rapidapi.com";
    TUYỆT ĐỐI không ghi mã chữ cụ thể chưa lên sóng. */
 const UPCOMING = [
   { icon: "👑", when: "Mỗi ngày", title: "Shopee VIP & Voucher Xtra back lượt", desc: "Nhả lại theo các khung 0H • 9H • 12H • 15H • 18H • 20H — canh đúng khung giờ, vào app Shopee bấm Lưu ở banner tương ứng." },
-  { icon: "💰", when: "25/12", title: "Sale ngày lương hôm nay 25/12", desc: "Đợt sale ngày lương cuối năm của Shopee đang mở trong ngày 25/12: mã toàn sàn và deal ngành hàng nhả theo khung 0H • 9H • 12H • 15H • 18H • 20H — canh vào app Shopee lưu mã trước khi hết ngày." },
-  { icon: "🛍️", when: "26/12", title: "Đợt mã cuối năm 26/12", desc: "Đợt mã ngành hàng và Shopee Video mới của Shopee mở từ 26/12, nhả theo khung 0H • 9H • 12H • 15H • 18H • 20H — canh vào app Shopee lưu mã từ đầu ngày." },
+  { icon: "🛍️", when: "26–27/12", title: "Đợt mã cuối năm 26–27/12", desc: "Đợt mã toàn sàn, ngành hàng và Shopee Video cuối năm đang mở trong hai ngày 26–27/12, nhả theo khung 0H • 9H • 12H • 15H • 18H • 20H — canh vào app Shopee lưu mã trước khi đợt khép lại." },
+  { icon: "🎁", when: "28/12", title: "Đợt mã mới mở 28/12", desc: "Đợt mã tiếp theo của Shopee mở từ 28/12 theo lịch các nguồn tổng hợp đã đăng — canh vào app Shopee lưu mã từ đầu ngày theo các khung 0H • 9H • 12H • 15H • 18H • 20H." },
 ];
 
 /* Sản phẩm hot — 10 món đầu là BẢNG XẾP HẠNG, xếp theo độ BÁN CHẠY trên Shopee (sản phẩm xu hướng / lượt bán tăng / ngành dẫn đầu), các món sau là hot bổ sung; tuyển chọn mức giá rẻ nhất + ưu tiên shop đánh giá 4.5★+;
@@ -884,68 +884,68 @@ const UPCOMING = [
    mỗi mã phải có mặt trên nguồn tổng hợp (ANM tra mã / noti.sale) trong cửa sổ
    còn hiệu lực; TUYỆT ĐỐI không bịa mã, không bịa số lượt còn. Job nền mỗi giờ
    rà lại: mã nào nguồn không còn liệt kê hoặc đã hết hạn thì gỡ. */
-const VOUCHER_UPDATED = "04:47 25/12/2026";
+const VOUCHER_UPDATED = "04:49 26/12/2026";
 const VOUCHERS = [
-  { code: "2512GIAM4500K3", off: "Giảm 20% tối đa 4500K", cond: "Đơn từ 10000K", fam: "Toàn sàn Shopee", exp: "Hết hạn 25/12/2026", chk: "ANM, 04:47 25/12" },
-  { code: "16124000K", off: "Giảm 20% tối đa 4000K", cond: "Đơn từ 3000K", fam: "Toàn sàn Shopee", exp: "Hết hạn 31/12/2026", chk: "ANM, 04:47 25/12" },
-  { code: "212GIAM350K3", off: "Giảm 22% tối đa 3800K", cond: "Đơn từ 3000K", fam: "Toàn sàn Shopee", exp: "Hết hạn 31/12/2026", chk: "ANM, 04:47 25/12" },
-  { code: "212GIAM3800K4", off: "Giảm 22% tối đa 3800K", cond: "Đơn từ 3000K", fam: "Toàn sàn Shopee", exp: "Hết hạn 31/12/2026", chk: "ANM, 04:47 25/12" },
-  { code: "212VCX3500K", off: "Giảm 22% tối đa 3500K", cond: "Đơn từ 3000K", fam: "Toàn sàn Shopee", exp: "Hết hạn 31/12/2026", chk: "ANM, 04:47 25/12" },
-  { code: "2212GIAM1000K2", off: "Giảm 19% tối đa 3500K", cond: "Đơn từ 3000K", fam: "Toàn sàn Shopee", exp: "Hết hạn 31/12/2026", chk: "ANM, 04:47 25/12" },
-  { code: "ELPN2TC", off: "Giảm 30% tối đa 2000K", cond: "Đơn từ 0K", fam: "Toàn sàn Shopee", exp: "Hết hạn 31/12/2026", chk: "ANM, 04:47 25/12" },
-  { code: "2512EL1500K2", off: "Giảm 20% tối đa 1500K", cond: "Đơn từ 300K", fam: "Toàn sàn Shopee", exp: "Hết hạn 25/12/2026", chk: "ANM, 04:47 25/12" },
-  { code: "SVIPDDV112M900C1000A", off: "Giảm 24% tối đa 1000K", cond: "Đơn từ 1000K", fam: "Toàn sàn Shopee", exp: "Hết hạn 31/12/2026", chk: "ANM, 04:47 25/12" },
-  { code: "ELPN500C", off: "Giảm 30% tối đa 500K", cond: "Đơn từ 0K", fam: "Toàn sàn Shopee", exp: "Hết hạn 31/12/2026", chk: "ANM, 04:47 25/12" },
-  { code: "VIDEO-1562928673099776", off: "Giảm 20% tối đa 1200K", cond: "Đơn từ 1200K", fam: "Shopee Video — Hàng Quốc Tế", exp: "Hết hạn 31/12/2026", chk: "ANM, 04:47 25/12" },
-  { code: "VIDEO-1562928664186880", off: "Giảm 20% tối đa 700K", cond: "Đơn từ 850K", fam: "Shopee Video — Hàng Quốc Tế", exp: "Hết hạn 31/12/2026", chk: "ANM, 04:47 25/12" }
+  { code: "16124000K", off: "Giảm 20% tối đa 4000K", cond: "Đơn từ 3000K", fam: "Toàn sàn Shopee", exp: "Hết hạn 31/12/2026", chk: "ANM, 04:49 26/12" },
+  { code: "212GIAM350K3", off: "Giảm 22% tối đa 3800K", cond: "Đơn từ 3000K", fam: "Toàn sàn Shopee", exp: "Hết hạn 31/12/2026", chk: "ANM, 04:49 26/12" },
+  { code: "212GIAM3800K4", off: "Giảm 22% tối đa 3800K", cond: "Đơn từ 3000K", fam: "Toàn sàn Shopee", exp: "Hết hạn 31/12/2026", chk: "ANM, 04:49 26/12" },
+  { code: "2612GIAM3500K1", off: "Giảm 23% tối đa 3500K", cond: "Đơn từ 3000K", fam: "Toàn sàn Shopee", exp: "Hết hạn 27/12/2026", chk: "ANM, 04:49 26/12" },
+  { code: "212VCX3500K", off: "Giảm 22% tối đa 3500K", cond: "Đơn từ 3000K", fam: "Toàn sàn Shopee", exp: "Hết hạn 31/12/2026", chk: "ANM, 04:49 26/12" },
+  { code: "2612GIAM3500K2", off: "Giảm 20% tối đa 3500K", cond: "Đơn từ 3000K", fam: "Toàn sàn Shopee", exp: "Hết hạn 27/12/2026", chk: "ANM, 04:49 26/12" },
+  { code: "2212GIAM1000K2", off: "Giảm 19% tối đa 3500K", cond: "Đơn từ 3000K", fam: "Toàn sàn Shopee", exp: "Hết hạn 31/12/2026", chk: "ANM, 04:49 26/12" },
+  { code: "ELPN2TC", off: "Giảm 30% tối đa 2000K", cond: "Đơn từ 0K", fam: "Toàn sàn Shopee", exp: "Hết hạn 31/12/2026", chk: "ANM, 04:49 26/12" },
+  { code: "SVIPDDV112M900C1000A", off: "Giảm 24% tối đa 1000K", cond: "Đơn từ 1000K", fam: "Toàn sàn Shopee", exp: "Hết hạn 31/12/2026", chk: "ANM, 04:49 26/12" },
+  { code: "ELPN500C", off: "Giảm 30% tối đa 500K", cond: "Đơn từ 0K", fam: "Toàn sàn Shopee", exp: "Hết hạn 31/12/2026", chk: "ANM, 04:49 26/12" },
+  { code: "VIDEO-1562928673099776", off: "Giảm 20% tối đa 1200K", cond: "Đơn từ 1200K", fam: "Shopee Video — Hàng Quốc Tế", exp: "Hết hạn 31/12/2026", chk: "ANM, 04:49 26/12" },
+  { code: "VIDEO-1562928664186880", off: "Giảm 20% tối đa 700K", cond: "Đơn từ 850K", fam: "Shopee Video — Hàng Quốc Tế", exp: "Hết hạn 31/12/2026", chk: "ANM, 04:49 26/12" }
 ];
 
 const PRODUCTS = [
-  { icon: "📱", name: "Kính Cường Lực iPhone Chống Nhìn Trộm Tự Dán", keyword: "kính cường lực iphone chống nhìn trộm tự dán", price: "Từ ~29K", img: "https://down-vn.img.susercontent.com/file/vn-11134207-7ra0g-m9zmo77vdikka7", cat: "tech", pick: "best" },
-  { icon: "🏠", name: "Miếng Dán Tường Giả Đá Thạch Anh", keyword: "miếng dán tường giả đá thạch anh", price: "Từ ~7K", img: "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lveow1zks0v8da", cat: "home", pick: "best" },
-  { icon: "🧴", name: "Mặt Nạ Quả Bơ Cấp Ẩm Mờ Thâm", keyword: "mặt nạ quả bơ cấp ẩm mờ thâm", price: "Từ ~74K", img: "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mmyszrfh37yb0a", cat: "beauty", pick: "best" },
-  { icon: "😷", name: "Combo 100 Cái Khẩu Trang 5D Tấn Phát", keyword: "combo 100 cái khẩu trang 5d tấn phát", price: "Từ ~20K", img: "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mn9irf1ka0arda", cat: "health", pick: "best" },
-  { icon: "📱", name: "Cường Lực iPhone Chống Nhìn Trộm Khung Tự Dán", keyword: "cường lực iphone chống nhìn trộm khung tự dán", price: "Từ ~29K", img: "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lxgcit0b6pjv9a", cat: "tech", pick: "rated" },
-  { icon: "🏠", name: "Khăn Tắm Royal Towel Sợi Cotton", keyword: "khăn tắm royal towel sợi cotton", price: "Từ ~69K", img: "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mw5j9nnc5nuwd6", cat: "home", pick: "rated" },
-  { icon: "🧴", name: "Sữa Tắm Lifebuoy Detox 800g", keyword: "sữa tắm lifebuoy detox 800g", price: "Từ ~215K", img: "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mw57bcayhwcj03", cat: "beauty", pick: "rated" },
-  { icon: "😷", name: "Khẩu Trang 5D Thịnh Phát 3 Lớp", keyword: "khẩu trang 5d thịnh phát 3 lớp", price: "Từ ~52K", img: "https://down-vn.img.susercontent.com/file/vn-11134207-7ra0g-m7g8mtd1ujgcb9", cat: "health", pick: "rated" },
-  { icon: "👚", name: "Áo Thun Nữ Ôm Body JUSTDUN B18 Cổ Tròn", keyword: "áo thun nữ ôm body justdun b18 cổ tròn", price: "Từ ~43K", img: "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mq72d0gn4b2818", cat: "fashion", pick: "best" },
-  { icon: "👚", name: "Áo Thun Giữ Nhiệt Nữ Dài Tay JUSTDUN A8", keyword: "áo thun giữ nhiệt nữ dài tay justdun a8", price: "Từ ~32K", img: "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mwu2u34m1btl23", cat: "fashion", pick: "rated" },
-  { icon: "🏠", name: "Thảm Xốp Ghép Lót Sàn 31x31cm", keyword: "thảm xốp ghép lót sàn 31x31cm", price: "Từ ~6K", img: "https://down-vn.img.susercontent.com/file/vn-11134207-7ra0g-m8kmvf68ojt0e3", cat: "home", pick: "cheap" },
-  { icon: "🧴", name: "Lông Mi Giả Sẵn Keo Lookme Star", keyword: "lông mi giả sẵn keo lookme star", price: "Từ ~24K", img: "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mtungkzmzuo083", cat: "beauty", pick: "cheap" },
-  { icon: "👚", name: "Tất Nam Nữ Cổ Cao Họa Tiết Basic", keyword: "tất nam nữ cổ cao họa tiết basic", price: "Từ ~10K", img: "https://down-vn.img.susercontent.com/file/vn-11134207-7qukw-lgn1nn3x5tdf57", cat: "fashion", pick: "cheap" },
-  { icon: "📱", name: "Kính Cường Lực iPhone MKING Full Màn", keyword: "kính cường lực iphone mking full màn", price: "Từ ~17K", img: "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mui1tlkj7z0ha4", cat: "tech", pick: "cheap" },
-  { icon: "😷", name: "Set 50 Khẩu Trang Y Tế Trẻ Em 5D", keyword: "set 50 khẩu trang y tế trẻ em 5d", price: "Từ ~8K", img: "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-mclvj33xr9ya6a", cat: "health", pick: "cheap" }
+  { icon: "👚", name: "Quần Tất Legging BT19 BEBECHIC Cạp Cao", keyword: "quần tất legging bt19 bebechic cạp cao", price: "Từ ~159K", img: "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mx24menji80iaa", cat: "fashion", pick: "best" },
+  { icon: "🧴", name: "Mặt Nạ Colorkey Luminous B5 25ml", keyword: "mặt nạ colorkey luminous b5 25ml", price: "Từ ~11K", img: "https://down-vn.img.susercontent.com/file/vn-11134201-7ras8-manxqtgxuifr45", cat: "beauty", pick: "best" },
+  { icon: "🏠", name: "Rèm Dán Cửa Sổ Không Cần Khoan TMFABRIC", keyword: "rèm dán cửa sổ không cần khoan tmfabric", price: "Từ ~46K", img: "https://down-vn.img.susercontent.com/file/66349ebca456ce5029a173f6930aa369", cat: "home", pick: "best" },
+  { icon: "📱", name: "Kính Cường Lực iPhone KK 4D Full Màn", keyword: "kính cường lực iphone kk 4d full màn", price: "Từ ~29K", img: "https://down-vn.img.susercontent.com/file/vn-11134207-7ra0g-m9zmtw4ti8ucfa", cat: "tech", pick: "best" },
+  { icon: "💆", name: "Máy Massage Xung Điện Sạc Pin 8 Chế Độ", keyword: "máy massage xung điện sạc pin 8 chế độ", price: "Từ ~33K", img: "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lsurfomhuuv883", cat: "health", pick: "best" },
+  { icon: "🧴", name: "Kem Dưỡng Torriden DIVE IN 100ml", keyword: "kem dưỡng torriden dive in 100ml", price: "Từ ~375K", img: "https://down-vn.img.susercontent.com/file/sg-11134207-824ih-mpk4sfwcgx7130", cat: "beauty", pick: "rated" },
+  { icon: "💆", name: "Máy Massage Xung Điện Z310 15 Cấp Độ", keyword: "máy massage xung điện z310 15 cấp độ", price: "Từ ~295K", img: "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mnv8zqlupr7p2e", cat: "health", pick: "rated" },
+  { icon: "📱", name: "Ốp Lưng Samsung Trong Suốt Bảo Vệ Camera", keyword: "ốp lưng samsung trong suốt bảo vệ camera", price: "Từ ~25K", img: "https://down-vn.img.susercontent.com/file/6436a56df2007da70f4d9e342c5e39b1", cat: "tech", pick: "rated" },
+  { icon: "👚", name: "Áo Thun Tay Lửng Augety LANI Top", keyword: "áo thun tay lửng augety lani top", price: "Từ ~254K", img: "https://down-vn.img.susercontent.com/file/vn-11134201-81ztc-mwnlaxwxbhu4c9", cat: "fashion", pick: "rated" },
+  { icon: "🏠", name: "Bộ Nhả Kem Đánh Răng Parroti Morning", keyword: "bộ nhả kem đánh răng parroti morning", price: "Từ ~178K", img: "https://down-vn.img.susercontent.com/file/sg-11134201-22120-8nwsngifgqlvf8", cat: "home", pick: "rated" },
+  { icon: "🏠", name: "Lưới Chống Muỗi Cửa Sổ Tùy Chỉnh Kích Thước", keyword: "lưới chống muỗi cửa sổ tùy chỉnh kích thước", price: "Từ ~10K", img: "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lxcalukhk7a1bb", cat: "home", pick: "cheap" },
+  { icon: "🧴", name: "Mặt Nạ Thạch LANBENA Collagen Vitamin C", keyword: "mặt nạ thạch lanbena collagen vitamin c", price: "Từ ~52K", img: "https://down-vn.img.susercontent.com/file/cn-11134207-820l4-ml8s66vpx43z38", cat: "beauty", pick: "cheap" },
+  { icon: "👚", name: "Áo 2 Dây Thắt Eo Cotton Co Giãn 4C", keyword: "áo 2 dây thắt eo cotton co giãn 4c", price: "Từ ~40K", img: "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mor07svtu2a5da", cat: "fashion", pick: "cheap" },
+  { icon: "📱", name: "Giá Đỡ Điện Thoại Để Bàn Xoay 360 Độ", keyword: "giá đỡ điện thoại để bàn xoay 360 độ", price: "Từ ~20K", img: "https://down-vn.img.susercontent.com/file/sg-11134253-81zub-mmwk1k8mzx1f9d", cat: "tech", pick: "cheap" },
+  { icon: "💆", name: "Máy Massage Xung Điện 8 Chế Độ Sạc USB", keyword: "máy massage xung điện 8 chế độ sạc usb", price: "Từ ~22K", img: "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-ln5nwug9ldjsdc", cat: "health", pick: "cheap" }
 ];
 
 /* Nhận xét ngắn cho Bảng Xếp Hạng — theo đúng thứ tự của PRODUCTS ở trên
    (bảng xếp hạng lấy TOP 10 món đầu của danh sách Sản Phẩm Hot) */
 const RANK_NOTES = [
-  "Dẫn đầu ngành Điện thoại & Phụ kiện hôm nay — kính cường lực iPhone chống nhìn trộm có khung tự dán trong suốt, giá từ ~29K.",
-  "Dẫn đầu ngành Nhà cửa & Đời sống hôm nay — miếng dán tường giả đá thạch anh, xốp nhựa giả gạch men, giá từ ~7K/miếng.",
-  "Dẫn đầu ngành Sắc đẹp hôm nay — mặt nạ quả bơ cấp ẩm mờ thâm dưỡng da (bán sỉ 50–100 miếng), giá từ ~74K.",
-  "Dẫn đầu ngành Sức khỏe hôm nay — combo 100 cái khẩu trang 5D Tấn Phát 3 lớp chống bụi mịn, giá từ ~20K.",
-  "Bán chạy thứ hai ngành Điện thoại & Phụ kiện hôm nay — cường lực iPhone chống nhìn trộm có khung tự dán, giá từ ~29K.",
-  "Bán chạy thứ hai ngành Nhà cửa & Đời sống hôm nay — khăn tắm Royal Towel sợi cotton mềm mịn thấm hút tốt, giá từ ~69K.",
-  "Bán chạy thứ hai ngành Sắc đẹp hôm nay — sữa tắm Lifebuoy 800g Detox sạch sâu khỏi bụi mịn PM2.5, giá từ ~215K.",
-  "Bán chạy thứ hai ngành Sức khỏe hôm nay — khẩu trang 5D Thịnh Phát 3 lớp vải không dệt kháng khuẩn, giá từ ~52K.",
-  "Dẫn đầu ngành Thời trang nữ hôm nay — áo thun nữ ôm body JUSTDUN B18 cổ tròn cotton co giãn bốn chiều, giá từ ~43K.",
-  "Bán chạy thứ hai ngành Thời trang nữ hôm nay — áo thun giữ nhiệt nữ dài tay JUSTDUN A8 cotton dày dặn, giá từ ~32K."
+  "Dẫn đầu ngành Thời trang nữ hôm nay — quần tất legging BT19 BEBECHIC cạp cao co giãn tôn dáng, 4.93★, giá từ ~159K.",
+  "Dẫn đầu ngành Sắc đẹp hôm nay — mặt nạ Colorkey Luminous B5 dưỡng ẩm sáng da căng bóng 25ml/miếng, 4.93★, giá từ ~11K.",
+  "Dẫn đầu ngành Nhà cửa & Đời sống hôm nay — rèm dán cửa sổ không cần khoan, vải gấm che phòng ngủ TMFABRIC, 4.92★, giá từ ~46K.",
+  "Dẫn đầu ngành Điện thoại & Phụ kiện hôm nay — kính cường lực iPhone KK 4D full màn, 4.86★, giá từ ~29K.",
+  "Dẫn đầu ngành Sức khỏe hôm nay — máy massage xung điện sạc pin 8 chế độ cho cổ vai gáy, 4.81★, giá từ ~33K.",
+  "Đánh giá cao nhất ngành Sắc đẹp hôm nay — kem dưỡng làm dịu da Torriden DIVE IN Hyaluronic Acid 100ml, 4.96★, giá từ ~375K.",
+  "Đánh giá cao nhất ngành Sức khỏe hôm nay — máy massage xung điện trị liệu miếng dán Z310, 15 cấp độ rung, 4.95★, giá từ ~295K.",
+  "Đánh giá cao nhất ngành Điện thoại & Phụ kiện hôm nay — ốp lưng Samsung trong suốt bảo vệ camera, 4.92★, giá từ ~25K.",
+  "Đánh giá cao nhất ngành Thời trang nữ hôm nay — áo thun tay lửng cổ tròn Augety LANI Top chiết eo, 4.94★, giá từ ~254K.",
+  "Đánh giá cao nhất ngành Nhà cửa & Đời sống hôm nay — bộ nhả kem đánh răng thông minh Parroti Morning kèm kệ phòng tắm, 4.95★, giá từ ~178K."
 ];
 
 /* Đồ gia dụng rẻ hữu ích — cùng chuẩn tuyển chọn như Sản Phẩm Hot */
 const HOUSEHOLD = [
-  { icon: "🏠", name: "Đèn Lồng Giấy Nilông Đỏ Trang Trí Tết 2026", keyword: "đèn lồng giấy nilông đỏ trang trí tết 2026", price: "Từ ~10K", img: "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m3yax3zjldx171" },
-  { icon: "🏠", name: "10 Cái Lồng Đèn Đỏ Treo Trang Trí Tết", keyword: "10 cái lồng đèn đỏ treo trang trí tết", price: "Từ ~50K", img: "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-muujhrr3gq9zaf" },
-  { icon: "🏠", name: "Combo 10 Tấm Xốp Dán Tường Giả Đá Thạch Anh", keyword: "combo 10 tấm xốp dán tường giả đá thạch anh", price: "Từ ~55K", img: "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mlvgqssyiwpb20" },
-  { icon: "🏠", name: "Combo Đèn Lồng Đỏ Tổ Ong Mini Nilong", keyword: "combo đèn lồng đỏ tổ ong mini nilong", price: "Từ ~99K", img: "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-mgdn20rk0vm484" },
-  { icon: "🏠", name: "Combo 10 Tấm Xốp Dán Tường 3D 70x77cm", keyword: "combo 10 tấm xốp dán tường 3d 70x77cm", price: "Từ ~110K", img: "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-mekw92ddfnyf86" },
-  { icon: "🏠", name: "Bộ 10 Tấm Xốp Dán Tường Giả Gạch 77x70cm", keyword: "bộ 10 tấm xốp dán tường giả gạch 77x70cm", price: "Từ ~118K", img: "https://down-vn.img.susercontent.com/file/vn-11134207-7ra0g-m8txfoqt17yf1a" },
-  { icon: "🏠", name: "Bộ 20 Tấm Xốp Dán Tường Vân Đá 30x60cm", keyword: "bộ 20 tấm xốp dán tường vân đá 30x60cm", price: "Từ ~146K", img: "https://down-vn.img.susercontent.com/file/vn-11134207-7ra0g-m91bkldl4hfo8c" },
-  { icon: "🏠", name: "Lồng Đèn Đỏ Treo Trang Trí Tết 2026", keyword: "lồng đèn đỏ treo trang trí tết 2026", price: "Từ ~285K", img: "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lpqtyjxfhwb657" }
+  { icon: "🏠", name: "Rèm Cửa Dán Tường 1 Lớp Chống Nắng", keyword: "rèm cửa dán tường 1 lớp chống nắng", price: "Từ ~25K", img: "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mshxxi7ud0xw38" },
+  { icon: "🏠", name: "Rèm Cửa Ngăn Phòng RIDO TRÚC ĐAN", keyword: "rèm cửa ngăn phòng rido trúc đan", price: "Từ ~29K", img: "https://down-vn.img.susercontent.com/file/sg-11134201-824hj-meq16amnskxye3" },
+  { icon: "🏠", name: "Kệ Đựng Đồ Rửa Chén HOMELOVE Thép Carbon", keyword: "kệ đựng đồ rửa chén homelove thép carbon", price: "Từ ~39K", img: "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m1hvc1ezi7jzae" },
+  { icon: "🏠", name: "Rèm 2 Trong 1 Dán Và Treo Cản Nắng 80%", keyword: "rèm 2 trong 1 dán và treo cản nắng", price: "Từ ~48K", img: "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m5utazijcf1y1a" },
+  { icon: "🏠", name: "Rèm Cửa 2in1 Dán Tường Và Treo Tường", keyword: "rèm cửa 2in1 dán tường và treo tường", price: "Từ ~50K", img: "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mpd9btt9msr110" },
+  { icon: "🏠", name: "Rèm Cửa Dán Tường Chống Nắng Vải Gấm", keyword: "rèm cửa dán tường chống nắng vải gấm", price: "Từ ~56K", img: "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mq2y955gsc275b" },
+  { icon: "🏠", name: "Rèm Cửa Dán Tường Decor Vải Gấm Remcualuxry", keyword: "rèm cửa dán tường decor vải gấm remcualuxry", price: "Từ ~56K", img: "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-mhtvfdclc0083b" },
+  { icon: "🏠", name: "Kệ Để Đồ YTC 3 Tầng Có Bánh Xe", keyword: "kệ để đồ ytc 3 tầng có bánh xe", price: "Từ ~70K", img: "https://down-vn.img.susercontent.com/file/vn-11134207-81ztc-mv4i3g8lw6x22c" }
 ];
 
-const HOT_KEYWORDS = ["Kính Cường Lực iPhone Chống Nhìn Trộm Tự Dán", "Miếng Dán Tường Giả Đá Thạch Anh", "Mặt Nạ Quả Bơ Cấp Ẩm Mờ Thâm", "Combo 100 Cái Khẩu Trang 5D Tấn Phát", "Áo Thun Nữ Ôm Body JUSTDUN B18 Cổ Tròn"];
+const HOT_KEYWORDS = ["Quần Tất Legging BT19 BEBECHIC Cạp Cao", "Mặt Nạ Colorkey Luminous B5 25ml", "Rèm Dán Cửa Sổ Không Cần Khoan TMFABRIC", "Kính Cường Lực iPhone KK 4D Full Màn", "Máy Massage Xung Điện Sạc Pin 8 Chế Độ"];
 
 const CATEGORIES = [
   { icon: "🌀", name: "Quạt cầm tay", keyword: "quạt cầm tay" },
